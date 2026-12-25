@@ -1,0 +1,320 @@
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace FujiBoxing
+{
+    /// <summary>World-space art; target anchors and all gameplay remain owned by the session.</summary>
+    public sealed class LakePresentation : MonoBehaviour
+    {
+        public Action<int> ButtonPressed;
+        public static readonly Color Ivory=new Color(.97f,.95f,.88f);
+        public static readonly Color Gold=new Color(1f,.76f,.36f);
+        public static readonly Color Red=new Color(1f,.12f,.18f);
+        public static readonly Color Blue=new Color(.12f,.39f,1f);
+        public static readonly Color Green=new Color(.16f,.9f,.31f);
+        Font font;
+        readonly List<Material> materials=new List<Material>();
+        readonly List<Mesh> meshes=new List<Mesh>();
+        readonly Dictionary<GameObject,TargetArt> targets=new Dictionary<GameObject,TargetArt>();
+        readonly List<Effect> effects=new List<Effect>();
+        readonly GameObject[] buttons=new GameObject[3];
+        readonly Renderer[] buttonSurfaces=new Renderer[3];
+        readonly TextMesh[] buttonLabels=new TextMesh[3];
+        readonly int[] touching={-1,-1};
+        readonly float[] lastTouch={-10,-10};
+        TextMesh titleText,statusText,scoreText,comboText,progressText,noticeText,centerText;
+        GameObject centerBacking;
+        Material ballMaterial,lineMaterial,darkMaterial,ivoryMaterial,goldMaterial,haloMaterial;
+        MaterialPropertyBlock block;
+        Texture2D haloTexture;
+        bool built;int hover=-1;
+        const int EffectLimit=6;
+        long effectSequence;
+        public int PooledEffectCount { get { return effects.Count; } }
+        public int ActiveEffectCount { get { int count=0;foreach(var effect in effects)if(effect.active)count++;return count; } }
+        sealed class TargetArt
+        {
+            public BallKind kind;public Transform visual;public Renderer ball,halo;
+            public LineRenderer timer;public Color color;public TextMesh label;public GameObject cross;
+            public float size=.72f,phase;public bool wasPreview=true;
+        }
+        sealed class Effect
+        {
+            public GameObject root,art;public LineRenderer[] rings;
+            public Transform[] flecks;public Renderer[] renderers;public Vector3[] directions;
+            public Color color;public float age,life;public bool error,active,numberMode;public long sequence;public TextMesh number;public Transform flash;
+        }
+        public void Build()
+        {
+            if(built)return;built=true;block=new MaterialPropertyBlock();
+            font=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei","SimHei","Arial"},80);
+            darkMaterial=MakeMaterial("Smoked slate",new Color(.018f,.038f,.065f,.78f),true);
+            ivoryMaterial=MakeMaterial("Ivory leather",Ivory);
+            goldMaterial=MakeMaterial("Champagne metal",new Color(.81f,.59f,.27f));
+            lineMaterial=MakeMaterial("Luminous fine line",Color.white,true);
+            var shader=Shader.Find("FujiBoxing/EnergySphere");
+            ballMaterial=shader?new Material(shader){name="Energy sphere"}:MakeMaterial("Energy sphere fallback",Color.white);
+            if(shader)materials.Add(ballMaterial);
+            var glass=MakeMaterial("Optical glass",new Color(.26f,.49f,.70f,.075f),true);glass.renderQueue=2900;
+            Rounded("Glass panel",transform,new Vector3(0,.04f,.065f),1.90f,.96f,.045f,glass);
+            RoundedOutline("Outer warm edge",transform,new Vector3(0,.04f,.047f),1.90f,.96f,.045f,.0024f,Gold);
+            RoundedOutline("Inner pearl edge",transform,new Vector3(0,.04f,.041f),1.879f,.939f,.039f,.0012f,new Color(.85f,.94f,1f,.85f));
+            RoundedOutline("Edge bloom",transform,new Vector3(0,.04f,.052f),1.91f,.97f,.047f,.009f,new Color(1f,.71f,.30f,.14f));
+            // A separate nameplate breaks the long top edge, matching the game's natural landscape framing.
+            Beveled("Floating nameplate",transform,new Vector3(0,.585f,-.01f),.70f,.126f,.034f,darkMaterial);
+            BevelOutline("Nameplate rim",transform,new Vector3(0,.585f,-.015f),.70f,.126f,.034f,.0021f,Gold);
+            titleText=Label("Title","湖畔初练",transform,new Vector3(0,.59f,-.025f),.051f,Ivory,TextAnchor.MiddleCenter);
+            for(int i=0;i<2;i++)
+            {
+                float side=i==0?-1:1;
+                Polyline("Title flourish",transform,.0013f,Ivory,new[]{new Vector3(side*.265f,.586f,-.025f),new Vector3(side*.238f,.586f,-.025f),new Vector3(side*.232f,.594f,-.025f)});
+            }
+            Plate("Score plate",new Vector3(-.665f,.435f,.018f),.40f,.082f);
+            Plate("Combo plate",new Vector3(.29f,.435f,.018f),.27f,.082f);
+            Plate("Time plate",new Vector3(.675f,.435f,.018f),.40f,.082f);
+            scoreText=Label("Score","得分  0",transform,new Vector3(-.665f,.435f,-.019f),.034f,Ivory,TextAnchor.MiddleCenter);
+            comboText=Label("Combo","连击  0",transform,new Vector3(.29f,.435f,-.019f),.032f,Ivory,TextAnchor.MiddleCenter);
+            progressText=Label("Progress","剩余  01:00",transform,new Vector3(.675f,.435f,-.019f),.033f,Ivory,TextAnchor.MiddleCenter);
+            statusText=Label("Status","",transform,new Vector3(0,.35f,-.019f),.0185f,new Color(.95f,.96f,1,.86f),TextAnchor.MiddleCenter);
+            Plate("Rule ribbon",new Vector3(0,-.335f,.015f),1.13f,.074f);
+            noticeText=Label("Notice","红蓝可击打    绿色勿碰",transform,new Vector3(0,-.335f,-.029f),.027f,Ivory,TextAnchor.MiddleCenter);
+            centerBacking=Rounded("Menu glass",transform,new Vector3(0,.075f,.012f),1.34f,.40f,.035f,darkMaterial);
+            RoundedOutline("Menu edge",centerBacking.transform,new Vector3(0,0,-.006f),1.34f,.40f,.035f,.0012f,new Color(.8f,.88f,1f,.35f));
+            centerText=Label("Center","",transform,new Vector3(0,.075f,-.035f),.035f,Ivory,TextAnchor.MiddleCenter);centerText.lineSpacing=1.38f;
+            for(int i=0;i<3;i++)
+            {
+                buttons[i]=new GameObject("World button "+i);buttons[i].transform.SetParent(transform,false);buttons[i].layer=transform.gameObject.layer;
+                buttons[i].transform.localPosition=new Vector3((i-1)*.46f,-.52f,-.025f);
+                buttonSurfaces[i]=Beveled("Button face",buttons[i].transform,Vector3.zero,.414f,.125f,.020f,darkMaterial).GetComponent<Renderer>();
+                BevelOutline("Button trim",buttons[i].transform,new Vector3(0,0,-.006f),.414f,.125f,.020f,.0014f,new Color(.98f,.79f,.47f,.75f));
+                buttonLabels[i]=Label("Button label",new[]{"开始训练","校准面板","触觉设置"}[i],buttons[i].transform,new Vector3(0,0,-.022f),.028f,Ivory,TextAnchor.MiddleCenter);
+            }
+            haloTexture=RadialTexture();haloMaterial=MakeMaterial("Sphere atmosphere",Color.white,true);haloMaterial.mainTexture=haloTexture;
+            for(int i=0;i<EffectLimit;i++)CreateEffectSlot();
+        }
+        void Plate(string name,Vector3 p,float w,float h)
+        {
+            var mat=MakeMaterial(name+" tint",new Color(.025f,.055f,.09f,.57f),true);
+            Beveled(name,transform,p,w,h,.018f,mat);
+            BevelOutline(name+" edge",transform,p+Vector3.back*.004f,w,h,.018f,.001f,new Color(.8f,.9f,1,.48f));
+        }
+        public void Display(string title,string status,string score,string progress,string notice,string primary,string secondary,string tertiary)
+        {
+            Build();SetText(titleText,title);SetText(statusText,status);
+            var match=Regex.Match(score??"",@"得分\s*(\d+)\s*连击\s*(\d+)");
+            SetText(scoreText,match.Success?"得分  <color=#FFD58C><b>"+match.Groups[1].Value+"</b></color>":score);
+            SetText(comboText,match.Success?"连击  <color=#FFD58C><b>"+match.Groups[2].Value+"</b></color>":"");
+            var time=Regex.Match(progress??"",@"剩余\s*(\d+)秒");
+            if(time.Success){int seconds=int.Parse(time.Groups[1].Value);SetText(progressText,"剩余  <color=#FFD58C><b>"+(seconds/60).ToString("00")+":"+(seconds%60).ToString("00")+"</b></color>");}
+            else SetText(progressText,progress);
+            SetText(noticeText,notice);SetText(buttonLabels[0],primary);SetText(buttonLabels[1],secondary);SetText(buttonLabels[2],tertiary);
+        }
+        static void SetText(TextMesh m,string value){value=value??"";if(m.text!=value)m.text=value;}
+        public void ShowButtons(bool a,bool b,bool c)
+        {
+            Build();buttons[0].SetActive(a);buttons[1].SetActive(b);buttons[2].SetActive(c);
+            if(!a&&!b&&!c){touching[0]=touching[1]=-1;hover=-1;}
+        }
+        public void SetCenterText(string text)
+        {
+            Build();SetText(centerText,text);bool visible=!string.IsNullOrEmpty(text);centerText.gameObject.SetActive(visible);centerBacking.SetActive(visible);
+        }
+        public bool TryRay(Ray ray,bool click)
+        {
+            Build();Vector3 origin=transform.InverseTransformPoint(ray.origin),direction=transform.InverseTransformVector(ray.direction);int index=-1;
+            if(Mathf.Abs(direction.z)>.00001f){float t=(-.035f-origin.z)/direction.z;if(t>0)index=ButtonAt(origin+direction*t,false);}
+            SetHover(index);if(click&&index>=0)ButtonPressed?.Invoke(index);return index>=0;
+        }
+        public bool TouchButton(Vector3 worldPoint,bool left,float now)
+        {
+            Build();int hand=left?0:1,index=ButtonAt(transform.InverseTransformPoint(worldPoint),true);bool entered=index>=0&&touching[hand]!=index;touching[hand]=index;
+            if(entered&&now-lastTouch[hand]>=.45f){lastTouch[hand]=now;ButtonPressed?.Invoke(index);return true;}return false;
+        }
+        int ButtonAt(Vector3 p,bool requireDepth)
+        {
+            if(Mathf.Abs(p.y+.52f)>.075f||(requireDepth&&Mathf.Abs(p.z+.035f)>.08f))return -1;
+            for(int i=0;i<3;i++)if(buttons[i].activeSelf&&Mathf.Abs(p.x-(i-1)*.46f)<=.214f)return i;return -1;
+        }
+        void SetHover(int index)
+        {
+            if(index==hover)return;hover=index;
+            for(int i=0;i<3;i++){SetColor(buttonSurfaces[i],i==index?new Color(.18f,.28f,.34f,.94f):new Color(.018f,.038f,.065f,.78f));buttonLabels[i].color=i==index?Gold:Ivory;}
+        }
+        public GameObject CreateTarget(BallKind kind,int id)
+        {
+            Build();Color color=ColorFor(kind);var root=new GameObject("Target "+id+" "+kind);root.transform.SetParent(transform,false);root.layer=transform.gameObject.layer;
+            var visual=new GameObject("Animated energy shell").transform;visual.SetParent(root.transform,false);visual.gameObject.layer=root.layer;
+            var sphere=Shape("Ball",PrimitiveType.Sphere,visual,Vector3.zero,Vector3.one*.18f,ballMaterial).GetComponent<Renderer>();SetColor(sphere,color);
+            var halo=Shape("Soft energy halo",PrimitiveType.Quad,visual,new Vector3(0,0,.022f),Vector3.one*.33f,haloMaterial).GetComponent<Renderer>();SetColor(halo,new Color(color.r,color.g,color.b,.35f));
+            var timer=Ring("Lifetime ring",visual,.106f,-.04f,.0014f,new Color(color.r,color.g,color.b,.68f));
+            var mark=Label("Rule mark",kind==BallKind.Green?"":"打",visual,new Vector3(0,-.046f,-.102f),.017f,new Color(1,1,1,.83f),TextAnchor.MiddleCenter);
+            var cross=new GameObject("Forbidden mark");cross.transform.SetParent(visual,false);cross.layer=visual.gameObject.layer;
+            Polyline("Forbidden diagonal 1",cross.transform,.013f,Ivory,new[]{new Vector3(-.042f,-.042f,-.102f),new Vector3(.042f,.042f,-.102f)});
+            Polyline("Forbidden diagonal 2",cross.transform,.013f,Ivory,new[]{new Vector3(-.042f,.042f,-.102f),new Vector3(.042f,-.042f,-.102f)});
+            cross.SetActive(kind==BallKind.Green);
+            targets[root]=new TargetArt{kind=kind,visual=visual,ball=sphere,halo=halo,timer=timer,color=color,label=mark,cross=cross,phase=id*1.67f};return root;
+        }
+        static Color ColorFor(BallKind kind){return kind==BallKind.Red?Red:kind==BallKind.Blue?Blue:Green;}
+        public void RecolorTarget(GameObject target,BallKind kind)
+        {
+            TargetArt art;if(!target||!targets.TryGetValue(target,out art))return;art.kind=kind;art.color=ColorFor(kind);art.size=.72f;art.wasPreview=true;
+            SetColor(art.ball,art.color);SetText(art.label,kind==BallKind.Green?"":"打");art.label.color=Ivory;art.cross.SetActive(kind==BallKind.Green);art.timer.startColor=art.timer.endColor=art.color;
+        }
+        public void TargetProgress(GameObject target,float normalized,bool preview,bool touched)
+        {
+            TargetArt art;if(!target||!targets.TryGetValue(target,out art))return;
+            float desired=preview?.72f:1f;art.size=Mathf.MoveTowards(art.size,desired,Time.deltaTime*3.5f);
+            // Visual breathing never displaces the stable gameplay anchor.
+            float breath=preview?1f:1f+.012f*Mathf.Sin(Time.time*2.2f+art.phase);
+            art.visual.localScale=Vector3.one*art.size*breath;art.visual.localPosition=Vector3.up*(Mathf.Sin(Time.time*1.5f+art.phase)*.0015f);
+            Color color=touched?new Color(.16f,.28f,.19f):art.color;if(preview)color*=.48f;color.a=1;SetColor(art.ball,color);
+            SetColor(art.halo,new Color(color.r,color.g,color.b,preview?.10f:touched?.07f:.30f));
+            art.label.color=new Color(1,1,1,preview?.35f:.85f);SetText(art.label,touched?"":art.kind==BallKind.Green?"":"打");
+            art.cross.SetActive(art.kind==BallKind.Green);int segments=64;float f=Mathf.Clamp01(normalized);art.timer.positionCount=segments+1;
+            for(int i=0;i<=segments;i++){float a=(90f-360f*f*i/segments)*Mathf.Deg2Rad;art.timer.SetPosition(i,new Vector3(Mathf.Cos(a)*.106f,Mathf.Sin(a)*.106f,-.04f));}
+            art.timer.startColor=art.timer.endColor=touched?new Color(1,.75f,.3f,.45f):new Color(art.color.r,art.color.g,art.color.b,.60f);
+        }
+        public GameObject CreateGlove(bool left)
+        {
+            Build();return LakeGloveArt.Create(left);
+        }
+        Effect CreateEffectSlot()
+        {
+            var root=new GameObject("Pooled impact "+effects.Count);root.transform.SetParent(transform,false);root.layer=gameObject.layer;
+            var art=new GameObject("Impact art");art.transform.SetParent(root.transform,false);art.layer=gameObject.layer;
+            var effect=new Effect{root=root,art=art,rings=new LineRenderer[4],life=.48f};
+            effect.rings[0]=Ring("Impact white core",art.transform,.085f,-.07f,.0045f,new Color(1,.94f,.84f,.95f));
+            effect.rings[1]=Ring("Impact energy wave",art.transform,.11f,-.06f,.0028f,Red);
+            effect.rings[2]=Arc("Accent arc A",art.transform,.135f,-.058f,.0045f,Red,12,113);
+            effect.rings[3]=Arc("Accent arc B",art.transform,.135f,-.058f,.003f,Red,195,278);
+            var flash=Shape("Compressed energy flash",PrimitiveType.Sphere,art.transform,new Vector3(0,0,.035f),new Vector3(.12f,.12f,.018f),ballMaterial);effect.flash=flash.transform;
+            const int count=20;effect.flecks=new Transform[count];effect.directions=new Vector3[count];effect.renderers=new Renderer[count];
+            for(int i=0;i<count;i++)
+            {
+                float angle=2*Mathf.PI*(i+.26f*Mathf.Sin(i*4.7f))/count;effect.directions[i]=new Vector3(Mathf.Cos(angle),Mathf.Sin(angle),-.20f-.05f*(i%3));
+                var shard=new GameObject("Petal spark");shard.transform.SetParent(art.transform,false);shard.layer=gameObject.layer;
+                var mesh=PetalMesh(.0045f+(i%3)*.001f,.014f+(i%4)*.003f);shard.AddComponent<MeshFilter>().sharedMesh=mesh;
+                var renderer=shard.AddComponent<MeshRenderer>();renderer.sharedMaterial=lineMaterial;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
+                effect.flecks[i]=shard.transform;effect.renderers[i]=renderer;
+            }
+            effect.number=Label("Floating score","",root.transform,Vector3.zero,.031f,Ivory,TextAnchor.MiddleCenter);
+            root.SetActive(false);effects.Add(effect);return effect;
+        }
+        Effect AcquireEffect(bool numberMode)
+        {
+            Build();Effect chosen=null;
+            foreach(var candidate in effects)if(!candidate.active){chosen=candidate;break;}
+            if(chosen==null)
+            {
+                chosen=effects[0];foreach(var candidate in effects)if(candidate.sequence<chosen.sequence)chosen=candidate;
+            }
+            chosen.active=true;chosen.numberMode=numberMode;chosen.sequence=++effectSequence;chosen.age=0;
+            chosen.root.transform.localScale=Vector3.one;chosen.root.SetActive(true);
+            chosen.art.SetActive(!numberMode);chosen.art.transform.localScale=Vector3.one;
+            chosen.number.gameObject.SetActive(numberMode);return chosen;
+        }
+        public void Burst(Vector3 worldPosition,Color color,bool error)
+        {
+            var effect=AcquireEffect(false);effect.root.transform.position=worldPosition;effect.color=color;effect.error=error;effect.life=error?.52f:.48f;
+            effect.flash.gameObject.SetActive(true);SetColor(effect.flash.GetComponent<Renderer>(),color);
+            for(int r=0;r<effect.rings.Length;r++){Color c=r==0?new Color(1.8f,1.5f,1.15f,.95f):color*1.45f;c.a=.95f;effect.rings[r].startColor=effect.rings[r].endColor=c;effect.rings[r].widthMultiplier=1;}
+            for(int i=0;i<effect.flecks.Length;i++)
+            {
+                effect.flecks[i].gameObject.SetActive(!error||i<8);
+                float angle=2*Mathf.PI*(i+.26f*Mathf.Sin(i*4.7f))/effect.flecks.Length;
+                effect.flecks[i].localRotation=Quaternion.Euler(0,0,-angle*Mathf.Rad2Deg+90);effect.flecks[i].localPosition=effect.directions[i]*.08f;effect.flecks[i].localScale=Vector3.one;
+                SetColor(effect.renderers[i],i%4==0?new Color(1,.9f,.81f):color);
+            }
+        }
+        public void ImpactNumber(Vector3 position,string text,Color color)
+        {
+            var effect=AcquireEffect(true);effect.root.transform.position=position+transform.up*.15f-transform.forward*.06f;
+            effect.color=color;effect.life=.65f;effect.number.color=color;SetText(effect.number,text);
+        }
+        public void ClearEffects(){foreach(var e in effects){e.active=false;e.age=0;if(e.root)e.root.SetActive(false);}}
+        public void ClearTargets(){foreach(var pair in targets)if(pair.Key)Discard(pair.Key);targets.Clear();}
+        void Update()
+        {
+            foreach(var e in effects)
+            {
+                if(!e.active)continue;e.age+=Time.deltaTime;float t=Mathf.Clamp01(e.age/e.life);
+                if(!e.root||t>=1){e.active=false;if(e.root)e.root.SetActive(false);continue;}
+                if(e.numberMode){e.root.transform.position+=transform.up*(Time.deltaTime*.14f);var c=e.color;c.a=1-t;e.number.color=c;continue;}
+                float expansion=1f+.95f*(1-Mathf.Pow(1-t,3));e.art.transform.localScale=Vector3.one*expansion;
+                for(int r=0;r<e.rings.Length;r++){Color c=r==0?new Color(1.8f,1.5f,1.15f):e.color*1.45f;c.a=(1-t)*(r==0?.9f:.85f);e.rings[r].startColor=e.rings[r].endColor=c;e.rings[r].widthMultiplier=1-t*.65f;}
+                if(e.flash)e.flash.gameObject.SetActive(t<.22f);
+                for(int j=0;j<e.flecks.Length;j++)
+                {
+                    e.flecks[j].localPosition=e.directions[j]*(.07f+.12f*t);e.flecks[j].localScale=Vector3.one*(.58f*(1-t*.82f));e.flecks[j].Rotate(0,0,Time.deltaTime*(j%2==0?120:-120));
+                    Color c=j%4==0?new Color(1,.92f,.83f):e.color;c.a=(1-t)*(1-t);SetColor(e.renderers[j],c);
+                }
+            }
+        }
+        Material MakeMaterial(string label,Color color,bool transparent=false)
+        {
+            var shader=Shader.Find(transparent?"Sprites/Default":"Standard");if(!shader)shader=Shader.Find("Unlit/Color");
+            var m=new Material(shader){name=label,color=color};if(!transparent){m.SetFloat("_Glossiness",.67f);m.SetFloat("_Metallic",.12f);}materials.Add(m);return m;
+        }
+        GameObject Shape(string label,PrimitiveType type,Transform parent,Vector3 p,Vector3 size,Material material)
+        {
+            var go=GameObject.CreatePrimitive(type);go.name=label;go.transform.SetParent(parent,false);go.layer=parent.gameObject.layer;go.transform.localPosition=p;go.transform.localScale=size;
+            var collider=go.GetComponent<Collider>();if(collider)Discard(collider);var renderer=go.GetComponent<Renderer>();renderer.sharedMaterial=material;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;return go;
+        }
+        TextMesh Label(string label,string text,Transform parent,Vector3 p,float height,Color color,TextAnchor anchor)
+        {
+            var go=new GameObject(label);go.transform.SetParent(parent,false);go.layer=parent.gameObject.layer;go.transform.localPosition=p;
+            var mesh=go.AddComponent<TextMesh>();mesh.font=font;mesh.fontSize=80;mesh.characterSize=height*10/80;mesh.text=text;mesh.anchor=anchor;
+            mesh.alignment=anchor==TextAnchor.MiddleLeft?TextAlignment.Left:anchor==TextAnchor.MiddleRight?TextAlignment.Right:TextAlignment.Center;mesh.color=color;mesh.richText=true;
+            var r=go.GetComponent<MeshRenderer>();r.sharedMaterial=font.material;r.sortingOrder=30;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;return mesh;
+        }
+        LineRenderer Line(string label,Transform parent,float width,Color color)
+        {
+            var go=new GameObject(label);go.transform.SetParent(parent,false);go.layer=parent.gameObject.layer;var l=go.AddComponent<LineRenderer>();l.sharedMaterial=lineMaterial;l.useWorldSpace=false;l.startWidth=l.endWidth=width;l.startColor=l.endColor=color;l.shadowCastingMode=ShadowCastingMode.Off;l.receiveShadows=false;l.numCornerVertices=2;l.numCapVertices=2;l.sortingOrder=8;return l;
+        }
+        LineRenderer Polyline(string name,Transform parent,float width,Color color,Vector3[] points){var line=Line(name,parent,width,color);line.positionCount=points.Length;line.SetPositions(points);return line;}
+        LineRenderer Ring(string name,Transform parent,float radius,float z,float width,Color c){return Arc(name,parent,radius,z,width,c,0,360);}
+        LineRenderer Arc(string name,Transform parent,float radius,float z,float width,Color c,float start,float end)
+        {
+            var line=Line(name,parent,width,c);int n=Mathf.Max(12,Mathf.RoundToInt((end-start)/5));line.positionCount=n+1;
+            for(int i=0;i<=n;i++){float a=Mathf.Lerp(start,end,(float)i/n)*Mathf.Deg2Rad;line.SetPosition(i,new Vector3(Mathf.Cos(a)*radius,Mathf.Sin(a)*radius,z));}return line;
+        }
+        GameObject Rounded(string name,Transform parent,Vector3 p,float width,float height,float radius,Material material)
+        {return Polygon(name,parent,p,RoundedPoints(width,height,radius),material);}
+        void RoundedOutline(string name,Transform parent,Vector3 p,float width,float height,float radius,float lineWidth,Color c)
+        {var go=new GameObject(name);go.transform.SetParent(parent,false);go.layer=parent.gameObject.layer;go.transform.localPosition=p;var points=RoundedPoints(width,height,radius);var path=new Vector3[points.Length+1];for(int i=0;i<points.Length;i++)path[i]=points[i];path[path.Length-1]=points[0];Polyline("Edge",go.transform,lineWidth,c,path);}
+        static Vector3[] RoundedPoints(float width,float height,float radius)
+        {
+            var points=new List<Vector3>();Vector2[] centers={new Vector2(width/2-radius,height/2-radius),new Vector2(width/2-radius,-height/2+radius),new Vector2(-width/2+radius,-height/2+radius),new Vector2(-width/2+radius,height/2-radius)};
+            for(int k=0;k<4;k++)for(int j=0;j<=8;j++){float a=(90-k*90-j*90f/8)*Mathf.Deg2Rad;points.Add(new Vector3(centers[k].x+Mathf.Cos(a)*radius,centers[k].y+Mathf.Sin(a)*radius,0));}return points.ToArray();
+        }
+        static Vector3[] BevelPoints(float w,float h,float cut){return new[]{new Vector3(-w/2+cut,h/2),new Vector3(w/2-cut,h/2),new Vector3(w/2,h/2-cut),new Vector3(w/2,-h/2+cut),new Vector3(w/2-cut,-h/2),new Vector3(-w/2+cut,-h/2),new Vector3(-w/2,-h/2+cut),new Vector3(-w/2,h/2-cut)};}
+        GameObject Beveled(string name,Transform parent,Vector3 p,float w,float h,float cut,Material m){return Polygon(name,parent,p,BevelPoints(w,h,cut),m);}
+        void BevelOutline(string name,Transform parent,Vector3 p,float w,float h,float cut,float width,Color c)
+        {var pts=BevelPoints(w,h,cut);var path=new Vector3[pts.Length+1];Array.Copy(pts,path,pts.Length);path[pts.Length]=pts[0];var root=new GameObject(name);root.transform.SetParent(parent,false);root.layer=parent.gameObject.layer;root.transform.localPosition=p;Polyline("Outline",root.transform,width,c,path);}
+        GameObject Polygon(string name,Transform parent,Vector3 p,Vector3[] perimeter,Material m)
+        {
+            var go=new GameObject(name);go.transform.SetParent(parent,false);go.layer=parent.gameObject.layer;go.transform.localPosition=p;
+            var vertices=new Vector3[perimeter.Length+1];var uv=new Vector2[vertices.Length];var tri=new int[perimeter.Length*3];uv[0]=new Vector2(.5f,.5f);
+            for(int i=0;i<perimeter.Length;i++){vertices[i+1]=perimeter[i];uv[i+1]=new Vector2(perimeter[i].x+.5f,perimeter[i].y+.5f);tri[i*3]=0;tri[i*3+1]=i+1;tri[i*3+2]=(i+1)%perimeter.Length+1;}
+            var mesh=new Mesh{name=name+" mesh"};mesh.vertices=vertices;mesh.uv=uv;mesh.triangles=tri;mesh.RecalculateNormals();mesh.RecalculateBounds();meshes.Add(mesh);
+            go.AddComponent<MeshFilter>().sharedMesh=mesh;var r=go.AddComponent<MeshRenderer>();r.sharedMaterial=m;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;return go;
+        }
+        Mesh PetalMesh(float w,float h)
+        {
+            var m=new Mesh{name="Curved energy petal"};m.vertices=new[]{new Vector3(0,-h,0),new Vector3(-w,0,.001f),new Vector3(0,h,0),new Vector3(w,0,-.001f),new Vector3(0,0,.002f)};
+            m.uv=new[]{new Vector2(.5f,0),new Vector2(0,.5f),new Vector2(.5f,1),new Vector2(1,.5f),new Vector2(.5f,.5f)};
+            m.triangles=new[]{4,1,0,4,2,1,4,3,2,4,0,3,4,0,1,4,1,2,4,2,3,4,3,0};m.RecalculateNormals();m.RecalculateBounds();meshes.Add(m);return m;
+        }
+        Texture2D RadialTexture()
+        {
+            int n=96;var t=new Texture2D(n,n,TextureFormat.RGBA32,false){name="Soft radial energy",wrapMode=TextureWrapMode.Clamp};var pixels=new Color[n*n];
+            for(int y=0;y<n;y++)for(int x=0;x<n;x++){float r=new Vector2((x+.5f)/n*2-1,(y+.5f)/n*2-1).magnitude;float a=Mathf.Exp(-r*r*5)*Mathf.SmoothStep(1,0,r);pixels[y*n+x]=new Color(1,1,1,a);}t.SetPixels(pixels);t.Apply();return t;
+        }
+        void SetColor(Renderer r,Color c){if(!r)return;if(block==null)block=new MaterialPropertyBlock();r.GetPropertyBlock(block);block.SetColor("_Color",c);r.SetPropertyBlock(block);}
+        void OnDestroy(){ClearEffects();foreach(var m in materials)if(m)Discard(m);foreach(var m in meshes)if(m)Discard(m);if(font)Discard(font);if(haloTexture)Discard(haloTexture);}
+        static void Discard(UnityEngine.Object o){if(Application.isPlaying)Destroy(o);else DestroyImmediate(o);}
+    }
+}

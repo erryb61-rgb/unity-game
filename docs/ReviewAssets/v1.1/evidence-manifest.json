@@ -1,0 +1,142 @@
+{
+  "reviewVersion": "1.1",
+  "verifiedAtLocal": "2026-12-16T22:30:13+08:00",
+  "statement": "Unmodified snapshots of existing Unity camera renders; not AI redraws, headset captures, or gameplay implementation evidence.",
+  "sceneCaptureDate": "2026-12-15",
+  "currentSceneFiles": [
+    {
+      "path": "Assets/Scenes/FujiSpringWorld.unity",
+      "bytes": 1244337,
+      "lastWriteLocal": "2026-12-15T11:15:43+08:00",
+      "sha256": "5aa2abc88781082bfdb0c722fc5ca115ab5ef0cc07cdae0fbe3a63dc1fe7d714"
+    },
+    {
+      "path": "Assets/Editor/FujiScenePreview.cs",
+      "bytes": 2368,
+      "lastWriteLocal": "2026-12-15T11:08:21+08:00",
+      "sha256": "b823d420cc99f3de3b4819027f2515d371285cd79c88a483fc2f7a3e5f812d3e"
+    },
+    {
+      "path": "Previews/visual-review.md",
+      "bytes": 1747,
+      "lastWriteLocal": "2026-12-15T11:20:14+08:00",
+      "sha256": "b53a6fb0b3604c9b6ea82cd1287e2b48944f8c4a3fbd437b024dfc29c18c2425"
+    },
+    {
+      "path": "Previews/runtime-check.json",
+      "bytes": 462,
+      "lastWriteLocal": "2026-12-15T11:17:45+08:00",
+      "sha256": "35268f024f9c02b7570fa54dba9014379e723b1f05538eda9a4693100871980d"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "bytes": 89,
+      "lastWriteLocal": "2026-12-14T16:17:13+08:00",
+      "sha256": "b42279cfd794d9f1825f3b7c1f318b861fa9e2e2b3c6c146737bdbd41c01b389"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "bytes": 261,
+      "lastWriteLocal": "2026-12-14T16:21:23+08:00",
+      "sha256": "47ee82869096fe00e780f45909239d932033571833c836f0d389100685b7f836"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "bytes": 1419,
+      "lastWriteLocal": "2026-12-14T16:17:04+08:00",
+      "sha256": "98b0f74110da34cfa5439cd6a99790f943be64fa378c8fcf9132720c0b2e5991"
+    },
+    {
+      "path": "Assets/Scripts/SceneWalkController.cs",
+      "bytes": 2338,
+      "lastWriteLocal": "2026-12-15T11:17:31+08:00",
+      "sha256": "eb160d2d11e085a8954371fd3651e276c26bbb9fdb68970d8136afa8a38e1c7e"
+    },
+    {
+      "path": "Assets/Scripts/FujiWaterReflection.cs",
+      "bytes": 6747,
+      "lastWriteLocal": "2026-12-15T10:35:03+08:00",
+      "sha256": "8e479506784d8ca02b50e79fa404a106aee5a5fa2e8795756315ce35b9fba3df"
+    },
+    {
+      "path": "Assets/Scripts/FujiColorGrade.cs",
+      "bytes": 1583,
+      "lastWriteLocal": "2026-12-15T10:21:13+08:00",
+      "sha256": "e30dba22f681b1c8da8a45d158cfcff83ca3f67ef814c167124f911b79a14ef9"
+    }
+  ],
+  "images": [
+    {
+      "source": {
+        "path": "Previews/North-Fuji-Lake.png",
+        "bytes": 2304156,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "bd30934abad732b518d568f5db10b9136070b7248426e8f72a9d1b646c1cc7a6"
+      },
+      "snapshot": {
+        "path": "Docs/ReviewAssets/v1.1/North-Fuji-Lake.png",
+        "bytes": 2304156,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "bd30934abad732b518d568f5db10b9136070b7248426e8f72a9d1b646c1cc7a6"
+      },
+      "pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "source": {
+        "path": "Previews/East-Pagoda.png",
+        "bytes": 1653767,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "5bf148ee4740132b3f5f3638d3f8d7bb0a548ad3ceef4c8f4a1b6577dc725366"
+      },
+      "snapshot": {
+        "path": "Docs/ReviewAssets/v1.1/East-Pagoda.png",
+        "bytes": 1653767,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "5bf148ee4740132b3f5f3638d3f8d7bb0a548ad3ceef4c8f4a1b6577dc725366"
+      },
+      "pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "source": {
+        "path": "Previews/South-Village.png",
+        "bytes": 1622489,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "e63f677dc12b2fcbf79ba3e4e097515158053b5b217b43e5cad3e0ef7bfc2b80"
+      },
+      "snapshot": {
+        "path": "Docs/ReviewAssets/v1.1/South-Village.png",
+        "bytes": 1622489,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "e63f677dc12b2fcbf79ba3e4e097515158053b5b217b43e5cad3e0ef7bfc2b80"
+      },
+      "pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "source": {
+        "path": "Previews/West-Forest.png",
+        "bytes": 1966507,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "8328e3d332b072bf8dd86f84c25dfd2912d7a5b64f36c577b7ddcee068a33a4e"
+      },
+      "snapshot": {
+        "path": "Docs/ReviewAssets/v1.1/West-Forest.png",
+        "bytes": 1966507,
+        "lastWriteLocal": "2026-12-15T11:17:44+08:00",
+        "sha256": "8328e3d332b072bf8dd86f84c25dfd2912d7a5b64f36c577b7ddcee068a33a4e"
+      },
+      "pixels": [
+        1600,
+        900
+      ]
+    }
+  ]
+}

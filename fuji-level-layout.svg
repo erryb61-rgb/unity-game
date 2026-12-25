@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="land" x2="0" y2="1"><stop stop-color="#c7dfa9"/><stop offset="1" stop-color="#e9e9b6"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#79bed7"/><stop offset="1" stop-color="#397caa"/></linearGradient>
+    <pattern id="trees" width="43" height="43" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="10" fill="#31744d" opacity=".7"/><circle cx="35" cy="31" r="9" fill="#235d45" opacity=".7"/></pattern>
+    <pattern id="flowers" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="6" cy="7" r="5" fill="#f575b9"/><circle cx="17" cy="15" r="5" fill="#d94ca5"/></pattern>
+    <style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243745} .title{font-size:30px;font-weight:700}.sub{font-size:15px;fill:#60717b}.zone{font-size:19px;font-weight:700;paint-order:stroke;stroke:#f8f6e9;stroke-width:5px}.small{font-size:15px;paint-order:stroke;stroke:#f8f6e9;stroke-width:4px}.legend{font-size:17px}.path{fill:none;stroke:#f7eccb;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}.pathline{fill:none;stroke:#ad956b;stroke-width:1.5;stroke-dasharray:5 5}</style>
+  </defs>
+  <rect width="1200" height="900" fill="#f5f2e8"/>
+  <text x="44" y="56" class="title">富士山春景 · 可探索场景总布局</text>
+  <text x="45" y="82" class="sub">概念平面图｜北在上｜玩家从南侧村口进入，沿环线游览湖、塔、花田与森林</text>
+  <rect x="38" y="105" width="832" height="744" rx="20" fill="url(#land)" stroke="#94a383" stroke-width="3"/>
+  <!-- Outer hills and forest enclosing all directions -->
+  <path d="M41 300 Q90 245 105 110 H868 V215 Q814 201 785 168 Q707 115 631 163 Q562 207 507 168 Q422 113 332 156 Q248 217 185 172 Q93 145 41 300Z" fill="#729968"/>
+  <path d="M40 240 Q130 150 230 165 Q323 120 438 165 Q525 121 610 157 Q745 110 868 194 L868 255 Q753 221 681 236 Q528 197 390 235 Q175 192 40 318Z" fill="url(#trees)"/>
+  <path d="M40 330 Q122 292 193 344 L222 574 Q191 646 40 697Z" fill="#8bb276"/>
+  <path d="M40 340 Q120 300 193 340 L222 574 Q191 646 40 697Z" fill="url(#trees)"/>
+  <path d="M796 273 Q854 250 869 290 V698 Q804 643 768 548Z" fill="url(#trees)"/>
+  <path d="M40 760 Q144 716 215 761 Q340 729 395 849 H40Z" fill="url(#trees)"/>
+  <path d="M704 813 Q778 751 869 745 V849 H705Z" fill="url(#trees)"/>
+  <!-- Lake and west stream -->
+  <path d="M264 319 Q316 243 459 244 Q581 221 712 289 Q778 322 775 398 Q772 469 686 497 Q542 526 411 484 Q303 486 257 411 Q231 367 264 319Z" fill="url(#water)" stroke="#cde9e5" stroke-width="8"/>
+  <path d="M40 502 Q96 478 142 509 Q183 531 230 481 Q266 448 276 408" fill="none" stroke="#5eacd2" stroke-width="29"/>
+  <path d="M40 502 Q96 478 142 509 Q183 531 230 481 Q266 448 276 408" fill="none" stroke="#a0d5e5" stroke-width="8"/>
+  <!-- Pagoda terrace and flower fields -->
+  <path d="M733 306 Q762 228 829 235 Q861 255 869 309 V496 Q827 479 772 463Z" fill="#8d9f72" stroke="#728660" stroke-width="4"/>
+  <path d="M544 610 Q645 548 739 574 Q832 572 869 625 V744 Q795 729 724 784 Q615 783 520 721Z" fill="#eeb0d5"/>
+  <path d="M544 610 Q645 548 739 574 Q832 572 869 625 V744 Q795 729 724 784 Q615 783 520 721Z" fill="url(#flowers)"/>
+  <!-- Southern village -->
+  <path d="M165 660 Q284 616 390 683 L439 838 H172Z" fill="#d6cb9a"/>
+  <g fill="#e9e4d6" stroke="#6c594d" stroke-width="3"><rect x="212" y="690" width="60" height="40" rx="4"/><rect x="311" y="699" width="56" height="37" rx="4"/><rect x="250" y="775" width="67" height="44" rx="4"/><rect x="359" y="764" width="55" height="39" rx="4"/></g>
+  <g fill="#514c4a"><path d="M204 691 l38 -25 38 25Z"/><path d="M304 699 l35 -24 35 24Z"/><path d="M242 775 l41 -27 42 27Z"/><path d="M351 764 l35 -24 35 24Z"/></g>
+  <!-- Paths: central hub to four zones and loop -->
+  <path class="path" d="M365 839 Q394 736 475 665 Q500 613 514 551 Q497 509 421 487 Q283 483 248 407 Q220 299 335 264 Q529 183 705 281 Q789 349 747 449 Q714 499 608 534 Q559 553 514 551 M514 551 Q642 556 739 570 Q789 528 800 421 M475 665 Q578 680 655 713 M475 665 Q332 626 216 564 Q155 536 113 513"/>
+  <path class="pathline" d="M365 839 Q394 736 475 665 Q500 613 514 551 Q497 509 421 487 Q283 483 248 407 Q220 299 335 264 Q529 183 705 281 Q789 349 747 449 Q714 499 608 534 Q559 553 514 551 M514 551 Q642 556 739 570 Q789 528 800 421 M475 665 Q578 680 655 713 M475 665 Q332 626 216 564 Q155 536 113 513"/>
+  <!-- landmarks -->
+  <circle cx="514" cy="551" r="28" fill="#d6c2a2" stroke="#776c5b" stroke-width="4"/>
+  <path d="M514 519 V580 M482 550 H546" stroke="#f5ead6" stroke-width="5"/>
+  <path d="M735 361 l47 -18 47 18 -47 18Z M746 335 l36 -17 36 17 -36 17Z M754 310 l28 -15 28 15 -28 15Z M763 287 l19 -12 19 12 -19 12Z" fill="#b94235" stroke="#f8e8d8" stroke-width="3"/>
+  <rect x="771" y="361" width="24" height="56" fill="#f0e6d8" stroke="#b94235" stroke-width="5"/>
+  <path d="M140 488 l45 29" stroke="#815b39" stroke-width="15"/>
+  <path d="M140 488 l45 29" stroke="#d7b57b" stroke-width="9"/>
+  <!-- Labels -->
+  <text x="574" y="132" class="zone">富士山 · 远景边界</text>
+  <text x="454" y="369" class="zone">湖面</text>
+  <text x="422" y="598" class="zone">中央观景平台</text>
+  <text x="715" y="258" class="zone">五重塔高地</text>
+  <text x="603" y="676" class="zone">芝樱花田</text>
+  <text x="232" y="755" class="zone">村落</text>
+  <text x="76" y="407" class="zone">森林</text>
+  <text x="66" y="568" class="small">溪流与木桥</text>
+  <text x="323" y="825" class="small">南侧入口</text>
+  <path d="M811 152 l19 -41 19 41 -19 -8Z" fill="#243745"/><text x="819" y="101" class="zone">北</text>
+  <!-- Sidebar -->
+  <text x="912" y="148" class="title" style="font-size:23px">空间关系</text>
+  <text x="912" y="189" class="legend">北｜湖面、富士山、山麓森林</text>
+  <text x="912" y="225" class="legend">东｜樱花坡、五重塔、庭园</text>
+  <text x="912" y="261" class="legend">南｜花田、村落、入口</text>
+  <text x="912" y="297" class="legend">西｜森林、溪流、木桥</text>
+  <text x="912" y="373" class="title" style="font-size:23px">玩家动线</text>
+  <text x="912" y="414" class="legend">村口 → 花田 → 观景平台</text>
+  <text x="912" y="450" class="legend">观景平台 → 湖岸环线</text>
+  <text x="912" y="486" class="legend">环线 → 塔、森林、村落</text>
+  <text x="912" y="565" class="title" style="font-size:23px">设计原则</text>
+  <text x="912" y="607" class="legend">四周均有景观与边界</text>
+  <text x="912" y="643" class="legend">主要区域由步道串联</text>
+  <text x="912" y="679" class="legend">湖岸与塔坡形成高低差</text>
+  <text x="912" y="715" class="legend">富士山作为远景地标</text>
+  <text x="912" y="816" class="sub">概念布局，尺寸与玩法可调整</text>
+</svg>

@@ -1,0 +1,5 @@
+Captured 300 real Unity animation frames at 30fps; automated desktop glove input, no recorded sound, not headset footage.
+Frames: 300
+SimulationSeconds: 10.00002
+Hits: 4
+Errors: 

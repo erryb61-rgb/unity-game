@@ -1,0 +1,21 @@
+{
+    "advancingFrames": 120,
+    "renderers": 491,
+    "groundChecks": 10,
+    "groundHits": 10,
+    "realtimeSeconds": 0.019326400011777879,
+    "simulationSeconds": 2.000000238418579,
+    "playerGrounded": true,
+    "allMaterialsSupported": true,
+    "playerStart": {
+        "x": -1.0,
+        "y": 11.82417106628418,
+        "z": -54.0
+    },
+    "playerEnd": {
+        "x": -1.0,
+        "y": 11.82417106628418,
+        "z": -54.0
+    },
+    "errors": []
+}
