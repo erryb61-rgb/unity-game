@@ -34,6 +34,7 @@ namespace FujiBoxing
         MaterialPropertyBlock block;
         Texture2D haloTexture;
         bool built;int hover=-1;
+        int lastActivationFrame=-1;
         const int EffectLimit=6;
         long effectSequence;
         public int PooledEffectCount { get { return effects.Count; } }
@@ -54,15 +55,20 @@ namespace FujiBoxing
         {
             if(built)return;built=true;block=new MaterialPropertyBlock();
             font=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei","SimHei","Arial"},80);
+            var overlay=Shader.Find("FujiBoxing/PanelOverlay");
+            if(overlay){font.material.shader=overlay;font.material.color=Color.white;font.material.SetFloat("_AlphaOnly",1);}
             darkMaterial=MakeMaterial("Smoked slate",new Color(.025f,.045f,.070f,.66f),true);
+            if(overlay)darkMaterial.shader=overlay;
             ivoryMaterial=MakeMaterial("Ivory leather",Ivory);
             goldMaterial=MakeMaterial("Champagne metal",new Color(.81f,.59f,.27f));
             lineMaterial=MakeMaterial("Luminous fine line",Color.white,true);
+            if(overlay)lineMaterial.shader=overlay;
             var shader=Shader.Find("FujiBoxing/EnergySphere");
             ballMaterial=shader?new Material(shader){name="Energy sphere"}:MakeMaterial("Energy sphere fallback",Color.white);
             if(shader)materials.Add(ballMaterial);
             // The reference's glass is a wide, lightly tinted window with the title inset into its top edge.
             var glass=MakeMaterial("Optical glass",new Color(.33f,.55f,.77f,.060f),true);glass.renderQueue=2900;
+            if(overlay)glass.shader=overlay;
             var pane=Rounded("Glass panel",transform,new Vector3(0,.04f,.065f),1.90f,.86f,.045f,glass);
             var paneMesh=pane.GetComponent<MeshFilter>().sharedMesh;
             var glassColors=new Color[paneMesh.vertexCount];for(int i=0;i<glassColors.Length;i++)glassColors[i]=new Color(1,1,1,i==0?.35f:1f);paneMesh.colors=glassColors;
@@ -107,12 +113,15 @@ namespace FujiBoxing
                 BevelOutline("Button trim",buttons[i].transform,new Vector3(0,0,-.006f),.414f,.125f,.020f,.0014f,new Color(.98f,.79f,.47f,.75f));
                 buttonLabels[i]=Label("Button label",new[]{"开始训练","校准面板","触觉设置"}[i],buttons[i].transform,new Vector3(0,0,-.022f),.028f,Ivory,TextAnchor.MiddleCenter);
             }
+            // Only the HUD is kept readable through foreground branches. Targets and punch VFX retain scene depth.
+            lineMaterial=MakeMaterial("Depth tested effect line",Color.white,true);
             haloTexture=RadialTexture();haloMaterial=MakeMaterial("Sphere atmosphere",Color.white,true);haloMaterial.mainTexture=haloTexture;
             for(int i=0;i<EffectLimit;i++)CreateEffectSlot();
         }
         void Plate(string name,Vector3 p,float w,float h)
         {
             var mat=MakeMaterial(name+" tint",new Color(.026f,.050f,.078f,.53f),true);
+            var overlay=Shader.Find("FujiBoxing/PanelOverlay");if(overlay)mat.shader=overlay;
             var points=SoftCorners(SlantPoints(w,h,.014f),.007f);
             Polygon(name,transform,p,points,mat);
             PolygonOutline(name+" edge",transform,p+Vector3.back*.004f,points,.001f,new Color(.80f,.90f,1,.52f));
@@ -155,12 +164,17 @@ namespace FujiBoxing
         public bool TryRay(Ray ray,bool click)
         {
             int index;Vector3 point;bool hit=RaycastButton(ray,out index,out point);FocusButton(index);
-            if(click&&hit){FlashButton(index);ButtonPressed?.Invoke(index);}return hit;
+            if(click&&hit)ActivateButton(index);return hit;
         }
         public bool TouchButton(Vector3 worldPoint,bool left,float now)
         {
             Build();int hand=left?0:1,index=ButtonAt(transform.InverseTransformPoint(worldPoint),true);bool entered=index>=0&&touching[hand]!=index;touching[hand]=index;
-            if(entered&&now-lastTouch[hand]>=.45f){lastTouch[hand]=now;FlashButton(index);ButtonPressed?.Invoke(index);return true;}return false;
+            if(entered&&now-lastTouch[hand]>=.45f){lastTouch[hand]=now;return ActivateButton(index);}return false;
+        }
+        bool ActivateButton(int index)
+        {
+            if(index<0||index>=3||!buttons[index].activeSelf||lastActivationFrame==Time.frameCount)return false;
+            lastActivationFrame=Time.frameCount;FlashButton(index);ButtonPressed?.Invoke(index);return true;
         }
         int ButtonAt(Vector3 p,bool requireDepth)
         {

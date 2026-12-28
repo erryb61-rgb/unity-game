@@ -6,6 +6,8 @@
 
 画面增强版增加了通透玻璃、发光球、皮革拳套与前臂、冲击环/碎光、湖面反射与樱花近景。新版程序在 `Builds/LakesidePolished/LakesideInitial.exe`；实景动画预览在 `Previews/Lakeside-Polished-Animation.mp4`，效果记录见 [画面增强说明](docs/Lakeside-Visual-Polish.md)。
 
+本轮按概念图重做了面板轮廓、六角标题和斜切数据牌，手臂改为柱形占位，并保留控制器跟随的拳击手套。新增菜单指向/按压反馈、双手操作去重、每手独立振动与桌面瞄准环，见 [参考图对齐与交互更新](docs/Lakeside-Reference-Update.md)。
+
 桌面：鼠标瞄准，左/右键出拳，空格开始，P或Esc暂停，R重试。VIVE：先确保 VIVE Console/SteamVR 及 OpenXR 运行时正常，控制器驱动拳套，扳机或近触选择按钮。
 
 本项目构建入口已设为湖畔初练；下方保留原环境漫游场景的使用说明。自动化运行证据位于 `Previews/Lakeside-play-verification.json`，它验证桌面模拟与规则，VIVE真实手感及帧率仍需设备检查。

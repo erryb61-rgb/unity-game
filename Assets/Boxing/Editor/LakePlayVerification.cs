@@ -168,6 +168,7 @@ namespace FujiBoxing.EditorTools
                             : "No active XR headset. Desktop simulation checked; VIVE device tracking, binocular comfort and physical haptics remain untested."
                     };
                     Require(game.Session.Phase == LakePhase.Ready, "scene boots into Ready");
+                    CheckMenuInteractions();
                     var energyShader=Shader.Find("FujiBoxing/EnergySphere");
                     Require(energyShader && energyShader.isSupported && !ShaderUtil.ShaderHasError(energyShader),"volumetric energy shader compiles");
                     Require(Object.FindObjectsOfType<LakeGloveResources>().Length==2,"both detailed gloves and forearms have resource owners");
@@ -377,6 +378,32 @@ namespace FujiBoxing.EditorTools
                 Object.DestroyImmediate(image);
                 Object.DestroyImmediate(target);
             }
+        }
+
+        private static void CheckMenuInteractions()
+        {
+            var view=game.View;var center=view.ButtonCenterWorld(1);
+            var ray=new Ray(center-view.transform.forward*.4f,view.transform.forward);
+            int index;Vector3 point;
+            Require(view.RaycastButton(ray,out index,out point)&&index==1,"world-space ray finds calibration button at actual scene pose");
+            view.FocusButton(index);
+            view.RaycastButton(new Ray(center,view.transform.up),out index,out point);
+            Require(view.HoveredButton==1,"querying a second non-hitting hand does not clear focus");
+            Require(LakesideGame.SelectMenuHand(0,1,-1,false,false)==0,"left menu focus survives an off-target right hand");
+            Require(LakesideGame.SelectMenuHand(0,1,2,false,true)==1,"a new right trigger press takes menu ownership");
+            Require(LakesideGame.SelectMenuHand(1,-1,-1,false,false)==-1,"no menu target clears selection");
+            int activations=0;Action<int> counted=n=>activations++;view.ButtonPressed+=counted;
+            try{view.TryRay(ray,true);view.TouchButton(center,true,Time.unscaledTime);view.TouchButton(center,false,Time.unscaledTime);}
+            finally{view.ButtonPressed-=counted;}
+            Require(activations==1,"trigger plus near-touch and both hands dispatch only one menu action per frame");
+            view.ShowButtons(false,false,false);
+            Require(!view.RaycastButton(ray,out index,out point),"hidden gameplay buttons cannot be selected");
+            view.ShowButtons(true,true,true);view.FocusButton(-1);
+            Require(!view.RaycastButton(new Ray(center+view.transform.forward,view.transform.forward),out index,out point),"menu ray pointing away from panel is rejected");
+            var overlay=Shader.Find("FujiBoxing/PanelOverlay");
+            Require(overlay&&overlay.isSupported&&!ShaderUtil.ShaderHasError(overlay),"HUD overlay shader compiles");
+            foreach(var owner in Object.FindObjectsOfType<LakeGloveResources>())
+                Require(owner.transform.Find(LakeGloveArt.ArmPlaceholderName),"glove retains a simple cylindrical arm placeholder");
         }
 
         private static void Require(bool condition, string message)

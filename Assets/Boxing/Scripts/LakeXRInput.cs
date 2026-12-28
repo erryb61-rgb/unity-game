@@ -89,5 +89,10 @@ namespace FujiBoxing
             if (left.isValid) left.StopHaptics();
             if (right.isValid) right.StopHaptics();
         }
+        public static void StopHaptics(bool left)
+        {
+            var device=InputDevices.GetDeviceAtXRNode(left?XRNode.LeftHand:XRNode.RightHand);
+            if(device.isValid)device.StopHaptics();
+        }
     }
 }

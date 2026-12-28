@@ -5,6 +5,7 @@
 - [触觉与视觉交互设计](Boxing-Haptic-Visual-Design.md)。
 - [湖畔初练操作说明](LakesideInitial-HowToPlay.md)。
 - [湖畔初练画面增强与验证范围](Lakeside-Visual-Polish.md)。
+- [湖畔初练参考图对齐与交互更新](Lakeside-Reference-Update.md)。
 - [湖畔初练首版验证记录](LakesideInitial-Validation.md)。
 
 `ReviewAssets/v1.1` 保存策划稿引用的原始场景截图和证据清单。`../Design/BoxingConcepts` 是概念设计图，`../Previews` 是 Unity 场景渲染、动画和验证记录。真实渲染、概念图及设备测试范围请以各文档说明为准。

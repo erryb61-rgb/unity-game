@@ -45,7 +45,13 @@ namespace FujiBoxing
         string notice = "红蓝球出拳击打，绿球请等待离场";
         bool wasTracked, lastMenu, lastTriggerL, lastTriggerR, saved, calibrating;
         bool lastGripBoth, focusPaused;
-        float nextFeedback;
+        readonly float[] nextFeedback={0,0},nextHoverFeedback={0,0};
+        readonly Coroutine[] errorPulses=new Coroutine[2];
+        readonly Ray[] menuRays=new Ray[2];
+        readonly int[] menuIndices={-1,-1};
+        readonly Vector3[] menuPoints=new Vector3[2];
+        int menuPointerHand=1,menuFeedbackHand=-1,lastMenuFocus=-1;
+        LakeInputPointer pointer;
         AudioSource audioSource;
         AudioClip hitClip, errorClip, uiClip;
         string signature;
@@ -78,6 +84,7 @@ namespace FujiBoxing
             View=new GameObject("湖畔训练面板").AddComponent<LakePresentation>();
             View.gameObject.layer=5;
             View.Build();View.ButtonPressed+=Button;
+            pointer=new GameObject("Lake input pointer").AddComponent<LakeInputPointer>();pointer.Build();
             for(int i=0;i<2;i++){hands[i].model=View.CreateGlove(i==0);hands[i].forearm=hands[i].model.transform.Find(LakeGloveArt.ArmPlaceholderName);foreach(var t in hands[i].model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=5;}
             if(!viewCamera.GetComponent<LakeSceneLook>())viewCamera.gameObject.AddComponent<LakeSceneLook>();
             audioSource=gameObject.AddComponent<AudioSource>();audioSource.spatialBlend=0;audioSource.volume=.25f;
@@ -89,7 +96,7 @@ namespace FujiBoxing
             Cursor.lockState=CursorLockMode.None;Cursor.visible=!VRMode;
         }
         void OnEnable() { Application.onBeforeRender+=ApplyHead; }
-        void OnDisable() { Application.onBeforeRender-=ApplyHead;LakeXRInput.StopHaptics();foreach(var s in subscribed)s.trackingOriginUpdated-=OriginChanged;subscribed.Clear(); }
+        void OnDisable() { Application.onBeforeRender-=ApplyHead;StopFeedback();if(pointer)pointer.Hide();Cursor.visible=true;foreach(var s in subscribed)s.trackingOriginUpdated-=OriginChanged;subscribed.Clear(); }
         void SetupTracking(){SubsystemManager.GetInstances(subsystems);foreach(var s in subsystems)if(s.running){if(subscribed.Add(s))s.trackingOriginUpdated+=OriginChanged;s.TrySetTrackingOriginMode(TrackingOriginModeFlags.Floor);}}
         void OriginChanged(XRInputSubsystem subsystem)
         {
@@ -148,6 +155,7 @@ namespace FujiBoxing
         {
             if(originNeedsCalibration)Calibrate();focusPaused=false;
             ClearTargets();saved=false;PresentedTargets=0;FeedbackEvents=0;contacts.Clear();activated.Clear();ResetSamples();
+            notice="";feedbackUntil=0;lastMenuFocus=-1;
             if(!VerificationMode)RoundSeed++;random=new System.Random(RoundSeed);
             LoadRecord();Session.Start();
         }
@@ -159,16 +167,18 @@ namespace FujiBoxing
         public void ReturnToReady()
         { ClearTargets();contacts.Clear();ResetSamples();Session.Reset();resumeCountdown=0;notice="红蓝球出拳击打，绿球请等待离场"; }
         void ClearTargets()
-        { StopAllCoroutines();LakeXRInput.StopHaptics();if(audioSource)audioSource.Stop();foreach(var v in visuals.Values)if(v)v.SetActive(false);locations.Clear();activated.Clear();pendingPlacement.Clear();if(View)View.ClearEffects(); }
+        { StopFeedback();if(audioSource)audioSource.Stop();foreach(var v in visuals.Values)if(v)v.SetActive(false);locations.Clear();activated.Clear();pendingPlacement.Clear();if(View)View.ClearEffects(); }
         void ResetSamples(){foreach(var h in hands){h.baseline=false;h.sampleAt=0;}desktopPunchHand=-1;contacts.Clear();}
         void PhaseChanged()
         {
-            if(Session.Phase==LakePhase.Paused){StopAllCoroutines();LakeXRInput.StopHaptics();audioSource.Stop();View.ClearEffects();resumeCountdown=0;ResetSamples();}
-            if(Session.Phase==LakePhase.Results){StopAllCoroutines();LakeXRInput.StopHaptics();View.ClearEffects();notice="本轮结束，可以再玩或返回准备";SaveRecord();if(Session.Stars>0){View.Burst(View.transform.position+Vector3.up*.24f,Color.Lerp(Color.white,new Color(1,.76f,.25f),.5f),false);Play(uiClip);if(haptics){LakeXRInput.Pulse(true,.15f,.08f);LakeXRInput.Pulse(false,.15f,.08f);}}}
+            if(Session.Phase==LakePhase.Paused){StopFeedback();audioSource.Stop();View.ClearEffects();resumeCountdown=0;ResetSamples();}
+            if(Session.Phase==LakePhase.Results){StopFeedback();View.ClearEffects();notice="本轮结束，可以再玩或返回准备";SaveRecord();if(Session.Stars>0){View.Burst(View.transform.position+Vector3.up*.24f,Color.Lerp(Color.white,new Color(1,.76f,.25f),.5f),false);Play(uiClip);if(haptics){LakeXRInput.Pulse(true,.15f,.08f);LakeXRInput.Pulse(false,.15f,.08f);}}}
             UpdateDisplay();
         }
         void Button(int n)
         {
+            View.FlashButton(n);
+            if(VRMode&&haptics&&menuFeedbackHand>=0)LakeXRInput.Pulse(menuFeedbackHand==0,.11f,.025f);
             Play(uiClip);
             switch(Session.Phase)
             {
@@ -278,6 +288,18 @@ namespace FujiBoxing
                 bool primary=Input.GetMouseButtonDown(0),secondary=Input.GetMouseButtonDown(1);
                 Ray ray=viewCamera.ScreenPointToRay(Input.mousePosition);
                 bool over=View.TryRay(ray,primary);
+                bool aiming=false;
+                if(Session.Phase==LakePhase.Playing)
+                {
+                    float distance;var aimingPlane=new Plane(-View.transform.forward,View.transform.position);
+                    if(aimingPlane.Raycast(ray,out distance))
+                    {
+                        Vector3 point=ray.GetPoint(distance),local=View.transform.InverseTransformPoint(point);
+                        aiming=Mathf.Abs(local.x)<.90f&&local.y>-.29f&&local.y<.29f;
+                        if(aiming)pointer.Show(ray.origin,point,View.transform.forward,false,false);
+                    }
+                }
+                if(!aiming)pointer.Hide();Cursor.visible=!aiming;
                 if((primary||secondary)&&!over&&Session.Phase==LakePhase.Playing)
                 {
                     float d;var plane=new Plane(-View.transform.forward,View.transform.position);
@@ -291,12 +313,37 @@ namespace FujiBoxing
             LakeXRInput.HandSample left,right;LakeXRInput.TryHand(true,out left);LakeXRInput.TryHand(false,out right);
             bool menu=left.menu||right.menu;
             if(menu&&!lastMenu){if(Session.Phase==LakePhase.Playing||Session.Phase==LakePhase.Countdown)Session.Pause();else if(Session.Phase==LakePhase.Paused)Button(0);}lastMenu=menu;
-            for(int i=0;i<2;i++)if(hands[i].valid)
+            for(int i=0;i<2;i++)
             {
-                var s=i==0?left:right;bool old=i==0?lastTriggerL:lastTriggerR;
-                View.TryRay(new Ray(hands[i].model.transform.position,hands[i].model.transform.forward),s.trigger&&!old);
-                View.TouchButton(hands[i].current,i==0,Now);
+                menuIndices[i]=-1;
+                if(!hands[i].valid)continue;
+                menuRays[i]=new Ray(hands[i].model.transform.position,hands[i].model.transform.forward);
+                View.RaycastButton(menuRays[i],out menuIndices[i],out menuPoints[i]);
             }
+            bool leftPress=left.trigger&&!lastTriggerL,rightPress=right.trigger&&!lastTriggerR;
+            int selected=SelectMenuHand(menuPointerHand,menuIndices[0],menuIndices[1],leftPress,rightPress);
+            int focus=selected>=0?menuIndices[selected]:-1;View.FocusButton(focus);
+            if(selected>=0)
+            {
+                bool changed=menuPointerHand!=selected||lastMenuFocus!=focus;
+                menuPointerHand=selected;
+                pointer.Show(hands[selected].model.transform.TransformPoint(new Vector3(0,0,.14f)),menuPoints[selected],View.transform.forward,true,true);
+                if(changed&&haptics&&Now>=nextHoverFeedback[selected]){LakeXRInput.Pulse(selected==0,.055f,.018f);nextHoverFeedback[selected]=Now+.15f;}
+                menuFeedbackHand=selected;
+                if(selected==0?leftPress:rightPress)View.TryRay(menuRays[selected],true);
+            }
+            else if(Session.Phase!=LakePhase.Playing&&Session.Phase!=LakePhase.Countdown)
+            {
+                int hand=hands[menuPointerHand].valid?menuPointerHand:(hands[0].valid?0:1);
+                float distance;var plane=new Plane(-View.transform.forward,View.transform.position);
+                if(hands[hand].valid&&plane.Raycast(menuRays[hand],out distance)&&distance<2f)
+                    pointer.Show(hands[hand].model.transform.TransformPoint(new Vector3(0,0,.14f)),menuRays[hand].GetPoint(distance),View.transform.forward,true,false);
+                else pointer.Hide();
+            }
+            else pointer.Hide();
+            lastMenuFocus=focus;
+            for(int i=0;i<2;i++)if(hands[i].valid){menuFeedbackHand=i;View.TouchButton(hands[i].current,i==0,Now);}
+            menuFeedbackHand=-1;
             lastTriggerL=left.trigger;lastTriggerR=right.trigger;
             bool both=left.grip&&right.grip;
             if(Session.Phase==LakePhase.Ready && calibrating && lastGripBoth&&!both&&BothTracked())
@@ -305,6 +352,12 @@ namespace FujiBoxing
                 targetWidth=Mathf.Clamp(Mathf.Abs(a.x-b.x)-.1f,.4f,.95f);calibrating=false;notice="触达范围已记录，按开始进入挑战";LoadRecord();
             }
             lastGripBoth=both;
+        }
+        public static int SelectMenuHand(int previous,int leftIndex,int rightIndex,bool leftPressed,bool rightPressed)
+        {
+            if(leftPressed&&leftIndex>=0)return 0;if(rightPressed&&rightIndex>=0)return 1;
+            if(previous==0&&leftIndex>=0)return 0;if(previous==1&&rightIndex>=0)return 1;
+            return leftIndex>=0?0:rightIndex>=0?1:-1;
         }
         void Spawn(LakeBall ball)
         {
@@ -385,7 +438,12 @@ namespace FujiBoxing
                 }
                 notice=error?"误触绿球  −50  / 连击重置":"命中  +"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0");
                 feedbackUntil=Now+1;Play(error?errorClip:hitClip);
-                if(haptics&&(error||Now>=nextFeedback)){if(error){StopAllCoroutines();StartCoroutine(ErrorPulse(hitHand==0));}else LakeXRInput.Pulse(hitHand==0,.16f,.045f);nextFeedback=Now+.20f;}
+                if(haptics&&(error||Now>=nextFeedback[hitHand]))
+                {
+                    if(error){if(errorPulses[hitHand]!=null)StopCoroutine(errorPulses[hitHand]);errorPulses[hitHand]=StartCoroutine(ErrorPulse(hitHand==0));}
+                    else LakeXRInput.Pulse(hitHand==0,.16f,.045f);
+                    nextFeedback[hitHand]=Now+.12f;
+                }
             }
             else if(result=="miss"){notice="漏击：看准球体，明确出拳";feedbackUntil=Now+1;}
         }
@@ -423,8 +481,9 @@ namespace FujiBoxing
         }
         void Play(AudioClip clip){if(sound&&clip)audioSource.PlayOneShot(clip);}
         string FeedbackLabel(){return "声音"+(sound?"开":"关")+"  振动"+(haptics?"开":"关");}
-        void CycleFeedback(){if(haptics&&sound)haptics=false;else if(sound)sound=false;else if(!haptics)haptics=true;else sound=true;StopAllCoroutines();LakeXRInput.StopHaptics();}
-        IEnumerator ErrorPulse(bool left){LakeXRInput.StopHaptics();LakeXRInput.Pulse(left,.19f,.035f);yield return new WaitForSecondsRealtime(.10f);if(Session.Phase==LakePhase.Playing&&haptics)LakeXRInput.Pulse(left,.19f,.09f);}
-        void OnDestroy(){foreach(var h in hands)if(h.model)Destroy(h.model);if(View)Destroy(View.gameObject);if(hitClip)Destroy(hitClip);if(errorClip)Destroy(errorClip);if(uiClip)Destroy(uiClip);}
+        void StopFeedback(){StopAllCoroutines();for(int i=0;i<2;i++)errorPulses[i]=null;LakeXRInput.StopHaptics();}
+        void CycleFeedback(){if(haptics&&sound)haptics=false;else if(sound)sound=false;else if(!haptics)haptics=true;else sound=true;StopFeedback();}
+        IEnumerator ErrorPulse(bool left){LakeXRInput.StopHaptics(left);LakeXRInput.Pulse(left,.19f,.035f);yield return new WaitForSecondsRealtime(.10f);if(Session.Phase==LakePhase.Playing&&haptics)LakeXRInput.Pulse(left,.19f,.09f);errorPulses[left?0:1]=null;}
+        void OnDestroy(){foreach(var h in hands)if(h.model)Destroy(h.model);if(pointer)Destroy(pointer.gameObject);if(View)Destroy(View.gameObject);if(hitClip)Destroy(hitClip);if(errorClip)Destroy(errorClip);if(uiClip)Destroy(uiClip);}
     }
 }
