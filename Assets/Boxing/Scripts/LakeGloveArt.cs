@@ -4,9 +4,11 @@ using UnityEngine.Rendering;
 
 namespace FujiBoxing
 {
-    /// <summary>First-person leather glove, stitched cuff and anatomical forearm. +Z is the punch direction.</summary>
+    /// <summary>Controller-driven leather glove, stitched cuff and temporary arm column. +Z is the punch direction.</summary>
     public static class LakeGloveArt
     {
+        public const string ArmPlaceholderName = "Arm placeholder cylinder";
+
         struct Section
         {
             public float z, x, y, rx, ry;
@@ -16,19 +18,18 @@ namespace FujiBoxing
 
         public static GameObject Create(bool left)
         {
-            var root = new GameObject(left ? "Left stitched leather glove and forearm" : "Right stitched leather glove and forearm");
+            var root = new GameObject(left ? "Left controller glove and arm placeholder" : "Right controller glove and arm placeholder");
             var owner = root.AddComponent<LakeGloveResources>();
             float side = left ? 1f : -1f;
-            Texture2D leatherColor, leatherNormal, skinColor, skinNormal;
+            Texture2D leatherColor, leatherNormal;
             Grain(false, out leatherColor, out leatherNormal);
-            Grain(true, out skinColor, out skinNormal);
-            owner.Own(leatherColor); owner.Own(leatherNormal); owner.Own(skinColor); owner.Own(skinNormal);
+            owner.Own(leatherColor); owner.Own(leatherNormal);
             var leather = Material("Worn black leather", new Color(.105f,.093f,.084f), .41f, .08f, leatherColor, leatherNormal, .55f, owner);
             var ivory = Material("Warm ivory leather inset", new Color(.78f,.72f,.60f), .37f, .02f, leatherColor, leatherNormal, .38f, owner);
             var trim = Material("Champagne leather piping", new Color(.48f,.33f,.12f), .60f, .58f, null, null, 0, owner);
             var thread = Material("Waxed seam thread", new Color(.53f,.43f,.29f), .27f, .03f, null, null, 0, owner);
             var lining = Material("Dark woven cuff lining", new Color(.022f,.022f,.021f), .16f, 0, leatherColor, leatherNormal, .35f, owner);
-            var skin = Material("Forearm skin", new Color(.74f,.53f,.43f), .25f, 0, skinColor, skinNormal, .12f, owner);
+            var armColumn = Material("Temporary matte arm column", new Color(.69f,.52f,.42f), .19f, 0, null, null, 0, owner);
 
             // A raised back of hand, domed fist and slightly flattened palm, not nested sphere primitives.
             Section[] fist = {
@@ -93,18 +94,35 @@ namespace FujiBoxing
             var fastening = new[]{new Vector3(side*.049f,-.039f,-.130f),new Vector3(side*.055f,-.025f,-.126f),new Vector3(side*.057f,-.020f,-.085f),new Vector3(side*.050f,-.038f,-.081f)};
             ThreadLine("Strap fastening edge",root.transform,fastening,.0020f,trim,owner,false);
 
-            // The arm grows gently wider toward the elbow, with an elliptical wrist and soft anatomical asymmetry.
-            var forearm = new[]{
-                new Section(-.525f,.054f,.049f,-.036f,-side*.012f),
-                new Section(-.470f,.053f,.047f,-.028f,-side*.009f),
-                new Section(-.390f,.049f,.044f,-.020f,-side*.006f),
-                new Section(-.310f,.043f,.039f,-.014f,-side*.003f),
-                new Section(-.230f,.036f,.034f,-.011f,0),
-                new Section(-.166f,.031f,.029f,-.010f,0),
-                new Section(-.139f,.032f,.029f,-.009f,0)
-            };
-            Part("Visible anatomical forearm",root.transform,Lathe(forearm,52,4,.88f),skin,owner);
+            // A simple constant-radius column is intentional until tracked arms or an avatar are added.
+            // Its wrist end remains at -.139 so desktop extension stays anchored inside the glove cuff.
+            Part(ArmPlaceholderName,root.transform,Cylinder(-.525f,-.139f,.033f,-.010f,40),armColumn,owner);
             return root;
+        }
+
+        static Mesh Cylinder(float from,float to,float radius,float centerY,int sides)
+        {
+            var vertices=new List<Vector3>();var uv=new List<Vector2>();var triangles=new List<int>();
+            for(int ring=0;ring<2;ring++)for(int i=0;i<=sides;i++)
+            {
+                float angle=2*Mathf.PI*i/sides;
+                vertices.Add(new Vector3(radius*Mathf.Cos(angle),centerY+radius*Mathf.Sin(angle),ring==0?from:to));
+                uv.Add(new Vector2(i/(float)sides,ring));
+                if(ring==0&&i<sides){int a=i,b=i+1,c=i+sides+1,d=c+1;triangles.AddRange(new[]{a,b,c,b,d,c});}
+            }
+            // Separate end-cap vertices retain flat ends and smooth cylindrical sides.
+            for(int cap=0;cap<2;cap++)
+            {
+                float z=cap==0?from:to;int center=vertices.Count;
+                vertices.Add(new Vector3(0,centerY,z));uv.Add(new Vector2(.5f,.5f));
+                for(int i=0;i<=sides;i++)
+                {
+                    float angle=2*Mathf.PI*i/sides,c=Mathf.Cos(angle),s=Mathf.Sin(angle);
+                    vertices.Add(new Vector3(radius*c,centerY+radius*s,z));uv.Add(new Vector2(.5f+c*.5f,.5f+s*.5f));
+                    if(i<sides){int a=center+1+i,b=a+1;if(cap==0)triangles.AddRange(new[]{center,b,a});else triangles.AddRange(new[]{center,a,b});}
+                }
+            }
+            return Finish(vertices,uv,triangles);
         }
 
         static Material Material(string name,Color color,float smooth,float metallic,Texture2D albedo,Texture2D normal,float strength,LakeGloveResources owner)

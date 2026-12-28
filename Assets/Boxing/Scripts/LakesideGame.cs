@@ -14,6 +14,9 @@ namespace FujiBoxing
         [Range(.4f,.95f)] public float targetWidth = .7f;
         public bool haptics = true;
         public bool sound = true;
+        [Header("Tracked glove fit (relative to controller grip)")]
+        public Vector3 trackedGlovePositionOffset = Vector3.zero;
+        public Vector3 trackedGloveRotationOffset = Vector3.zero;
         public LakeSession Session { get; private set; }
         public LakePresentation View { get; private set; }
         public bool VRMode { get; private set; }
@@ -75,7 +78,7 @@ namespace FujiBoxing
             View=new GameObject("湖畔训练面板").AddComponent<LakePresentation>();
             View.gameObject.layer=5;
             View.Build();View.ButtonPressed+=Button;
-            for(int i=0;i<2;i++){hands[i].model=View.CreateGlove(i==0);hands[i].forearm=hands[i].model.transform.Find("Visible anatomical forearm");foreach(var t in hands[i].model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=5;}
+            for(int i=0;i<2;i++){hands[i].model=View.CreateGlove(i==0);hands[i].forearm=hands[i].model.transform.Find(LakeGloveArt.ArmPlaceholderName);foreach(var t in hands[i].model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=5;}
             if(!viewCamera.GetComponent<LakeSceneLook>())viewCamera.gameObject.AddComponent<LakeSceneLook>();
             audioSource=gameObject.AddComponent<AudioSource>();audioSource.spatialBlend=0;audioSource.volume=.25f;
             hitClip=MakeSound("Soft impact",.10f,95f);errorClip=MakeSound("Soft warning",.18f,230f);uiClip=MakeSound("Button tap",.04f,450f);
@@ -116,7 +119,7 @@ namespace FujiBoxing
             var forward=Vector3.ProjectOnPlane(viewCamera.transform.forward,Vector3.up).normalized;
             if(forward.sqrMagnitude<.5f)forward=desktopForward;
             View.transform.rotation=Quaternion.LookRotation(forward);
-            View.transform.position=viewCamera.transform.position+forward*(VRMode?.64f:1.20f)-Vector3.up*.10f;
+            View.transform.position=viewCamera.transform.position+forward*(VRMode?.64f:1.15f)-Vector3.up*(VRMode?.10f:0f);
             calibrating=false;contacts.Clear();ResetSamples();
             notice=VRMode?"双手舒适展开，双握持键按住后松开可记录范围":"鼠标瞄准球体，左键/右键分别模拟左右手出拳";
             feedbackUntil=Now+8;
@@ -224,7 +227,14 @@ namespace FujiBoxing
                 {
                     LakeXRInput.HandSample s;bool valid=LakeXRInput.TryHand(i==0,out s)&&s.tracked;
                     var h=hands[i];h.valid=valid;h.model.SetActive(valid);
-                    if(valid){h.model.transform.SetPositionAndRotation(Rig.TransformPoint(s.position+TrackingOffset()),Rig.rotation*s.rotation);h.current=h.model.transform.TransformPoint(new Vector3(0,0,.06f));}
+                    if(valid)
+                    {
+                        var gripRotation=Rig.rotation*s.rotation;
+                        var offset=trackedGlovePositionOffset;if(i==0)offset.x=-offset.x;
+                        var angles=trackedGloveRotationOffset;if(i==0){angles.y=-angles.y;angles.z=-angles.z;}
+                        h.model.transform.SetPositionAndRotation(Rig.TransformPoint(s.position+TrackingOffset())+gripRotation*offset,gripRotation*Quaternion.Euler(angles));
+                        h.current=h.model.transform.TransformPoint(new Vector3(0,0,.06f));
+                    }
                     else h.baseline=false;
                 }
             }
@@ -389,7 +399,7 @@ namespace FujiBoxing
                     center=calibrating?"双手舒适展开\n按住两个握持键，松开记录宽度":"红 / 蓝：出拳击打\n绿色 ×：请勿触碰\n60秒内命中16球，绿球误触不超过2次";
                     a="开始挑战";b="校准面板";c=FeedbackLabel();B=C=true;break;
                 case LakePhase.Countdown:state="准备开始";center=Mathf.CeilToInt(Session.CountdownRemaining).ToString();A=false;break;
-                case LakePhase.Playing:state="命中16球，误触不超过2次";a="暂停";break;
+                case LakePhase.Playing:state="";A=false;break;
                 case LakePhase.Paused:
                     state="已暂停，计时与判定已冻结";center=resumeCountdown>0?"准备继续  "+Mathf.CeilToInt(resumeCountdown):"双手移出目标后继续\n"+(focusPaused?"窗口失去焦点，已为你暂停":"可随时重试或返回准备");
                     a="继续";b="重新挑战";c="返回准备";B=C=true;break;

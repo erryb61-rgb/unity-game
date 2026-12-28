@@ -25,7 +25,10 @@ namespace FujiBoxing
         readonly TextMesh[] buttonLabels=new TextMesh[3];
         readonly int[] touching={-1,-1};
         readonly float[] lastTouch={-10,-10};
+        readonly float[] buttonPressedUntil={-10,-10,-10};
         TextMesh titleText,statusText,scoreText,comboText,progressText,noticeText,centerText;
+        public int HoveredButton { get { return hover; } }
+        public Vector3 ButtonCenterWorld(int index) { Build(); return buttons[Mathf.Clamp(index,0,2)].transform.position; }
         GameObject centerBacking;
         Material ballMaterial,lineMaterial,darkMaterial,ivoryMaterial,goldMaterial,haloMaterial;
         MaterialPropertyBlock block;
@@ -51,36 +54,48 @@ namespace FujiBoxing
         {
             if(built)return;built=true;block=new MaterialPropertyBlock();
             font=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei","SimHei","Arial"},80);
-            darkMaterial=MakeMaterial("Smoked slate",new Color(.018f,.038f,.065f,.78f),true);
+            darkMaterial=MakeMaterial("Smoked slate",new Color(.025f,.045f,.070f,.66f),true);
             ivoryMaterial=MakeMaterial("Ivory leather",Ivory);
             goldMaterial=MakeMaterial("Champagne metal",new Color(.81f,.59f,.27f));
             lineMaterial=MakeMaterial("Luminous fine line",Color.white,true);
             var shader=Shader.Find("FujiBoxing/EnergySphere");
             ballMaterial=shader?new Material(shader){name="Energy sphere"}:MakeMaterial("Energy sphere fallback",Color.white);
             if(shader)materials.Add(ballMaterial);
-            var glass=MakeMaterial("Optical glass",new Color(.26f,.49f,.70f,.075f),true);glass.renderQueue=2900;
-            Rounded("Glass panel",transform,new Vector3(0,.04f,.065f),1.90f,.96f,.045f,glass);
-            RoundedOutline("Outer warm edge",transform,new Vector3(0,.04f,.047f),1.90f,.96f,.045f,.0024f,Gold);
-            RoundedOutline("Inner pearl edge",transform,new Vector3(0,.04f,.041f),1.879f,.939f,.039f,.0012f,new Color(.85f,.94f,1f,.85f));
-            RoundedOutline("Edge bloom",transform,new Vector3(0,.04f,.052f),1.91f,.97f,.047f,.009f,new Color(1f,.71f,.30f,.14f));
-            // A separate nameplate breaks the long top edge, matching the game's natural landscape framing.
-            Beveled("Floating nameplate",transform,new Vector3(0,.585f,-.01f),.70f,.126f,.034f,darkMaterial);
-            BevelOutline("Nameplate rim",transform,new Vector3(0,.585f,-.015f),.70f,.126f,.034f,.0021f,Gold);
-            titleText=Label("Title","湖畔初练",transform,new Vector3(0,.59f,-.025f),.051f,Ivory,TextAnchor.MiddleCenter);
+            // The reference's glass is a wide, lightly tinted window with the title inset into its top edge.
+            var glass=MakeMaterial("Optical glass",new Color(.33f,.55f,.77f,.060f),true);glass.renderQueue=2900;
+            var pane=Rounded("Glass panel",transform,new Vector3(0,.04f,.065f),1.90f,.86f,.045f,glass);
+            var paneMesh=pane.GetComponent<MeshFilter>().sharedMesh;
+            var glassColors=new Color[paneMesh.vertexCount];for(int i=0;i<glassColors.Length;i++)glassColors[i]=new Color(1,1,1,i==0?.35f:1f);paneMesh.colors=glassColors;
+            PanelBorder("Outer warm edge",new Vector3(0,.04f,.047f),1.90f,.86f,.045f,.269f,.0019f,new Color(1f,.79f,.48f,.96f));
+            PanelBorder("Inner pearl edge",new Vector3(0,.04f,.041f),1.879f,.839f,.039f,.278f,.0009f,new Color(.84f,.94f,1f,.80f));
+            PanelBorder("Edge bloom",new Vector3(0,.04f,.052f),1.91f,.87f,.047f,.267f,.008f,new Color(1f,.71f,.30f,.11f));
+            var nameplatePoints=SoftCorners(HexPoints(.56f,.102f,.037f),.004f);
+            Polygon("Inset hexagonal nameplate",transform,new Vector3(0,.455f,-.010f),nameplatePoints,darkMaterial);
+            PolygonOutline("Nameplate glow",transform,new Vector3(0,.455f,-.012f),nameplatePoints,.007f,new Color(1f,.75f,.37f,.14f));
+            PolygonOutline("Nameplate rim",transform,new Vector3(0,.455f,-.015f),nameplatePoints,.0019f,Gold);
+            titleText=Label("Title","湖畔初练",transform,new Vector3(0,.455f,-.025f),.061f,Ivory,TextAnchor.MiddleCenter);
             for(int i=0;i<2;i++)
             {
                 float side=i==0?-1:1;
-                Polyline("Title flourish",transform,.0013f,Ivory,new[]{new Vector3(side*.265f,.586f,-.025f),new Vector3(side*.238f,.586f,-.025f),new Vector3(side*.232f,.594f,-.025f)});
+                Polyline("Title flourish",transform,.0011f,Ivory,new[]{new Vector3(side*.235f,.451f,-.025f),new Vector3(side*.210f,.451f,-.025f),new Vector3(side*.205f,.459f,-.025f)});
+                Polyline("Upper glass corner etching",transform,.0008f,new Color(.88f,.95f,1,.50f),new[]{new Vector3(side*.885f,.418f,.035f),new Vector3(side*.885f,.444f,.035f),new Vector3(side*.828f,.444f,.035f)});
+                Polyline("Lower glass corner etching",transform,.0008f,new Color(.88f,.95f,1,.34f),new[]{new Vector3(side*.885f,-.337f,.035f),new Vector3(side*.885f,-.365f,.035f),new Vector3(side*.828f,-.365f,.035f)});
             }
-            Plate("Score plate",new Vector3(-.665f,.435f,.018f),.40f,.082f);
-            Plate("Combo plate",new Vector3(.29f,.435f,.018f),.27f,.082f);
-            Plate("Time plate",new Vector3(.675f,.435f,.018f),.40f,.082f);
-            scoreText=Label("Score","得分  0",transform,new Vector3(-.665f,.435f,-.019f),.034f,Ivory,TextAnchor.MiddleCenter);
-            comboText=Label("Combo","连击  0",transform,new Vector3(.29f,.435f,-.019f),.032f,Ivory,TextAnchor.MiddleCenter);
-            progressText=Label("Progress","剩余  01:00",transform,new Vector3(.675f,.435f,-.019f),.033f,Ivory,TextAnchor.MiddleCenter);
-            statusText=Label("Status","",transform,new Vector3(0,.35f,-.019f),.0185f,new Color(.95f,.96f,1,.86f),TextAnchor.MiddleCenter);
-            Plate("Rule ribbon",new Vector3(0,-.335f,.015f),1.13f,.074f);
-            noticeText=Label("Notice","红蓝可击打    绿色勿碰",transform,new Vector3(0,-.335f,-.029f),.027f,Ivory,TextAnchor.MiddleCenter);
+            Plate("Score plate",new Vector3(-.65f,.385f,.018f),.34f,.075f);
+            Plate("Combo plate",new Vector3(.43f,.385f,.018f),.25f,.075f);
+            Plate("Time plate",new Vector3(.715f,.385f,.018f),.315f,.075f);
+            scoreText=Label("Score","得分  0",transform,new Vector3(-.65f,.385f,-.019f),.034f,Ivory,TextAnchor.MiddleCenter);
+            comboText=Label("Combo","连击  0",transform,new Vector3(.43f,.385f,-.019f),.032f,Ivory,TextAnchor.MiddleCenter);
+            progressText=Label("Progress","剩余  01:00",transform,new Vector3(.710f,.385f,-.019f),.0305f,Ivory,TextAnchor.MiddleCenter);
+            statusText=Label("Status","",transform,new Vector3(-.04f,.385f,-.019f),.0175f,new Color(.95f,.96f,1,.86f),TextAnchor.MiddleCenter);
+            // Keep the rule visible during an impact instead of replacing it with a score notification.
+            var rulePoints=SoftCorners(SlantPoints(.56f,.065f,.013f),.005f);
+            Polygon("Rule ribbon",transform,new Vector3(0,-.337f,.015f),rulePoints,darkMaterial);
+            PolygonOutline("Rule ribbon fine edge",transform,new Vector3(0,-.337f,.011f),rulePoints,.0010f,new Color(.85f,.93f,1,.62f));
+            Polyline("Rule ribbon gold left",transform,.0024f,Gold,new[]{new Vector3(-.292f,-.366f,.005f),new Vector3(-.268f,-.308f,.005f)});
+            Polyline("Rule ribbon gold right",transform,.0024f,Gold,new[]{new Vector3(.268f,-.366f,.005f),new Vector3(.292f,-.308f,.005f)});
+            Label("Persistent rules","红蓝可击打   <color=#FFD58C>绿色勿碰</color>",transform,new Vector3(0,-.323f,-.029f),.031f,Ivory,TextAnchor.MiddleCenter);
+            noticeText=Label("Notice","",transform,new Vector3(0,.310f,-.029f),.020f,Ivory,TextAnchor.MiddleCenter);
             centerBacking=Rounded("Menu glass",transform,new Vector3(0,.075f,.012f),1.34f,.40f,.035f,darkMaterial);
             RoundedOutline("Menu edge",centerBacking.transform,new Vector3(0,0,-.006f),1.34f,.40f,.035f,.0012f,new Color(.8f,.88f,1f,.35f));
             centerText=Label("Center","",transform,new Vector3(0,.075f,-.035f),.035f,Ivory,TextAnchor.MiddleCenter);centerText.lineSpacing=1.38f;
@@ -97,20 +112,22 @@ namespace FujiBoxing
         }
         void Plate(string name,Vector3 p,float w,float h)
         {
-            var mat=MakeMaterial(name+" tint",new Color(.025f,.055f,.09f,.57f),true);
-            Beveled(name,transform,p,w,h,.018f,mat);
-            BevelOutline(name+" edge",transform,p+Vector3.back*.004f,w,h,.018f,.001f,new Color(.8f,.9f,1,.48f));
+            var mat=MakeMaterial(name+" tint",new Color(.026f,.050f,.078f,.53f),true);
+            var points=SoftCorners(SlantPoints(w,h,.014f),.007f);
+            Polygon(name,transform,p,points,mat);
+            PolygonOutline(name+" edge",transform,p+Vector3.back*.004f,points,.001f,new Color(.80f,.90f,1,.52f));
         }
         public void Display(string title,string status,string score,string progress,string notice,string primary,string secondary,string tertiary)
         {
             Build();SetText(titleText,title);SetText(statusText,status);
             var match=Regex.Match(score??"",@"得分\s*(\d+)\s*连击\s*(\d+)");
-            SetText(scoreText,match.Success?"得分  <color=#FFD58C><b>"+match.Groups[1].Value+"</b></color>":score);
-            SetText(comboText,match.Success?"连击  <color=#FFD58C><b>"+match.Groups[2].Value+"</b></color>":"");
+            SetText(scoreText,match.Success?"得分  <color=#FFD58C><size=104><b>"+match.Groups[1].Value+"</b></size></color>":score);
+            SetText(comboText,match.Success?"连击  <color=#FFD58C><size=104><b>"+match.Groups[2].Value+"</b></size></color>":"");
             var time=Regex.Match(progress??"",@"剩余\s*(\d+)秒");
-            if(time.Success){int seconds=int.Parse(time.Groups[1].Value);SetText(progressText,"剩余  <color=#FFD58C><b>"+(seconds/60).ToString("00")+":"+(seconds%60).ToString("00")+"</b></color>");}
+            if(time.Success){int seconds=int.Parse(time.Groups[1].Value);SetText(progressText,"剩余  <color=#FFD58C><size=104><b>"+(seconds/60).ToString("00")+":"+(seconds%60).ToString("00")+"</b></size></color>");}
             else SetText(progressText,progress);
-            SetText(noticeText,notice);SetText(buttonLabels[0],primary);SetText(buttonLabels[1],secondary);SetText(buttonLabels[2],tertiary);
+            bool defaultRule=!string.IsNullOrEmpty(notice)&&(notice.Contains("红蓝")&&notice.Contains("绿"));
+            SetText(noticeText,defaultRule?"":notice);SetText(buttonLabels[0],primary);SetText(buttonLabels[1],secondary);SetText(buttonLabels[2],tertiary);
         }
         static void SetText(TextMesh m,string value){value=value??"";if(m.text!=value)m.text=value;}
         public void ShowButtons(bool a,bool b,bool c)
@@ -122,16 +139,28 @@ namespace FujiBoxing
         {
             Build();SetText(centerText,text);bool visible=!string.IsNullOrEmpty(text);centerText.gameObject.SetActive(visible);centerBacking.SetActive(visible);
         }
+        public bool RaycastButton(Ray ray,out int index,out Vector3 worldPoint)
+        {
+            Build();index=-1;worldPoint=Vector3.zero;
+            Vector3 origin=transform.InverseTransformPoint(ray.origin),direction=transform.InverseTransformVector(ray.direction);
+            if(Mathf.Abs(direction.z)<.00001f)return false;
+            float distance=(-.035f-origin.z)/direction.z;if(distance<=0)return false;
+            Vector3 point=origin+direction*distance;index=ButtonAt(point,false);
+            if(index<0)return false;worldPoint=transform.TransformPoint(point);return true;
+        }
+        public void FocusButton(int index)
+        {Build();SetHover(index>=0&&index<3&&buttons[index].activeSelf?index:-1);}
+        public void FlashButton(int index)
+        {Build();if(index<0||index>=3)return;buttonPressedUntil[index]=Time.unscaledTime+.15f;ApplyButtonVisual(index);}
         public bool TryRay(Ray ray,bool click)
         {
-            Build();Vector3 origin=transform.InverseTransformPoint(ray.origin),direction=transform.InverseTransformVector(ray.direction);int index=-1;
-            if(Mathf.Abs(direction.z)>.00001f){float t=(-.035f-origin.z)/direction.z;if(t>0)index=ButtonAt(origin+direction*t,false);}
-            SetHover(index);if(click&&index>=0)ButtonPressed?.Invoke(index);return index>=0;
+            int index;Vector3 point;bool hit=RaycastButton(ray,out index,out point);FocusButton(index);
+            if(click&&hit){FlashButton(index);ButtonPressed?.Invoke(index);}return hit;
         }
         public bool TouchButton(Vector3 worldPoint,bool left,float now)
         {
             Build();int hand=left?0:1,index=ButtonAt(transform.InverseTransformPoint(worldPoint),true);bool entered=index>=0&&touching[hand]!=index;touching[hand]=index;
-            if(entered&&now-lastTouch[hand]>=.45f){lastTouch[hand]=now;ButtonPressed?.Invoke(index);return true;}return false;
+            if(entered&&now-lastTouch[hand]>=.45f){lastTouch[hand]=now;FlashButton(index);ButtonPressed?.Invoke(index);return true;}return false;
         }
         int ButtonAt(Vector3 p,bool requireDepth)
         {
@@ -140,8 +169,17 @@ namespace FujiBoxing
         }
         void SetHover(int index)
         {
-            if(index==hover)return;hover=index;
-            for(int i=0;i<3;i++){SetColor(buttonSurfaces[i],i==index?new Color(.18f,.28f,.34f,.94f):new Color(.018f,.038f,.065f,.78f));buttonLabels[i].color=i==index?Gold:Ivory;}
+            if(index==hover)return;hover=index;for(int i=0;i<3;i++)ApplyButtonVisual(i);
+        }
+        void ApplyButtonVisual(int index)
+        {
+            if(!buttonSurfaces[index]||!buttonLabels[index])return;
+            bool focused=index==hover;float press=Mathf.Clamp01((buttonPressedUntil[index]-Time.unscaledTime)/.15f);
+            Color tint=focused?new Color(.13f,.23f,.31f,.88f):new Color(.025f,.045f,.070f,.66f);
+            SetColor(buttonSurfaces[index],Color.Lerp(tint,new Color(.37f,.27f,.13f,.94f),press));
+            buttonLabels[index].color=focused||press>0?Gold:Ivory;
+            buttonSurfaces[index].transform.localPosition=Vector3.forward*(press*.004f);
+            buttonLabels[index].transform.localPosition=new Vector3(0,0,-.022f+press*.004f);
         }
         public GameObject CreateTarget(BallKind kind,int id)
         {
@@ -238,6 +276,7 @@ namespace FujiBoxing
         public void ClearTargets(){foreach(var pair in targets)if(pair.Key)Discard(pair.Key);targets.Clear();}
         void Update()
         {
+            if(built)for(int i=0;i<3;i++)ApplyButtonVisual(i);
             foreach(var e in effects)
             {
                 if(!e.active)continue;e.age+=Time.deltaTime;float t=Mathf.Clamp01(e.age/e.life);
@@ -280,6 +319,34 @@ namespace FujiBoxing
         {
             var line=Line(name,parent,width,c);int n=Mathf.Max(12,Mathf.RoundToInt((end-start)/5));line.positionCount=n+1;
             for(int i=0;i<=n;i++){float a=Mathf.Lerp(start,end,(float)i/n)*Mathf.Deg2Rad;line.SetPosition(i,new Vector3(Mathf.Cos(a)*radius,Mathf.Sin(a)*radius,z));}return line;
+        }
+        void PanelBorder(string name,Vector3 position,float width,float height,float radius,float titleGap,float lineWidth,Color color)
+        {
+            var root=new GameObject(name);root.transform.SetParent(transform,false);root.layer=gameObject.layer;root.transform.localPosition=position;
+            var path=new List<Vector3>{new Vector3(titleGap,height/2,0)};
+            path.AddRange(RoundedPoints(width,height,radius));path.Add(new Vector3(-titleGap,height/2,0));
+            Polyline("Continuous glass edge",root.transform,lineWidth,color,path.ToArray());
+        }
+        void PolygonOutline(string name,Transform parent,Vector3 position,Vector3[] points,float width,Color color)
+        {
+            var root=new GameObject(name);root.transform.SetParent(parent,false);root.layer=parent.gameObject.layer;root.transform.localPosition=position;
+            var path=new Vector3[points.Length+1];Array.Copy(points,path,points.Length);path[path.Length-1]=points[0];Polyline("Outline",root.transform,width,color,path);
+        }
+        static Vector3[] SlantPoints(float width,float height,float skew)
+        {return new[]{new Vector3(-width/2+skew,height/2),new Vector3(width/2+skew,height/2),new Vector3(width/2-skew,-height/2),new Vector3(-width/2-skew,-height/2)};}
+        static Vector3[] HexPoints(float width,float height,float cut)
+        {return new[]{new Vector3(-width/2+cut,height/2),new Vector3(width/2-cut,height/2),new Vector3(width/2,0),new Vector3(width/2-cut,-height/2),new Vector3(-width/2+cut,-height/2),new Vector3(-width/2,0)};}
+        static Vector3[] SoftCorners(Vector3[] corners,float radius)
+        {
+            var points=new List<Vector3>();
+            for(int i=0;i<corners.Length;i++)
+            {
+                var corner=corners[i];var before=corners[(i+corners.Length-1)%corners.Length];var after=corners[(i+1)%corners.Length];
+                var start=corner+(before-corner).normalized*Mathf.Min(radius,Vector3.Distance(before,corner)*.4f);
+                var end=corner+(after-corner).normalized*Mathf.Min(radius,Vector3.Distance(after,corner)*.4f);
+                for(int n=0;n<=5;n++){float t=n/5f;points.Add((1-t)*(1-t)*start+2*(1-t)*t*corner+t*t*end);}
+            }
+            return points.ToArray();
         }
         GameObject Rounded(string name,Transform parent,Vector3 p,float width,float height,float radius,Material material)
         {return Polygon(name,parent,p,RoundedPoints(width,height,radius),material);}
