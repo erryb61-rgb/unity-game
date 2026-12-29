@@ -64,7 +64,7 @@ namespace FujiBoxing
             public int bestStars, bestScore, lastHits, lastGreenErrors, lastGreenAvoided;
         }
         Record record = new Record();
-        class Hand { public GameObject model; public Transform forearm; public Vector3 previous, current; public bool valid, baseline; public float sampleAt, impactAt=-10; }
+        class Hand { public GameObject model; public Vector3 previous, current; public bool valid, baseline; public float sampleAt, impactAt=-10; }
         struct Contact { public int id, hand; public float at, speed; }
 
         void Awake()
@@ -85,7 +85,7 @@ namespace FujiBoxing
             View.gameObject.layer=5;
             View.Build();View.ButtonPressed+=Button;
             pointer=new GameObject("Lake input pointer").AddComponent<LakeInputPointer>();pointer.Build();
-            for(int i=0;i<2;i++){hands[i].model=View.CreateGlove(i==0);hands[i].forearm=hands[i].model.transform.Find(LakeGloveArt.ArmPlaceholderName);foreach(var t in hands[i].model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=5;}
+            for(int i=0;i<2;i++){hands[i].model=View.CreateGlove(i==0);foreach(var t in hands[i].model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=5;}
             if(!viewCamera.GetComponent<LakeSceneLook>())viewCamera.gameObject.AddComponent<LakeSceneLook>();
             audioSource=gameObject.AddComponent<AudioSource>();audioSource.spatialBlend=0;audioSource.volume=.25f;
             hitClip=MakeSound("Soft impact",.10f,95f);errorClip=MakeSound("Soft warning",.18f,230f);uiClip=MakeSound("Button tap",.04f,450f);
@@ -274,7 +274,6 @@ namespace FujiBoxing
             }
             foreach(var h in hands)
             {
-                if(h.forearm){float extension=VRMode?1f:2.8f;h.forearm.localScale=new Vector3(1,1,extension);h.forearm.localPosition=new Vector3(0,0,-.139f*(1-extension));}
                 float t=Now-h.impactAt;
                 float squash=t<.18f?Mathf.Sin(Mathf.Clamp01(t/.18f)*Mathf.PI)*.045f:0;
                 float width=VRMode?1f:1.25f;
@@ -436,7 +435,7 @@ namespace FujiBoxing
                     Vector3 point=View.transform.TransformPoint(locations[ball.Id]);View.Burst(point,c,error);
                     View.ImpactNumber(point,error?"误触  −50":"+"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0"),c);
                 }
-                notice=error?"误触绿球  −50  / 连击重置":"命中  +"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0");
+                notice=error?"误触绿球  −50  · 连击归零":"命中  +"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0");
                 feedbackUntil=Now+1;Play(error?errorClip:hitClip);
                 if(haptics&&(error||Now>=nextFeedback[hitHand]))
                 {

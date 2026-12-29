@@ -1,0 +1,36 @@
+{
+  "source": "Unity Built-in camera renders in Play Mode; unedited PNGs",
+  "scopeA": "Independent editor-only five-ball visual preview; not formal spawn schedule",
+  "scopeBCD": "Original formal level session and collision path; desktop simulation",
+  "headsetVerified": false,
+  "images": [
+    {
+      "file": "A-VisualPreview-5Balls.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2923059,
+      "sha256": "527bf0c6001d423813f71b681ddbaebad0ab1abd54fe7f57120f03b6c4beb7f2"
+    },
+    {
+      "file": "B-Formal-Playing.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2925435,
+      "sha256": "6013afc0d70076e2686fda3ee8a4acc41fa88be05b09df976fa045b21ae9c4d0"
+    },
+    {
+      "file": "C-Formal-Hit.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3034298,
+      "sha256": "600aad21246013625884b6f6ea763f1b95a68498ba595ad8571db768697c8fe2"
+    },
+    {
+      "file": "D-Formal-GreenWarning.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3050763,
+      "sha256": "e65d80ca24c1d2afbdefe803802d7bff1c9ac0abea1e1ae3c5a703fd1fb6078d"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Shader "FujiBoxing/PanelOverlay"
         Tags { "Queue"="Transparent+50" "RenderType"="Transparent" "IgnoreProjector"="True" }
         Blend SrcAlpha OneMinusSrcAlpha
         ZWrite Off
-        ZTest Always
+        ZTest LEqual
         Cull Off
         Pass
         {

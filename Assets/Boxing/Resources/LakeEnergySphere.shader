@@ -6,7 +6,10 @@ Shader "FujiBoxing/EnergySphere"
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" "Queue"="Geometry+15" }
+        Tags { "RenderType"="Transparent" "Queue"="Transparent+10" "IgnoreProjector"="True" }
+        Blend SrcAlpha OneMinusSrcAlpha
+        ZWrite On
+        Cull Back
         Pass
         {
             CGPROGRAM
@@ -15,7 +18,7 @@ Shader "FujiBoxing/EnergySphere"
             #pragma multi_compile_instancing
             #include "UnityCG.cginc"
             #include "Lighting.cginc"
-            fixed4 _Color;
+            half4 _Color;
             struct appdata { float4 vertex:POSITION; float3 normal:NORMAL; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct v2f { float4 pos:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1; float2 uv:TEXCOORD2; UNITY_VERTEX_OUTPUT_STEREO };
             v2f vert(appdata v)
@@ -28,24 +31,37 @@ Shader "FujiBoxing/EnergySphere"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float3 n=normalize(i.normal),v=normalize(UnityWorldSpaceViewDir(i.world));
-                float3 light=normalize(UnityWorldSpaceLightDir(i.world));
-                float lambert=saturate(dot(n,light));
-                float facing=saturate(dot(n,v));float fresnel=pow(1-facing,2.9);
-                float3 halfDir=normalize(light+v);
-                float spec=pow(saturate(dot(n,halfDir)),68);
-                // A fine honeycomb follows the actual sphere UVs and catches the rim light.
-                float2 p=i.uv*float2(27,14);
+                float facing=saturate(dot(n,v));
+                float fresnel=pow(1-facing,2.7);
+                float rim=pow(1-facing,6.0);
+                float3 cameraRight=UNITY_MATRIX_V[0].xyz;
+                float3 cameraUp=UNITY_MATRIX_V[1].xyz;
+                // Broad sky reflections, a small highlight and a darker lower reflection
+                // describe a luminous glass shell without an expensive per-object GrabPass.
+                float3 reflectionLobe=normalize(v*.80+cameraUp*.61-cameraRight*.52);
+                float broad=pow(saturate(dot(n,reflectionLobe)),19);
+                float glint=pow(saturate(dot(n,reflectionLobe)),94);
+                float lowerReflection=pow(saturate(dot(n,normalize(v*.40-cameraUp*.92))),12);
+                float skyBand=pow(saturate(dot(n,normalize(v*.23+cameraUp*.97))),7);
+                // Larger cells remain readable at the normal first-person training distance.
+                float2 p=i.uv*float2(19,10);
                 float2 period=float2(1,1.73205);
-                float2 a=fmod(p,period)-period*.5;
-                float2 b=fmod(p-period*.5,period)-period*.5;
+                float2 a=frac(p/period)*period-period*.5;
+                float2 b=frac((p-period*.5)/period)*period-period*.5;
                 float2 gv=dot(a,a)<dot(b,b)?a:b;
                 float dist=max(dot(abs(gv),float2(.5,.866025)),abs(gv.x));
-                float cell=smoothstep(.452,.482,dist);
-                float3 base=_Color.rgb*(.23+.70*lambert);
-                base+=_Color.rgb*(fresnel*1.30+cell*.105);
-                base+=float3(.74,.88,1)*(fresnel*.29+spec*1.25);
-                base+=_Color.rgb*.12*pow(facing,4);
-                return half4(base,1);
+                float aa=max(fwidth(dist),.006);
+                float cell=1-smoothstep(.006,.006+aa,abs(dist-.5));
+                cell*=smoothstep(.10,.45,facing);
+                float3 tint=pow(max(_Color.rgb,float3(.001,.001,.001)),1.12);
+                float3 body=tint*(.30+.18*facing+.52*fresnel);
+                body*=1-lowerReflection*.30;
+                body+=tint*cell*.13+float3(.15,.23,.31)*cell*.030;
+                body+=float3(.34,.55,.76)*skyBand*.07;
+                body+=lerp(tint,float3(.76,.91,1),.62)*(broad*.32+glint*.55);
+                body+=lerp(tint,float3(.82,.96,1),.57)*rim*1.0;
+                float alpha=lerp(.94,.99,saturate(fresnel*1.35))*_Color.a;
+                return half4(body,alpha);
             }
             ENDCG
         }

@@ -171,7 +171,7 @@ namespace FujiBoxing.EditorTools
                     CheckMenuInteractions();
                     var energyShader=Shader.Find("FujiBoxing/EnergySphere");
                     Require(energyShader && energyShader.isSupported && !ShaderUtil.ShaderHasError(energyShader),"volumetric energy shader compiles");
-                    Require(Object.FindObjectsOfType<LakeGloveResources>().Length==2,"both detailed gloves and forearms have resource owners");
+                    Require(Object.FindObjectsOfType<LakeGloveResources>().Length==2,"both detailed gloves have resource owners");
                     bool normalsValid=true;
                     foreach(var owner in Object.FindObjectsOfType<LakeGloveResources>())foreach(var filter in owner.GetComponentsInChildren<MeshFilter>())
                     {
@@ -181,7 +181,7 @@ namespace FujiBoxing.EditorTools
                     Require(normalsValid,"leather and stitch mesh normals and tangents stay finite");
                     int pool=game.View.PooledEffectCount;
                     for(int i=0;i<12;i++)game.View.Burst(game.View.transform.position,Color.cyan,i%2==0);
-                    Require(game.View.PooledEffectCount==pool && pool==6 && game.View.ActiveEffectCount<=6,"impact burst uses fixed six-slot pool");
+                    Require(game.View.PooledEffectCount==pool && pool==12 && game.View.ActiveEffectCount<=6,"impact uses six contact slots plus six score slots");
                     bool ringReadable=true;foreach(var line in game.View.GetComponentsInChildren<LineRenderer>(true))if(line.name=="Impact white core"&&(line.startWidth<.0005f||line.startWidth>.02f))ringReadable=false;
                     Require(ringReadable,"impact rings retain readable physical width");
                     game.View.ClearEffects();Require(game.View.ActiveEffectCount==0,"clear hides all pooled impact effects");
@@ -403,7 +403,11 @@ namespace FujiBoxing.EditorTools
             var overlay=Shader.Find("FujiBoxing/PanelOverlay");
             Require(overlay&&overlay.isSupported&&!ShaderUtil.ShaderHasError(overlay),"HUD overlay shader compiles");
             foreach(var owner in Object.FindObjectsOfType<LakeGloveResources>())
-                Require(owner.transform.Find(LakeGloveArt.ArmPlaceholderName),"glove retains a simple cylindrical arm placeholder");
+            {
+                Require(!owner.transform.Find(LakeGloveArt.ArmPlaceholderName),"long cylindrical arm has been removed");
+                var cuff=owner.transform.Find(LakeGloveArt.ShortCuffName);
+                Require(cuff&&cuff.GetComponent<MeshFilter>().sharedMesh.bounds.size.z<.05f,"glove retains only a short sleeve cuff");
+            }
         }
 
         private static void Require(bool condition, string message)

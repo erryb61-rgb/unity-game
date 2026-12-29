@@ -1,0 +1,33 @@
+{
+  "baseline": "0c6822b",
+  "session": {
+    "unchanged": true,
+    "sha256": "2ee67f29b59a7ca389a0121b832a02575fe9560c857cb1ef806144868b305a47"
+  },
+  "ruleAssertions": {
+    "unchanged": true,
+    "sha256": "18207614eb49615e25509b9514ae54987c2c16c4b00892a920069dfad3c1f0e7"
+  },
+  "xrInput": {
+    "unchanged": true,
+    "sha256": "41b56620c943615707b164b50b3e2b34a1ce6fc9af026e5ad7f7c8507441ce78"
+  },
+  "unchangedMethods": {
+    "BeginRound": true,
+    "Spawn": true,
+    "PlaceBall": true,
+    "ResolveContacts": true,
+    "SweepSphere": true,
+    "ReadActions": true,
+    "ErrorPulse": true,
+    "CycleFeedback": true
+  },
+  "sameCamera": true,
+  "cameraSerialized": {
+    "m_LocalRotation": "{x: 0.02617695, y: 0, z: 0, w: 0.99965733}",
+    "m_LocalPosition": "{x: 0, y: 0.65, z: 0}",
+    "m_LocalScale": "{x: 1, y: 1, z: 1}",
+    "m_Father": "{fileID: 1026642252}",
+    "FOV": "62"
+  }
+}

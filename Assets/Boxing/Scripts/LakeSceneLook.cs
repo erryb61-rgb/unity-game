@@ -60,10 +60,10 @@ namespace FujiBoxing
             if(waters==null)return;
             foreach(var water in waters)
             {
-                water.textureSize=512;water.reflectionLayers=~((1<<4)|(1<<5));water.sourceCamera=GetComponent<Camera>();
+                water.textureSize=1024;water.reflectionLayers=~((1<<4)|(1<<5));water.sourceCamera=GetComponent<Camera>();
                 water.enabled=!wasVR;
                 var r=water.GetComponent<Renderer>();
-                var block=new MaterialPropertyBlock();r.GetPropertyBlock(block);block.SetFloat("_ReflectionStrength",wasVR?.04f:.70f);block.SetFloat("_WaveStrength",.055f);r.SetPropertyBlock(block);
+                var block=new MaterialPropertyBlock();r.GetPropertyBlock(block);block.SetFloat("_ReflectionStrength",wasVR?.04f:.52f);block.SetFloat("_WaveStrength",.055f);r.SetPropertyBlock(block);
             }
         }
         void OnRenderImage(RenderTexture source,RenderTexture dest)
