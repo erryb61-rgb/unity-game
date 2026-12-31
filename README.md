@@ -4,9 +4,9 @@
 
 第1关已新增到 `Assets/Scenes/LakesideInitial.unity`。用 Unity 2022.3.62f3c1 打开后点击 **Play**，选择“开始挑战”：60秒内击打红蓝球并避开绿球，支持 VIVE PC VR 和无头显的鼠标试玩。详细操作见 [湖畔初练运行说明](docs/LakesideInitial-HowToPlay.md)。
 
-当前视觉返工 V2 加强了完整命中光环、碎光与加粗描边浮字，将前景改为淡粉小花簇及疏密露土，并把拳套视觉缩至 90%、提亮炭灰皮革。已通过的球体、面板、构图和玩法保持不变。Windows 程序在本机 `Builds/LakesideVisualReworkV2/LakesideInitial.exe`，必须保留整个同目录运行文件。四张原始截图与逐项对照见 [V2 验收记录](docs/Lakeside-Visual-Rework-V2.md)，历史基线见 [V1 记录](docs/Lakeside-Visual-Rework-V1.md)。
+当前 V3 在 V2 上继续收小并提亮拳套，加入 5 连击金环、10 连击金色边缘、误触短红闪及 150ms 球壳出生动画，并细调石路、远山与中景樱花。Windows 程序在本机 `Builds/LakesideVisualReworkV3/LakesideInitial.exe`，须保留整个配套文件夹。六张原图和逐项证据见 [V3 验收记录](docs/Lakeside-Visual-Rework-V3.md)，历史基线见 [V2 记录](docs/Lakeside-Visual-Rework-V2.md)。
 
-V2 仅返工第 1 关视觉，保留原有玩法、计分、判定、时长、出球节奏及双手独立触觉。原有 333 条规则断言在 V2 再次通过。五球同屏图为明确标注的独立视觉验收预览，不是正式关卡新增模式。历史画面增强与交互过程分别保留在 [画面增强说明](docs/Lakeside-Visual-Polish.md) 和 [参考图对齐与交互更新](docs/Lakeside-Reference-Update.md)。
+V3 仅优化第 1 关视觉，保留原有玩法、计分、判定、时长、出球节奏及双手独立触觉。原有 333 条规则断言在 V3 再次通过。五球同屏图为明确标注的独立视觉验收预览，不是正式关卡新增模式。历史画面增强与交互过程分别保留在 [画面增强说明](docs/Lakeside-Visual-Polish.md) 和 [参考图对齐与交互更新](docs/Lakeside-Reference-Update.md)。
 
 桌面：鼠标瞄准，左/右键出拳，空格开始，P或Esc暂停，R重试。VIVE：先确保 VIVE Console/SteamVR 及 OpenXR 运行时正常，控制器驱动拳套，扳机或近触选择按钮。
 
@@ -18,7 +18,7 @@ V2 仅返工第 1 关视觉，保留原有玩法、计分、判定、时长、�
 
 克隆仓库后，在 Unity Hub 中添加包含 `Assets`、`Packages`、`ProjectSettings` 的仓库根目录，用 Unity 2022.3.62f3c1 打开并等待资源导入、依赖包恢复。打开 `Assets/Scenes/LakesideInitial.unity` 后点击 **Play**，即可试玩湖畔初练。
 
-完整策划方案、PDF、配图和操作说明见 [docs 资料目录](docs/README.md)。本仓库保留源项目及精选演示，`Library`、`Builds` 和其他本地生成目录不上传。克隆后可重新生成本版 Windows 程序：Unity 菜单 **Fuji Boxing > Build Visual Rework V2 Windows**，或调用 `FujiBoxing.EditorTools.LakesideBuild.BuildVisualReworkV2()`。
+完整策划方案、PDF、配图和操作说明见 [docs 资料目录](docs/README.md)。本仓库保留源项目及精选演示，`Library`、`Builds` 和其他本地生成目录不上传。克隆后可重新生成本版 Windows 程序：Unity 菜单 **Fuji Boxing > Build Visual Rework V3 Windows**，或调用 `FujiBoxing.EditorTools.LakesideBuild.BuildVisualReworkV3()`。
 
 ## 打开与运行
 

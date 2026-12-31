@@ -39,12 +39,14 @@ namespace FujiBoxing
         const int EffectLimit=6;
         long effectSequence;
         LakeContactArt contactArt;
+        LakeEdgeFeedback edgeFeedback;
         void Awake(){contactArt=gameObject.AddComponent<LakeContactArt>();contactArt.Build();}
         public int PooledEffectCount { get { return effects.Count+(contactArt?contactArt.PooledCount:0); } }
         public int ActiveEffectCount { get { int count=contactArt?contactArt.ActiveCount:0;foreach(var effect in effects)if(effect.active)count++;return count; } }
         sealed class TargetArt
         {
             public BallKind kind;public Transform visual;public Renderer ball,halo;
+            public LakeTargetBirthVisual birth;
             public LineRenderer timer;public Color color;public TextMesh label;public GameObject cross;
             public float size=.72f,phase;public bool wasPreview=true;
         }
@@ -216,23 +218,26 @@ namespace FujiBoxing
             Polyline("Forbidden diagonal 1",cross.transform,.013f,Ivory,new[]{new Vector3(-.038f,-.038f,0),new Vector3(.038f,.038f,0)});
             Polyline("Forbidden diagonal 2",cross.transform,.013f,Ivory,new[]{new Vector3(-.038f,.038f,0),new Vector3(.038f,-.038f,0)});
             cross.SetActive(kind==BallKind.Green);
-            targets[root]=new TargetArt{kind=kind,visual=visual,ball=sphere,halo=halo,timer=timer,color=color,label=mark,cross=cross,phase=id*1.67f};return root;
+            var birth=root.AddComponent<LakeTargetBirthVisual>();visual.localScale=Vector3.one*birth.ScaleFactor;
+            targets[root]=new TargetArt{kind=kind,visual=visual,ball=sphere,halo=halo,timer=timer,color=color,label=mark,cross=cross,birth=birth,phase=id*1.67f};return root;
         }
         static Color ColorFor(BallKind kind){return kind==BallKind.Red?Red:kind==BallKind.Blue?Blue:Green;}
         public void RecolorTarget(GameObject target,BallKind kind)
         {
             TargetArt art;if(!target||!targets.TryGetValue(target,out art))return;art.kind=kind;art.color=ColorFor(kind);art.size=.72f;art.wasPreview=true;
+            art.birth.Begin();art.visual.localScale=Vector3.one*art.birth.ScaleFactor;
             art.ball.transform.localScale=Vector3.one*(kind==BallKind.Green?.16f:.14f);SetColor(art.ball,art.color);SetText(art.label,"");art.label.color=Ivory;art.cross.SetActive(kind==BallKind.Green);art.timer.startColor=art.timer.endColor=art.color;
         }
-        public void TargetProgress(GameObject target,float normalized,bool preview,bool touched)
+        public void TargetProgress(GameObject target,float normalized,bool preview,bool touched,float visualDelta=-1)
         {
             TargetArt art;if(!target||!targets.TryGetValue(target,out art))return;
-            float desired=preview?.72f:1f;art.size=Mathf.MoveTowards(art.size,desired,Time.deltaTime*3.5f);
+            art.birth.Advance(visualDelta<0?Time.deltaTime:visualDelta);
             // Visual breathing never displaces the stable gameplay anchor.
             float breath=preview?1f:1f+.012f*Mathf.Sin(Time.time*2.2f+art.phase);
-            art.visual.localScale=Vector3.one*art.size*breath;art.visual.localPosition=Vector3.up*(Mathf.Sin(Time.time*1.5f+art.phase)*.0015f);
+            art.visual.localScale=Vector3.one*art.birth.ScaleFactor*breath;art.visual.localPosition=Vector3.up*(Mathf.Sin(Time.time*1.5f+art.phase)*.0015f);
             Color color=touched?new Color(.16f,.28f,.19f):art.color;if(preview)color*=.48f;color.a=1;SetColor(art.ball,color);
-            SetColor(art.halo,new Color(color.r,color.g,color.b,preview?.10f:touched?.07f:.30f));
+            SetColor(art.halo,new Color(color.r,color.g,color.b,(preview?.10f:touched?.07f:.30f)+art.birth.HaloAlpha));
+            art.halo.transform.localScale=Vector3.one*(.21f*art.birth.HaloScaleFactor);
             art.label.color=new Color(1,1,1,preview?.35f:.85f);SetText(art.label,"");
             art.cross.SetActive(art.kind==BallKind.Green);
             var camera=Camera.main;
@@ -293,9 +298,12 @@ namespace FujiBoxing
             chosen.art.SetActive(!numberMode);chosen.art.transform.localScale=Vector3.one;
             chosen.number.gameObject.SetActive(numberMode);return chosen;
         }
-        public void Burst(Vector3 worldPosition,Color color,bool error)
+        public void Burst(Vector3 worldPosition,Color color,bool error,int combo=0,bool leftHand=true)
         {
-            Build();contactArt.Play(worldPosition,transform.rotation,color,error);
+            Build();contactArt.Play(worldPosition,transform.rotation,color,error,combo,leftHand);
+            var camera=Camera.main;
+            if(!edgeFeedback&&camera)edgeFeedback=camera.GetComponent<LakeEdgeFeedback>()??camera.gameObject.AddComponent<LakeEdgeFeedback>();
+            if(edgeFeedback)edgeFeedback.Contact(error,combo);
         }
         public void ImpactNumber(Vector3 position,string text,Color color)
         {
@@ -303,7 +311,7 @@ namespace FujiBoxing
             effect.color=Color.Lerp(color,Ivory,.85f);effect.life=.78f;TextTint(effect.number,effect.color);SetText(effect.number,text);
             foreach(var stroke in effect.numberOutline){SetText(stroke,text);TextTint(stroke,new Color(.025f,.04f,.07f,.95f));}
         }
-        public void ClearEffects(){if(contactArt)contactArt.Clear();foreach(var e in effects){e.active=false;e.age=0;if(e.root)e.root.SetActive(false);}}
+        public void ClearEffects(){if(contactArt)contactArt.Clear();if(edgeFeedback)edgeFeedback.Clear();foreach(var e in effects){e.active=false;e.age=0;if(e.root)e.root.SetActive(false);}}
         public void ClearTargets(){foreach(var pair in targets)if(pair.Key)Discard(pair.Key);targets.Clear();}
         void Update()
         {

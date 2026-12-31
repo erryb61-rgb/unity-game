@@ -225,7 +225,7 @@ namespace FujiBoxing
                 GameObject v;if(!visuals.TryGetValue(ball.Id,out v)||!v)continue;
                 bool visible=ball.Spawned&&!ball.Resolved;
                 v.SetActive(visible);
-                if(visible)View.TargetProgress(v,Mathf.Clamp01((ball.ExpiresAt-Session.Time)/2.4f),!ball.Active,ball.Touched);
+                if(visible)View.TargetProgress(v,Mathf.Clamp01((ball.ExpiresAt-Session.Time)/2.4f),!ball.Active,ball.Touched,Session.Phase==LakePhase.Playing?Step:0);
             }
             UpdateDisplay();
         }
@@ -237,6 +237,7 @@ namespace FujiBoxing
                 {
                     LakeXRInput.HandSample s;bool valid=LakeXRInput.TryHand(i==0,out s)&&s.tracked;
                     var h=hands[i];h.valid=valid;h.model.SetActive(valid);
+                    h.model.GetComponent<LakeGloveVisualPose>().SetPunchReach(0,viewCamera.transform.right);
                     if(valid)
                     {
                         var gripRotation=Rig.rotation*s.rotation;
@@ -270,6 +271,7 @@ namespace FujiBoxing
                     Quaternion guard=viewCamera.transform.rotation*Quaternion.Euler(-5,i==0?8:-8,i==0?-12:12);
                     Quaternion punching=Quaternion.LookRotation((desktopAim-rest).sqrMagnitude>.01f?(desktopAim-rest).normalized:viewCamera.transform.forward,Vector3.up)*Quaternion.Euler(0,0,i==0?-7:7);
                     h.model.transform.SetPositionAndRotation(h.current,Quaternion.Slerp(guard,punching,reach));
+                    h.model.GetComponent<LakeGloveVisualPose>().SetPunchReach(reach,viewCamera.transform.right);
                 }
             }
             foreach(var h in hands)
@@ -432,7 +434,7 @@ namespace FujiBoxing
                 hands[hitHand].impactAt=Now;
                 if(locations.ContainsKey(ball.Id))
                 {
-                    Vector3 point=View.transform.TransformPoint(locations[ball.Id]);View.Burst(point,c,error);
+                    Vector3 point=View.transform.TransformPoint(locations[ball.Id]);View.Burst(point,c,error,Session.Combo,hitHand==0);
                     View.ImpactNumber(point,error?"误触  −50":"+"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0"),c);
                 }
                 notice=error?"误触绿球  −50  · 连击归零":"命中  +"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0");

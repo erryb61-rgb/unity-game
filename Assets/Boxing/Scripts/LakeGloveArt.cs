@@ -10,9 +10,9 @@ namespace FujiBoxing
         // Kept for source compatibility with earlier scene integration; no arm column is generated.
         public const string ArmPlaceholderName = "Arm placeholder cylinder";
         public const string ShortCuffName = "Short charcoal sleeve cuff";
-        // Visual-only V2 sizing: keep the authored knuckle/contact plane at +0.143 m.
+        // V3 is another 15% smaller than V2 (.90 * .85), around the same contact plane.
         // Scaling around that plane reduces the silhouette without changing the tracked root or game sweep.
-        const float VisualScale = .90f;
+        const float VisualScale = .765f;
         static readonly Vector3 VisualPivot = new Vector3(0, .015f, .143f);
 
         struct Section
@@ -30,7 +30,7 @@ namespace FujiBoxing
             Texture2D leatherColor, leatherNormal;
             Grain(false, out leatherColor, out leatherNormal);
             owner.Own(leatherColor); owner.Own(leatherNormal);
-            var leather = Material("Soft charcoal leather", new Color(.165f,.157f,.148f), .46f, .06f, leatherColor, leatherNormal, .49f, owner);
+            var leather = Material("Lifted blue grey leather", new Color(.22f,.26f,.31f), .46f, .06f, leatherColor, leatherNormal, .49f, owner);
             var ivory = Material("Warm ivory leather inset", new Color(.78f,.72f,.60f), .37f, .02f, leatherColor, leatherNormal, .38f, owner);
             var trim = Material("Champagne leather piping", new Color(.48f,.33f,.12f), .60f, .58f, null, null, 0, owner);
             var thread = Material("Waxed seam thread", new Color(.53f,.43f,.29f), .27f, .03f, null, null, 0, owner);
@@ -108,6 +108,7 @@ namespace FujiBoxing
                 new Section(-.158f,.042f,.034f,-.010f),
                 new Section(-.155f,.040f,.032f,-.010f)
             },48,2,1),sleeve,owner);
+            root.AddComponent<LakeGloveVisualPose>().Initialize(left);
             return root;
         }
 

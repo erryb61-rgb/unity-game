@@ -200,6 +200,21 @@ namespace FujiBoxing.EditorTools
                     }
                     Require(outlinedScores==6&&outlineStrokes==48,"every active score is bold with an eight-direction outline");
                     game.View.ClearEffects();
+                    var birthTarget=game.View.CreateTarget(BallKind.Blue,10001);var anchor=birthTarget.transform.localPosition;
+                    var shell=birthTarget.transform.Find("Animated energy shell");
+                    game.View.TargetProgress(birthTarget,1,true,false,0);
+                    Require(Mathf.Abs(shell.localScale.x-.60f)<.001f,"new target shell starts at sixty percent without moving its anchor");
+                    game.View.TargetProgress(birthTarget,1,true,false,.075f);float halfBirth=shell.localScale.x;
+                    Require(halfBirth>.70f&&halfBirth<.90f,"birth shell and halo advance visibly halfway through 150ms");
+                    game.View.TargetProgress(birthTarget,1,true,false,0);
+                    Require(Mathf.Abs(shell.localScale.x-halfBirth)<.001f,"paused visual delta freezes birth animation");
+                    game.View.TargetProgress(birthTarget,1,true,false,.075f);
+                    Require(Mathf.Abs(shell.localScale.x-1)<.001f&&birthTarget.transform.localPosition==anchor&&game.Session.Time==0&&game.Session.Phase==LakePhase.Ready,"150ms visual birth reaches full scale while session clock and target anchor stay unchanged");
+                    game.View.ClearTargets();game.View.ClearEffects();
+                    game.View.Burst(game.View.transform.position,Color.blue,false,5);
+                    bool goldTier=false;foreach(var line in game.View.GetComponentsInChildren<LineRenderer>())if(line.name=="Contact expansion ring")goldTier|=line.startColor.r>line.startColor.b&&line.transform.localScale.x>1.1f;
+                    Require(goldTier,"five-combo feedback is gold and larger while using the existing pool");
+                    game.View.ClearEffects();
                     report.ready = true;
                     Require(!game.VRMode, "automated glove test requires desktop fallback; do not masquerade as a hardware test");
                     firstFrame = Time.frameCount;

@@ -1,0 +1,50 @@
+{
+  "source": "Raw Unity Built-in camera renders in advancing Editor Play Mode, no retouch/compositing",
+  "scopeA": "Independent editor-only five-ball preview; not formal spawn schedule",
+  "scopeBCDEF": "Formal session, original scheduled targets and swept desktop contacts; combo five and ten earned without setting scores",
+  "headsetVerified": false,
+  "images": [
+    {
+      "file": "A-VisualPreview-5Balls.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2777307,
+      "sha256": "fbcd91a364163bef1e92777c3858e69abe6365e9970cec5c7ecb34aa7b5b4f89"
+    },
+    {
+      "file": "B-Formal-Playing.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2778540,
+      "sha256": "0969c0741e9f229927e3454d45a2fdb61ef3f4a4084e11a3a988421d7b92d726"
+    },
+    {
+      "file": "C-Formal-Hit.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2842773,
+      "sha256": "136a6b22272ced083a362a1a8655b4b57d65e4c455a682bf271285d78467a97e"
+    },
+    {
+      "file": "D-Formal-GreenWarning.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2816725,
+      "sha256": "efaaf67774473b1c42274bbaeffc87439255bc46b36a6bad58a793ec9acb88e9"
+    },
+    {
+      "file": "E-Combo5-GoldHit.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2792725,
+      "sha256": "5ecd632b7f478320a5573b21bcc955898429ec973c1a9bbd1286be774e83606a"
+    },
+    {
+      "file": "F-Combo10-GoldEdge.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2797503,
+      "sha256": "3c405f3e1dd4fdb339d92fb8e6d080ee5190cb66f88d684a42bdefbc77008d4c"
+    }
+  ]
+}

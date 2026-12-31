@@ -26,8 +26,8 @@ namespace FujiBoxing
             public Vector3[] directions;
             public float age,life,verticalOffset;
             public long order;
-            public Color color;
-            public bool active,error;
+            public Color color,ringColor;
+            public bool active,error,gold,leftHand;
         }
 
         public int PooledCount { get { Build(); return Capacity; } }
@@ -45,15 +45,18 @@ namespace FujiBoxing
             for(int i=0;i<Capacity;i++)slots[i]=CreateSlot(i);
         }
 
-        public void Play(Vector3 point,Quaternion planeRotation,Color color,bool error)
+        public void Play(Vector3 point,Quaternion planeRotation,Color color,bool error,int combo=0,bool leftHand=true)
         {
             Build();Slot chosen=null;
             foreach(var slot in slots)if(!slot.active){chosen=slot;break;}
             if(chosen==null){chosen=slots[0];foreach(var slot in slots)if(slot.order<chosen.order)chosen=slot;}
             chosen.active=true;chosen.age=0;chosen.life=.46f;chosen.color=color;
             chosen.order=++sequence;chosen.error=error;
+            chosen.leftHand=leftHand;
+            chosen.gold=!error&&combo>=5;chosen.ringColor=chosen.gold?new Color(1,.73f,.22f):color;
             float panelY=transform.InverseTransformPoint(point).y;
-            chosen.verticalOffset=panelY>.12f?-.055f:panelY<-.12f?.055f:0f;
+            float inward=chosen.gold?.085f:.055f;
+            chosen.verticalOffset=panelY>.12f?-inward:panelY<-.12f?inward:0f;
             chosen.root.SetPositionAndRotation(point,planeRotation);chosen.root.localScale=Vector3.one;
             chosen.root.gameObject.SetActive(true);
             Apply(chosen);
@@ -118,21 +121,21 @@ namespace FujiBoxing
             if(slot.error)fade*=.60f+.40f*Mathf.Pow(Mathf.Cos(t*Mathf.PI*2),2);
             float compression=Mathf.Sin(Mathf.Clamp01(t/.52f)*Mathf.PI);
             slot.shell.gameObject.SetActive(t<.60f);
-            slot.shell.localPosition=new Vector3(.080f,.025f,.005f);
+            slot.shell.localPosition=new Vector3(slot.leftHand?.080f:-.080f,.025f,.005f);
             slot.shell.localScale=new Vector3(.143f+compression*.013f,.135f-compression*.016f,.052f-compression*.024f);
             var shellColor=slot.color;shellColor.a=Mathf.Clamp01((.60f-t)/.22f)*.92f;Tint(slot.shellRenderer,shellColor);
             slot.glow.localPosition=new Vector3(.025f,.015f,-.125f);
             slot.glow.localScale=Vector3.one*(.19f+.035f*t);
-            var glowColor=Color.Lerp(slot.color,new Color(1,.94f,.83f),.36f);glowColor.a=fade*(slot.error?.65f:.78f);
+            var glowColor=Color.Lerp(slot.ringColor,new Color(1,.94f,.83f),.36f);glowColor.a=fade*(slot.error?.65f:.78f);
             Tint(slot.glowRenderer,glowColor);
             for(int i=0;i<6;i++)
             {
                 // The annulus grows outside the glove silhouette, with a hard maximum
                 // extent below the approved HUD. All contact art still uses depth testing.
-                float expansion=1+.11f*(1-Mathf.Pow(1-t,3));
+                float expansion=(1+.11f*(1-Mathf.Pow(1-t,3)))*(slot.gold?1.12f:1);
                 slot.arcs[i].transform.localScale=Vector3.one*expansion;
                 slot.arcs[i].transform.localPosition=Vector3.up*slot.verticalOffset;
-                var color=i<3?Color.Lerp(slot.color,Color.white,i==0?.63f:.38f):slot.color;
+                var color=i<3?Color.Lerp(slot.ringColor,Color.white,i==0?.63f:.38f):slot.ringColor;
                 color.a=fade*(i<3?1f:.34f);
                 slot.arcs[i].startColor=slot.arcs[i].endColor=color;
                 slot.arcs[i].widthMultiplier=(i<3?.008f:.019f)*(1-t*.35f);
@@ -147,7 +150,7 @@ namespace FujiBoxing
                 float angle=Mathf.Atan2(slot.directions[i].y,slot.directions[i].x)*Mathf.Rad2Deg-90;
                 slot.petals[i].localRotation=Quaternion.Euler((i%3-1)*12,(i%4-1)*10,angle+(i%2==0?1:-1)*t*35);
                 slot.petals[i].localScale=new Vector3(.72f+(i%3)*.20f,.85f+(i%4)*.20f,1)*(1-t*.55f);
-                var color=i%6==0?new Color(1,.95f,.87f):Color.Lerp(slot.color,Color.white,.38f);
+                var color=i%6==0?new Color(1,.95f,.87f):Color.Lerp(slot.ringColor,Color.white,.38f);
                 color.r*=1.4f;color.g*=1.4f;color.b*=1.4f;color.a=fade;Tint(slot.petalRenderers[i],color);
             }
         }
