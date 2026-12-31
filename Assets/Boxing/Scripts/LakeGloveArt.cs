@@ -10,6 +10,10 @@ namespace FujiBoxing
         // Kept for source compatibility with earlier scene integration; no arm column is generated.
         public const string ArmPlaceholderName = "Arm placeholder cylinder";
         public const string ShortCuffName = "Short charcoal sleeve cuff";
+        // Visual-only V2 sizing: keep the authored knuckle/contact plane at +0.143 m.
+        // Scaling around that plane reduces the silhouette without changing the tracked root or game sweep.
+        const float VisualScale = .90f;
+        static readonly Vector3 VisualPivot = new Vector3(0, .015f, .143f);
 
         struct Section
         {
@@ -26,7 +30,7 @@ namespace FujiBoxing
             Texture2D leatherColor, leatherNormal;
             Grain(false, out leatherColor, out leatherNormal);
             owner.Own(leatherColor); owner.Own(leatherNormal);
-            var leather = Material("Worn black leather", new Color(.105f,.093f,.084f), .46f, .06f, leatherColor, leatherNormal, .49f, owner);
+            var leather = Material("Soft charcoal leather", new Color(.165f,.157f,.148f), .46f, .06f, leatherColor, leatherNormal, .49f, owner);
             var ivory = Material("Warm ivory leather inset", new Color(.78f,.72f,.60f), .37f, .02f, leatherColor, leatherNormal, .38f, owner);
             var trim = Material("Champagne leather piping", new Color(.48f,.33f,.12f), .60f, .58f, null, null, 0, owner);
             var thread = Material("Waxed seam thread", new Color(.53f,.43f,.29f), .27f, .03f, null, null, 0, owner);
@@ -237,6 +241,7 @@ namespace FujiBoxing
         }
         static Mesh Finish(List<Vector3> vertices,List<Vector2> uv,List<int> triangles)
         {
+            for(int i=0;i<vertices.Count;i++)vertices[i]=VisualPivot+(vertices[i]-VisualPivot)*VisualScale;
             var mesh=new Mesh{name="Original stitched boxing mesh"};if(vertices.Count>65535)mesh.indexFormat=IndexFormat.UInt32;
             mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();
             var normals=mesh.normals;

@@ -1,0 +1,36 @@
+{
+  "source": "Unity Built-in camera renders in advancing Editor Play Mode; raw unedited PNGs",
+  "scopeA": "Independent editor-only five-ball visual preview; not formal spawn schedule",
+  "scopeBCD": "Original formal session, desktop glove animation and swept contacts",
+  "headsetVerified": false,
+  "images": [
+    {
+      "file": "A-VisualPreview-5Balls.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2849819,
+      "sha256": "4afe496ea54c1796d53af6181ae440e8b063397ac26150e700afa844a22e4857"
+    },
+    {
+      "file": "B-Formal-Playing.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2850105,
+      "sha256": "02446ad0e76c21f688fd99146955a4a7cfa0d7dbab65d61b5965521d15262821"
+    },
+    {
+      "file": "C-Formal-Hit.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2918749,
+      "sha256": "1377b4de4ef3e82f58e6dab49574119dbbb75255fc4084c49e7e962e2a50085c"
+    },
+    {
+      "file": "D-Formal-GreenWarning.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2927936,
+      "sha256": "478928a7b3cd004920859d2980144ccfd60b09a0055414e777dba3ce883d043a"
+    }
+  ]
+}

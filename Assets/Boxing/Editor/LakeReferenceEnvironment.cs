@@ -29,6 +29,172 @@ namespace FujiBoxing.EditorTools
             Debug.Log("LAKE_REFERENCE_ENVIRONMENT_OK: clear HUD margins, wider Fuji, eastern pagoda, softer phlox and open blue water.");
         }
 
+        /// <summary>V2 changes flowers only. The approved camera, architecture, lighting and UI are not rebuilt.</summary>
+        [MenuItem("Fuji Boxing/Apply V2 Flowerbeds Only")]
+        public static void ApplyV2Flowerbeds()
+        {
+            if(!Camera.main||Camera.main.gameObject.scene.path!="Assets/Scenes/LakesideInitial.unity")
+                throw new InvalidOperationException("V2 flowerbeds are limited to the saved LakesideInitial scene.");
+            var frame=GameObject.Find("Lake | Polished spring foreground");
+            if(!frame)throw new InvalidOperationException("The approved foreground frame is missing.");
+            Directory.CreateDirectory(Out);AssetDatabase.Refresh();
+            var shader=Shader.Find("FujiBoxing/Pale Layered Phlox");
+            if(!shader)throw new InvalidOperationException("Import the V2 pale phlox shader before applying flowers.");
+
+            // A flower-only shader lightens the existing cushion texture and adds broad,
+            // irregular gaps. It is never assigned to cherry blossoms, trees or the lake.
+            var meadow=Copy(AssetDatabase.LoadAssetAtPath<Material>(Out+"/Reference_Lake_PhloxCushion.mat"),"V2_PaleMeadowPhlox");
+            ConfigureV2Phlox(meadow,shader,frame.transform.position,.74f,.065f);
+            meadow.SetFloat("_ReplaceNear",1);meadow.SetVector("_FrameRight",frame.transform.right);meadow.SetVector("_FrameForward",frame.transform.forward);
+            foreach(var renderer in Object.FindObjectsOfType<MeshRenderer>())
+                if(renderer.name.StartsWith("Shibazakura flowers ",StringComparison.Ordinal))
+                {renderer.sharedMaterial=meadow;renderer.shadowCastingMode=ShadowCastingMode.Off;}
+
+            var previous=frame.transform.Find("Reference | Side flowerbeds");
+            if(previous)Object.DestroyImmediate(previous.gameObject);
+            var oldV2=frame.transform.Find("V2 | Pale layered flowerbeds");
+            if(oldV2)Object.DestroyImmediate(oldV2.gameObject);
+            BuildV2Flowerbeds(frame.transform,shader);
+            AssetDatabase.SaveAssets();
+            Debug.Log("LAKE_V2_FLOWERBEDS_OK: pale pink/ivory, mounded clumps, density gaps and irregular path edges; approved composition untouched.");
+        }
+
+        static void ConfigureV2Phlox(Material material,Shader shader,Vector3 origin,float density,float lift)
+        {
+            if(!material)throw new InvalidOperationException("Missing source cushion material.");
+            material.shader=shader;material.SetColor("_Color",Color.white);
+            material.SetColor("_Pink",new Color(.98f,.75f,.81f));
+            material.SetColor("_Ivory",new Color(1f,.94f,.93f));
+            material.SetFloat("_PaleMix",.69f);material.SetFloat("_Saturation",.31f);
+            material.SetFloat("_Cutoff",.43f);material.SetFloat("_Density",density);
+            material.SetFloat("_Lift",lift);material.SetVector("_Origin",origin);
+            material.SetFloat("_Wind",.004f);EditorUtility.SetDirty(material);
+        }
+
+        static void BuildV2Flowerbeds(Transform frame,Shader shader)
+        {
+            var root=new GameObject("V2 | Pale layered flowerbeds").transform;root.SetParent(frame,false);
+            float floor=FujiRealism.Ground(Camera.main.transform.position.x,Camera.main.transform.position.z)-Camera.main.transform.position.y;
+            var soil=Copy(AssetDatabase.LoadAssetAtPath<Material>("Assets/FujiRealism/Materials/Scanned grass earth.mat"),"V2_FlowerbedEarth");
+            soil.color=new Color(.47f,.47f,.37f);soil.mainTextureScale=new Vector2(1.1f,1.1f);
+            var petals=Copy(AssetDatabase.LoadAssetAtPath<Material>("Assets/Boxing/Art/Environment/Lake_PhloxCushion.mat"),"V2_ClosePalePhlox");
+            ConfigureV2Phlox(petals,shader,frame.position,1f,0f);
+            // Close flowers have explicit five-lobed petal silhouettes and colored centres;
+            // no dense photographic cushion is stretched over a large ground-facing fan.
+            petals.mainTexture=Texture2D.whiteTexture;petals.SetFloat("_PaleMix",0);petals.SetFloat("_ReplaceNear",0);
+            var leaves=Copy(petals,"V2_LowMossFoliage");leaves.mainTexture=Texture2D.whiteTexture;
+            leaves.SetFloat("_PaleMix",0);leaves.SetFloat("_Saturation",.62f);
+            leaves.SetColor("_Color",new Color(.32f,.40f,.24f));leaves.SetFloat("_Cutoff",.2f);
+            var random=new System.Random(230286);
+            for(int side=-1;side<=1;side+=2)
+            {
+                var groundV=new List<Vector3>();var groundUV=new List<Vector2>();var groundT=new List<int>();
+                var petalV=new List<Vector3>();var petalUV=new List<Vector2>();var petalT=new List<int>();var petalC=new List<Color>();
+                var leafV=new List<Vector3>();var leafUV=new List<Vector2>();var leafT=new List<int>();var leafC=new List<Color>();
+                const int rows=40,columns=15;
+                for(int z=0;z<=rows;z++)for(int x=0;x<=columns;x++)
+                {
+                    float forward=Mathf.Lerp(-1.5f,5.8f,z/(float)rows),u=x/(float)columns;
+                    float inner=V2InnerEdge(forward,side),outer=3.98f+.13f*Mathf.Sin(forward*2.2f+side);
+                    float px=side*Mathf.Lerp(inner,outer,u);
+                    float hill=Mathf.PerlinNoise(px*1.9f+13,forward*1.4f+6);
+                    float y=floor+.11f+.045f*hill+.045f*Mathf.Sin(u*Mathf.PI);
+                    groundV.Add(new Vector3(px,y,forward));groundUV.Add(new Vector2(px,forward));
+                    if(z<rows&&x<columns){int a=z*(columns+1)+x,b=a+1,c=a+columns+1,d=c+1;groundT.AddRange(side<0?new[]{a,b,c,b,d,c}:new[]{a,c,b,b,c,d});}
+                }
+
+                // Small individual phlox heads sit among narrow leaves. Extend the actual
+                // flower geometry beyond the terrace so it blends into the distant field.
+                const int clumpRows=46,clumpColumns=30;
+                for(int z=0;z<clumpRows;z++)for(int x=0;x<clumpColumns;x++)
+                {
+                    float forward=Mathf.Lerp(-1.30f,12.9f,(z+.5f)/(float)clumpRows)+(float)(random.NextDouble()-.5)*.21f;
+                    float u=(x+.5f)/(float)clumpColumns;
+                    float inner=V2InnerEdge(forward,side),px=side*Mathf.Lerp(inner,12.2f,u)+(float)(random.NextDouble()-.5)*.21f;
+                    float patch=Mathf.PerlinNoise(px*1.40f+27,forward*1.15f+14);
+                    float density=Mathf.Lerp(.65f,.93f,Mathf.InverseLerp(-1.3f,10f,forward));
+                    if(random.NextDouble()>density || patch<.26f)continue;
+                    float moundRadius=.105f+(float)random.NextDouble()*.105f;
+                    float moundHeight=.045f+(float)random.NextDouble()*.070f;
+                    float groundY=V2PlantGround(frame,px,forward,floor);
+                    var center=new Vector3(px,groundY,forward);
+                    float shade=.70f+(float)random.NextDouble()*.28f;
+                    for(int leaf=0;leaf<8;leaf++)
+                    {
+                        float a=leaf*Mathf.PI*.25f+(float)random.NextDouble()*.25f;
+                        V2Leaf(center,a,moundRadius*(.55f+(float)random.NextDouble()*.45f),moundHeight*.55f,Color.white*shade,leafV,leafUV,leafT,leafC);
+                    }
+                    int heads=8+(int)(random.NextDouble()*6);
+                    for(int head=0;head<heads;head++)
+                    {
+                        float a=(float)random.NextDouble()*Mathf.PI*2,spread=(float)random.NextDouble()*moundRadius*.74f;
+                        var point=center+new Vector3(Mathf.Cos(a)*spread,moundHeight*.62f+(float)random.NextDouble()*.038f,Mathf.Sin(a)*spread);
+                        float radius=.024f+(float)random.NextDouble()*.018f;
+                        var tint=Color.Lerp(new Color(.80f,.43f,.56f),new Color(.98f,.82f,.85f),(float)random.NextDouble());
+                        V2FlowerHead(point,radius,a,tint,petalV,petalUV,petalT,petalC);
+                    }
+                }
+                MeshObject("V2 undulating earth "+side,Mesh("V2_BedEarth_"+side,groundV,groundUV,groundT,null),soil,root);
+                MeshObject("V2 moss beneath flower clumps "+side,Mesh("V2_BedFoliage_"+side,leafV,leafUV,leafT,leafC),leaves,root);
+                MeshObject("V2 raised pale phlox "+side,Mesh("V2_BedPalePhlox_"+side,petalV,petalUV,petalT,petalC),petals,root);
+            }
+            var boulder=GameObject.Find("Shore boulder");var filter=boulder?boulder.GetComponent<MeshFilter>():null;
+            var stone=AssetDatabase.LoadAssetAtPath<Material>(Out+"/Reference_BedEdgestone.mat");
+            if(filter&&filter.sharedMesh&&stone)for(int side=-1;side<=1;side+=2)for(int i=0;i<13;i++)
+            {
+                if(i%4==1)continue;
+                float z=-1.25f+i*.54f+(float)(random.NextDouble()-.5)*.18f;
+                var edge=MeshObject("V2 scattered bed-edge pebble",filter.sharedMesh,stone,root);
+                edge.transform.localPosition=new Vector3(side*(V2InnerEdge(z,side)+.025f),floor+.14f,z);
+                edge.transform.localScale=new Vector3(.10f+(float)random.NextDouble()*.10f,.065f,.13f+(float)random.NextDouble()*.08f);
+                edge.transform.localRotation=Quaternion.Euler(0,(float)random.NextDouble()*360,0);
+            }
+        }
+
+        static float V2InnerEdge(float forward,int side)
+        {
+            return 1.28f+.10f*Mathf.Sin(forward*2.15f+side*.7f)+.055f*Mathf.Sin(forward*5.1f+side*1.8f);
+        }
+
+        static float V2PlantGround(Transform frame,float x,float z,float floor)
+        {
+            var world=frame.TransformPoint(new Vector3(x,0,z));
+            world.y=FujiRealism.Ground(world.x,world.z)+.055f;
+            float original=frame.InverseTransformPoint(world).y;
+            float outside=Mathf.Max(Mathf.InverseLerp(3.55f,4.15f,Mathf.Abs(x)),Mathf.InverseLerp(4.8f,6.5f,z));
+            return Mathf.Lerp(floor+.145f,original,Mathf.SmoothStep(0,1,outside));
+        }
+
+        static void V2Leaf(Vector3 center,float angle,float length,float height,Color color,List<Vector3> vertices,List<Vector2> uv,List<int> triangles,List<Color> colors)
+        {
+            var along=new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));var across=new Vector3(-along.z,0,along.x);
+            int start=vertices.Count;
+            vertices.Add(center);vertices.Add(center+along*length*.52f-across*.012f+Vector3.up*height*.55f);
+            vertices.Add(center+along*length+Vector3.up*height);vertices.Add(center+along*length*.52f+across*.012f+Vector3.up*height*.55f);
+            uv.AddRange(new[]{Vector2.zero,new Vector2(.3f,.5f),Vector2.one,new Vector2(.7f,.5f)});
+            colors.AddRange(new[]{color*.74f,color,color*.87f,color});triangles.AddRange(new[]{start,start+2,start+1,start,start+3,start+2});
+        }
+
+        static void V2FlowerHead(Vector3 center,float radius,float angle,Color color,List<Vector3> vertices,List<Vector2> uv,List<int> triangles,List<Color> colors)
+        {
+            const int segments=20;int start=vertices.Count;
+            vertices.Add(center+Vector3.up*.004f);uv.Add(Vector2.one*.5f);colors.Add(color*.64f);
+            for(int i=0;i<=segments;i++)
+            {
+                float a=i*Mathf.PI*2/segments,shape=.54f+.46f*Mathf.Pow(.5f+.5f*Mathf.Cos(a*5),.55f);
+                float raised=.001f+radius*.12f*(.5f+.5f*Mathf.Cos(a*5));
+                vertices.Add(center+new Vector3(Mathf.Cos(a+angle)*radius*shape,raised,Mathf.Sin(a+angle)*radius*shape));
+                uv.Add(new Vector2(.5f+.5f*Mathf.Cos(a),.5f+.5f*Mathf.Sin(a)));colors.Add(color);
+                if(i<segments)triangles.AddRange(new[]{start,start+i+2,start+i+1});
+            }
+            int dot=vertices.Count;vertices.Add(center+Vector3.up*.0055f);uv.Add(Vector2.one*.5f);colors.Add(new Color(.67f,.44f,.17f));
+            for(int i=0;i<=6;i++)
+            {
+                float a=i*Mathf.PI/3;vertices.Add(center+new Vector3(Mathf.Cos(a)*radius*.13f,.005f,Mathf.Sin(a)*radius*.13f));
+                uv.Add(Vector2.one*.5f);colors.Add(new Color(.91f,.68f,.29f));if(i<6)triangles.AddRange(new[]{dot,dot+i+2,dot+i+1});
+            }
+        }
+
         static Material Copy(Material source,string name)
         {
             if(!source)return null;
@@ -229,10 +395,17 @@ namespace FujiBoxing.EditorTools
 
         static Mesh Mesh(string name,List<Vector3> vertices,List<Vector2> uv,List<int> triangles,List<Color> colors)
         {
-            var mesh=new Mesh{name=name};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);
+            var mesh=new Mesh{name=name,indexFormat=vertices.Count>65535?IndexFormat.UInt32:IndexFormat.UInt16};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);
             if(colors!=null)mesh.SetColors(colors);mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
             string path=Out+"/"+name+".asset";var saved=AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if(saved){EditorUtility.CopySerialized(mesh,saved);Object.DestroyImmediate(mesh);EditorUtility.SetDirty(saved);return saved;}
+            if(saved)
+            {
+                // Update the live Mesh API as well as the asset bytes. CopySerialized can
+                // leave the old GPU buffers visible until a fresh Editor loads the asset.
+                saved.Clear();saved.indexFormat=mesh.indexFormat;saved.SetVertices(vertices);saved.SetUVs(0,uv);saved.SetTriangles(triangles,0);
+                if(colors!=null)saved.SetColors(colors);saved.RecalculateNormals();saved.RecalculateTangents();saved.RecalculateBounds();
+                Object.DestroyImmediate(mesh);EditorUtility.SetDirty(saved);return saved;
+            }
             AssetDatabase.CreateAsset(mesh,path);return mesh;
         }
 

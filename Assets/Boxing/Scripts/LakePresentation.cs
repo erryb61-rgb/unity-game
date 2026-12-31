@@ -52,7 +52,7 @@ namespace FujiBoxing
         {
             public GameObject root,art;public LineRenderer[] rings;
             public Transform[] flecks;public Renderer[] renderers;public Vector3[] directions;
-            public Color color;public float age,life;public bool error,active,numberMode;public long sequence;public TextMesh number;public Transform flash;
+            public Color color;public float age,life;public bool error,active,numberMode;public long sequence;public TextMesh number;public TextMesh[] numberOutline;public Transform flash;
         }
         public void Build()
         {
@@ -268,7 +268,16 @@ namespace FujiBoxing
                 var renderer=shard.AddComponent<MeshRenderer>();renderer.sharedMaterial=lineMaterial;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
                 effect.flecks[i]=shard.transform;effect.renderers[i]=renderer;
             }
-            effect.number=Label("Floating score","",root.transform,Vector3.zero,.031f,Ivory,TextAnchor.MiddleCenter);
+            effect.number=Label("Floating score","",root.transform,Vector3.zero,.043f,Ivory,TextAnchor.MiddleCenter);
+            effect.number.fontStyle=FontStyle.Bold;effect.number.GetComponent<Renderer>().sortingOrder=32;
+            effect.numberOutline=new TextMesh[8];
+            for(int i=0;i<effect.numberOutline.Length;i++)
+            {
+                float angle=i*Mathf.PI/4;
+                var stroke=Label("Floating score outline","",effect.number.transform,new Vector3(Mathf.Cos(angle)*.0015f,Mathf.Sin(angle)*.0015f,.0004f),.043f,new Color(.025f,.04f,.07f,.95f),TextAnchor.MiddleCenter);
+                stroke.fontStyle=FontStyle.Bold;var renderer=stroke.GetComponent<Renderer>();renderer.sortingOrder=31;renderer.sharedMaterial.SetFloat("_ZTest",8);
+                effect.numberOutline[i]=stroke;
+            }
             root.SetActive(false);effects.Add(effect);return effect;
         }
         Effect AcquireEffect(bool numberMode)
@@ -291,7 +300,8 @@ namespace FujiBoxing
         public void ImpactNumber(Vector3 position,string text,Color color)
         {
             var effect=AcquireEffect(true);var local=transform.InverseTransformPoint(position);local.y=Mathf.Min(local.y+.055f,.235f);local.z-=.02f;effect.root.transform.position=transform.TransformPoint(local);
-            effect.color=Color.Lerp(color,Ivory,.65f);effect.life=.43f;TextTint(effect.number,effect.color);SetText(effect.number,text);
+            effect.color=Color.Lerp(color,Ivory,.85f);effect.life=.78f;TextTint(effect.number,effect.color);SetText(effect.number,text);
+            foreach(var stroke in effect.numberOutline){SetText(stroke,text);TextTint(stroke,new Color(.025f,.04f,.07f,.95f));}
         }
         public void ClearEffects(){if(contactArt)contactArt.Clear();foreach(var e in effects){e.active=false;e.age=0;if(e.root)e.root.SetActive(false);}}
         public void ClearTargets(){foreach(var pair in targets)if(pair.Key)Discard(pair.Key);targets.Clear();}
@@ -302,7 +312,12 @@ namespace FujiBoxing
             {
                 if(!e.active)continue;e.age+=Time.deltaTime;float t=Mathf.Clamp01(e.age/e.life);
                 if(!e.root||t>=1){e.active=false;if(e.root)e.root.SetActive(false);continue;}
-                if(e.numberMode){e.root.transform.position+=transform.up*(Time.deltaTime*.07f);var c=e.color;c.a=1-t;TextTint(e.number,c);continue;}
+                if(e.numberMode)
+                {
+                    e.root.transform.position+=transform.up*(Time.deltaTime*.05f);
+                    float alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.38f,1,t));var c=e.color;c.a=alpha;TextTint(e.number,c);
+                    foreach(var stroke in e.numberOutline)TextTint(stroke,new Color(.025f,.04f,.07f,.95f*alpha));continue;
+                }
                 float expansion=1f+.95f*(1-Mathf.Pow(1-t,3));e.art.transform.localScale=Vector3.one*expansion;
                 for(int r=0;r<e.rings.Length;r++){Color c=r==0?new Color(1.8f,1.5f,1.15f):e.color*1.45f;c.a=(1-t)*(r==0?.9f:.85f);e.rings[r].startColor=e.rings[r].endColor=c;e.rings[r].widthMultiplier=1-t*.65f;}
                 if(e.flash)e.flash.gameObject.SetActive(t<.22f);

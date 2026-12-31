@@ -182,11 +182,23 @@ namespace FujiBoxing.EditorTools
                     int pool=game.View.PooledEffectCount;
                     for(int i=0;i<12;i++)game.View.Burst(game.View.transform.position,Color.cyan,i%2==0);
                     Require(game.View.PooledEffectCount==pool && pool==12 && game.View.ActiveEffectCount<=6,"impact uses six contact slots plus six score slots");
-                    bool ringReadable=true;foreach(var line in game.View.GetComponentsInChildren<LineRenderer>(true))if(line.name=="Impact white core"&&(line.startWidth<.0005f||line.startWidth>.02f))ringReadable=false;
-                    Require(ringReadable,"impact rings retain readable physical width");
+                    bool ringReadable=true;int contactRings=0;
+                    foreach(var line in game.View.GetComponentsInChildren<LineRenderer>())if(line.name=="Contact expansion ring")
+                    {
+                        contactRings++;
+                        if(line.positionCount<65||line.widthMultiplier<.005f||line.widthMultiplier>.025f||line.startColor.a<.5f||Vector3.Distance(line.GetPosition(0),line.GetPosition(line.positionCount-1))>.0001f)ringReadable=false;
+                    }
+                    Require(ringReadable&&contactRings==6,"all pooled contacts have a visible-width complete expansion ring");
                     game.View.ClearEffects();Require(game.View.ActiveEffectCount==0,"clear hides all pooled impact effects");
                     for(int i=0;i<12;i++)game.View.ImpactNumber(game.View.transform.position,"+100",Color.white);
                     Require(game.View.PooledEffectCount==pool && game.View.ActiveEffectCount<=6,"floating score uses the same bounded pool");
+                    int outlinedScores=0,outlineStrokes=0;
+                    foreach(var text in game.View.GetComponentsInChildren<TextMesh>())
+                    {
+                        if(text.name=="Floating score"&&text.fontStyle==FontStyle.Bold&&text.text=="+100")outlinedScores++;
+                        if(text.name=="Floating score outline"&&text.text=="+100")outlineStrokes++;
+                    }
+                    Require(outlinedScores==6&&outlineStrokes==48,"every active score is bold with an eight-direction outline");
                     game.View.ClearEffects();
                     report.ready = true;
                     Require(!game.VRMode, "automated glove test requires desktop fallback; do not masquerade as a hardware test");

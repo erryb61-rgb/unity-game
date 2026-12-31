@@ -11,15 +11,23 @@ namespace FujiBoxing.EditorTools
     [InitializeOnLoad]
     public static class LakeReferenceCapture
     {
-        const string Key="Lake.ReworkV1Capture",Folder="Previews/LakesideReworkV1";
+        const string Key="Lake.ReworkV1Capture";
+        static string Folder { get { return SessionState.GetString(Key+"Folder","Previews/LakesideReworkV1"); } }
         static LakesideGame game;static int stage,frame,hitFrame;
         static readonly List<string> errors=new List<string>(),evidence=new List<string>();
         static readonly List<GameObject> preview=new List<GameObject>();
         static LakeReferenceCapture(){EditorApplication.update+=Tick;Application.logMessageReceived+=Log;}
         public static void Begin()
+        { BeginRevision(false); }
+        public static void BeginV2()
+        { BeginRevision(true); }
+        static void BeginRevision(bool v2)
         {
+            errors.Clear();evidence.Clear();preview.Clear();game=null;stage=0;
+            SessionState.SetString(Key+"Folder",v2?"Previews/LakesideReworkV2":"Previews/LakesideReworkV1");
             var scene=EditorSceneManager.OpenScene("Assets/Scenes/LakesideInitial.unity");
-            LakeReferenceEnvironment.Apply();EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Directory.CreateDirectory(Folder);
+            if(v2)LakeReferenceEnvironment.ApplyV2Flowerbeds();else LakeReferenceEnvironment.Apply();
+            EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Directory.CreateDirectory(Folder);
             SessionState.SetBool(Key,true);SessionState.SetString(Key+"Start",DateTime.UtcNow.ToString("O"));EditorApplication.EnterPlaymode();
         }
         static void Log(string text,string trace,LogType type){if(SessionState.GetBool(Key,false)&&(type==LogType.Error||type==LogType.Exception))errors.Add(text);}
@@ -64,9 +72,11 @@ namespace FujiBoxing.EditorTools
         }
         static void Capture(string name,string scope)
         {
+            if((name.StartsWith("C-")||name.StartsWith("D-"))&&game.View.ActiveEffectCount==0)
+                throw new InvalidOperationException("Contact evidence must contain active feedback.");
             var camera=game.viewCamera;var previous=camera.targetTexture;var active=RenderTexture.active;
             var target=new RenderTexture(1920,1080,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){antiAliasing=4};var image=new Texture2D(1920,1080,TextureFormat.RGB24,false);
-            try{ShaderUtil.allowAsyncCompilation=false;camera.targetTexture=target;camera.Render();camera.Render();RenderTexture.active=target;image.ReadPixels(new Rect(0,0,1920,1080),0,0);image.Apply();File.WriteAllBytes(Folder+"/"+name,image.EncodeToPNG());evidence.Add(name+" | "+scope+" | phase="+game.Session.Phase+", time="+game.Session.Time+", score="+game.Session.Score+", combo="+game.Session.Combo+", hits="+game.Session.Hits+", greenErrors="+game.Session.GreenErrors);}
+            try{ShaderUtil.allowAsyncCompilation=false;camera.targetTexture=target;camera.Render();camera.Render();RenderTexture.active=target;image.ReadPixels(new Rect(0,0,1920,1080),0,0);image.Apply();File.WriteAllBytes(Folder+"/"+name,image.EncodeToPNG());evidence.Add(name+" | "+scope+" | phase="+game.Session.Phase+", time="+game.Session.Time+", score="+game.Session.Score+", combo="+game.Session.Combo+", hits="+game.Session.Hits+", greenErrors="+game.Session.GreenErrors+", activeFeedbackSlots="+game.View.ActiveEffectCount);}
             finally{camera.targetTexture=previous;RenderTexture.active=active;Object.DestroyImmediate(image);Object.DestroyImmediate(target);}
         }
         static void Finish(bool ok){SessionState.SetBool(Key,false);Time.captureFramerate=0;EditorApplication.Exit(ok?0:1);}

@@ -1,0 +1,378 @@
+{
+  "baseline": "1132ee2",
+  "passed": true,
+  "protectedFiles": {
+    "Assets/Boxing/Scripts/LakeSession.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "2ee67f29b59a7ca389a0121b832a02575fe9560c857cb1ef806144868b305a47"
+    },
+    "Assets/Boxing/Editor/LakeRulesVerification.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "18207614eb49615e25509b9514ae54987c2c16c4b00892a920069dfad3c1f0e7"
+    },
+    "Assets/Boxing/Scripts/LakeXRInput.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "41b56620c943615707b164b50b3e2b34a1ce6fc9af026e5ad7f7c8507441ce78"
+    },
+    "Assets/Boxing/Scripts/LakesideGame.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "76dcf6e1780c3cc3df965ba147dff78f39093922fe6479addc29a5b8d1b14e1e"
+    },
+    "Assets/Boxing/Scripts/LakeSceneLook.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "99e9def5e60242ab9cc544c34606aafa9a0ed6ddaaeab8090637c6dcf409160b"
+    },
+    "Assets/Boxing/Resources/LakeEnergySphere.shader": {
+      "unchanged": true,
+      "sha256NormalizedLF": "2e0bec80ab2f98ae0bbf9bc7469a5783b3d17d582e1ceaf8b401bdb8f855ce04"
+    },
+    "Assets/Boxing/Resources/LakePanelGlass.shader": {
+      "unchanged": true,
+      "sha256NormalizedLF": "4f603e20dd002bafeceb938c485dbaa4849cc69fe08de4536e694cc50f749af2"
+    },
+    "Assets/Boxing/Resources/LakePanelText.shader": {
+      "unchanged": true,
+      "sha256NormalizedLF": "237ab8072712becca380832b2b42196cc1aff5977dc38ee6b4245e94adc2ce4f"
+    },
+    "Assets/Boxing/Resources/LakePanelOverlay.shader": {
+      "unchanged": true,
+      "sha256NormalizedLF": "026713c25823a619a9354aba4aa7ec1141eed86a4c7da3284e4211b0c61a1c19"
+    },
+    "Assets/Boxing/Resources/LakeReferenceFujiSnow.shader": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1ca561a11dc5c6ccdaa75a77c7d710920e57f491aede9fb4b80588d3cbf55377"
+    },
+    "Assets/Boxing/Resources/LakeReferenceWater.shader": {
+      "unchanged": true,
+      "sha256NormalizedLF": "55e298bd53022578cfd899214021e882eaa0da346fd0ce267f913b6d36314b84"
+    },
+    "Packages/manifest.json": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1b964a9f36fbd6eac2144fa42b59729da769fc8d193d240dfba2aa03072a9060"
+    },
+    "Packages/packages-lock.json": {
+      "unchanged": true,
+      "sha256NormalizedLF": "032b916424e6d1a9912ac8e3d190fed4f1a281b1fa7d4ba87c44d7b79453c815"
+    },
+    "ProjectSettings/AudioManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "9a554916fe138ebcad8443ee9b079363ecc72795c39d0e80f5f7ca99e2c6f5e7"
+    },
+    "ProjectSettings/ClusterInputManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+    },
+    "ProjectSettings/DynamicsManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "62fd35da36080a098d3e9f90cf4af6c655fe582091c33e505b812cf9aa36fee1"
+    },
+    "ProjectSettings/EditorBuildSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "652af270666f61e313bee81581a43b0fcd6d341b862fcf7290bc2a819bd04e7b"
+    },
+    "ProjectSettings/EditorSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "6f8761b516f06ff2f0373b6310571cf7951f63afb86c56bfd7be832e06a9987b"
+    },
+    "ProjectSettings/GraphicsSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "fabf0e2b360b5dd91ff2612d02e3e676a6d4739fed6617c9e7368fdefb266624"
+    },
+    "ProjectSettings/InputManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300"
+    },
+    "ProjectSettings/MemorySettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd"
+    },
+    "ProjectSettings/NavMeshAreas.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658"
+    },
+    "ProjectSettings/PackageManagerSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "b86c758f65e5d37b8706d127cc0c110bf148db5c33b2c58d6bcce771248d96d1"
+    },
+    "ProjectSettings/Physics2DSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "531861618163b01648a075414f6e864506ad8fe0a0d4d0096aa1fbbfcd3937dc"
+    },
+    "ProjectSettings/PresetManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+    },
+    "ProjectSettings/ProjectSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5e74e5a3ed4cc1830668678f3bde198c40c2e99fd7c8d819e61968e5d531e9fb"
+    },
+    "ProjectSettings/ProjectVersion.txt": {
+      "unchanged": true,
+      "sha256NormalizedLF": "b42279cfd794d9f1825f3b7c1f318b861fa9e2e2b3c6c146737bdbd41c01b389"
+    },
+    "ProjectSettings/QualitySettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a1ad509b80a7833e04a4a5094cfcf139cc6ad53770e2e81cbe371745fcf648f1"
+    },
+    "ProjectSettings/SceneTemplateSettings.json": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5baf593374ad67246277a435d8d0ded7167696eef6e05d2d245670e490625d8c"
+    },
+    "ProjectSettings/TagManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "8e18b1c820e9c09e16bbd1f1b7842e9fb3b0158a0921b0964e0b8fa12c6e2c01"
+    },
+    "ProjectSettings/TimeManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd"
+    },
+    "ProjectSettings/UnityConnectSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5af4c69bb69f1d9dfbbc47b01eb6522e3ea41e672791e080a003c8deacae9ab5"
+    },
+    "ProjectSettings/VFXManager.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "3f31266c7c1910447586e71b041dabd58d8371715ac3142d3e38ace46121f4ab"
+    },
+    "ProjectSettings/VersionControlSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "e7bda45bf7a394745fee1316e6c71fa676004d591ad1f3aa247fd3e4ceb86071"
+    },
+    "ProjectSettings/XRPackageSettings.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "4cbc8f79d73d844f75ebe7c4d9dead01e72bd68e8ed901e926c7e58dd41d56e5"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedEdgestone.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "2e867671f8be230d503a5dfe05b0e8e4f730e19df16b29d1507cea30ce1cf607"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedEdgestone.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "426e2dde7acc0ba092fdf6411c413aabe9fc42ee1475ee67065222d42fda22c7"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedFlowers_-1.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "620ff15989813a31f8cbdb54020aa1e23f28758fb7bb3d8b1ddd94cdf42103e4"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedFlowers_-1.asset.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "6cda78be018e6d1f28a61a03bb8a169c8fbc5d875ee8d5977f7e913c32977d6f"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedFlowers_1.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a5bf58de878f556c29cb1ed05d3c050c0e1473dfb603b83332fe0995a350b38f"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedFlowers_1.asset.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "6af24d7fe700cc306c9fdfe482f5b018f8cdf9810841adf3e662acc23648c32d"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedSoil.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "7f69ca1d24f798566b3f60d2918479fb266fb551364a761ac521fc12425954af"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedSoil.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "94a35ec9e43a5cc7191e9d51c87153b64d07ad093fde794eb81d77e25bc57eea"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedSoil_-1.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "15c4f7f82c3100f186109b5fd203d8bf3fd53ed778f47b0f81d9d83724860dfb"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedSoil_-1.asset.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5938d3bf466eb646d735ee06d9233d401dd6fcfca1f563ce2a825dd97ce00b86"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedSoil_1.asset": {
+      "unchanged": true,
+      "sha256NormalizedLF": "7e3d7988899ac97c35973c7e79d8e8c19b7879abb28812a2832da6152bb25009"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BedSoil_1.asset.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "0acf9c783d5289b4efbca4f3563333c9792d2664d1370a60e87c6ab1746ecfac"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BlueLake.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "e6bfaeb134bcfc39dba2f58e378e1c7b2edde690b1047e715d3c720cf75a14c5"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_BlueLake.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "c1fe267d1c95b2e8d3db4d989ebd4971c6974e51c7df6c5a7477e369b00f2526"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_CloseFlowerCushions.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "b70276ff76e8c0a541c0fbf16edd26f6d7470a5f6e5aad86c06e844bb8132af4"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_CloseFlowerCushions.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1c1d23602ea65441fa08c9e0239a5524c48323657f25dfdc438adff171aefe80"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_ForestNeedles.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "3300a0e3d088566b60363087234495eed0c3ea6ee43a223efa9dc7022ca2e141"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_ForestNeedles.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "d79c9c3d875ec336dd2433a37a9ad7db482edcd40e2603aa0527e15b06297ef9"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_FujiBlueSnow.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "4d9c04f427169b7281336bf75388b7674113cb13b5b36cbca0f6f7a993b95e53"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_FujiBlueSnow.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "d6a6d21fb969a9d18ffca886d7b39aad4401627086b35e38d987d547406d7ce6"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PavingTone_0.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a956d8084f0c9b26c66e8da18ea9dd6d00f32f9f69aee8502f80a1ca3011df2e"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PavingTone_0.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "cd9da13457c4c1cbb47801abee97d6e84e467ce146b2d613917842b116dd51c7"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PavingTone_1.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "d3186429367f71e43f76eac9bf9377f74c6d1c4dd9fc6dbeb2faeba7755a6f5d"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PavingTone_1.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5db3cc9494d6dbb9d28ca23da4603d27509e994fc01ba7bb2d7b12cfac2bfd40"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PavingTone_2.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "b58be5450e5bb491081e3511a59e47a5e0163eead211127dc7bf1e3193ba9d01"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PavingTone_2.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "91d83175f0679cae802de8fd59c7b18fcdbfa582d94e56a39f3a468afc732f95"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PhloxCushion.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a966a76ca251f71ddf30f55b0a73255c248e9f8818e48c7d4138ca49074dd24a"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_Lake_PhloxCushion.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "9ecdcf961d3add749eaf17d13a43d216683a21ee51f6bbe4468263b2e4d000a7"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_SoftGroundcover.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a4374751cb0d136e24d4335112932fdce9ff4c8ecbdf15fa41aece59baed5ae5"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_SoftGroundcover.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a6ed64d121b791a0ca85303f8fc355c409b5a127d5cdb5b1b68fda8a5625d0f8"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_SpringSky.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "d4f10fc881926e2d51b5e77ac0dc0cc3ae93f57b4eb108e90721502e7ff6640a"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_SpringSky.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5ff7be92127841124db3bb5aab0139ef7449ab0f37aca3e463dca0706d084af4"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_WarmBalustrade.mat": {
+      "unchanged": true,
+      "sha256NormalizedLF": "da9db9f6aa9ab06bc38c007c13766aded583ce8dfb5daeea63c74c44c7cf1221"
+    },
+    "Assets/Boxing/Art/ReferenceEnvironment/Reference_WarmBalustrade.mat.meta": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1cf2825152b4906298308284b16150e87b91932da5d53bc312e196965946d8b3"
+    }
+  },
+  "protectedPresentationMethods": {
+    "Build": true,
+    "Display": true,
+    "CreateTarget": true,
+    "RecolorTarget": true,
+    "TargetProgress": true,
+    "CreateGlove": true,
+    "Label": true,
+    "TextTint": true,
+    "RaycastButton": true,
+    "ButtonAt": true,
+    "ApplyButtonVisual": true,
+    "ClearTargets": true
+  },
+  "protectedSceneComponents": {
+    "104:2": true,
+    "Lake_WoodenBalustrade:95985167": true,
+    "Lake_WoodenBalustrade:95985168": true,
+    "Lake_WoodenBalustrade:95985171": true,
+    "Lake_WoodenBalustrade:95985170": true,
+    "Lake_WoodenBalustrade:95985169": true,
+    "4:145524047": true,
+    "20:145524050": true,
+    "Cherry branches framing the view:213639169": true,
+    "Cherry branches framing the view:213639170": true,
+    "Cherry branches framing the view:213639172": true,
+    "Cherry branches framing the view:213639171": true,
+    "Blossom golden stamens:314462550": true,
+    "Blossom golden stamens:314462551": true,
+    "Blossom golden stamens:314462553": true,
+    "Blossom golden stamens:314462552": true,
+    "108:341762276": true,
+    "4:341915841": true,
+    "Hand laid weathered slabs 2:367374171": true,
+    "Hand laid weathered slabs 2:367374172": true,
+    "Hand laid weathered slabs 2:367374174": true,
+    "Hand laid weathered slabs 2:367374173": true,
+    "Pagoda_StonePlinthAndStairway:625782630": true,
+    "Pagoda_StonePlinthAndStairway:625782631": true,
+    "Pagoda_StonePlinthAndStairway:625782634": true,
+    "Pagoda_StonePlinthAndStairway:625782633": true,
+    "Pagoda_StonePlinthAndStairway:625782632": true,
+    "Ivory five petal blossoms:720832591": true,
+    "Ivory five petal blossoms:720832592": true,
+    "Ivory five petal blossoms:720832594": true,
+    "Ivory five petal blossoms:720832593": true,
+    "Soft pink five petal blossoms:875496370": true,
+    "Soft pink five petal blossoms:875496371": true,
+    "Soft pink five petal blossoms:875496373": true,
+    "Soft pink five petal blossoms:875496372": true,
+    "Hand laid weathered slabs 0:1001332966": true,
+    "Hand laid weathered slabs 0:1001332967": true,
+    "Hand laid weathered slabs 0:1001332969": true,
+    "Hand laid weathered slabs 0:1001332968": true,
+    "4:1026642252": true,
+    "Pagoda_FiveCurvedTileRoofs:1056557271": true,
+    "Pagoda_FiveCurvedTileRoofs:1056557272": true,
+    "Pagoda_FiveCurvedTileRoofs:1056557274": true,
+    "Pagoda_FiveCurvedTileRoofs:1056557273": true,
+    "Pagoda_TimberRoofUndersides:1108923577": true,
+    "Pagoda_TimberRoofUndersides:1108923578": true,
+    "Pagoda_TimberRoofUndersides:1108923580": true,
+    "Pagoda_TimberRoofUndersides:1108923579": true,
+    "Lake | planar reflected water:1127352733": true,
+    "Lake | planar reflected water:1127352734": true,
+    "Lake | planar reflected water:1127352737": true,
+    "Lake | planar reflected water:1127352736": true,
+    "Lake | planar reflected water:1127352735": true,
+    "Pagoda_RaisedTileCourses:1444087299": true,
+    "Pagoda_RaisedTileCourses:1444087300": true,
+    "Pagoda_RaisedTileCourses:1444087302": true,
+    "Pagoda_RaisedTileCourses:1444087301": true,
+    "Pagoda_BronzeFinialAndBells:1709170224": true,
+    "Pagoda_BronzeFinialAndBells:1709170225": true,
+    "Pagoda_BronzeFinialAndBells:1709170227": true,
+    "Pagoda_BronzeFinialAndBells:1709170226": true,
+    "Mount Fuji | real DEM ridges and crater:1729251951": true,
+    "Mount Fuji | real DEM ridges and crater:1729251952": true,
+    "Mount Fuji | real DEM ridges and crater:1729251954": true,
+    "Mount Fuji | real DEM ridges and crater:1729251953": true,
+    "Hand laid weathered slabs 1:1734215012": true,
+    "Hand laid weathered slabs 1:1734215013": true,
+    "Hand laid weathered slabs 1:1734215015": true,
+    "Hand laid weathered slabs 1:1734215014": true,
+    "Pagoda_LimePlasterPanels:1805752018": true,
+    "Pagoda_LimePlasterPanels:1805752019": true,
+    "Pagoda_LimePlasterPanels:1805752022": true,
+    "Pagoda_LimePlasterPanels:1805752021": true,
+    "Pagoda_LimePlasterPanels:1805752020": true,
+    "Pagoda_VermilionJoinery:1872243203": true,
+    "Pagoda_VermilionJoinery:1872243204": true,
+    "Pagoda_VermilionJoinery:1872243207": true,
+    "Pagoda_VermilionJoinery:1872243206": true,
+    "Pagoda_VermilionJoinery:1872243205": true
+  },
+  "scope": "V2 contact art, floating-score styling, glove geometry/albedo and flower-only environment changes."
+}
