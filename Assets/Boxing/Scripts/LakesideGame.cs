@@ -237,7 +237,7 @@ namespace FujiBoxing
                 {
                     LakeXRInput.HandSample s;bool valid=LakeXRInput.TryHand(i==0,out s)&&s.tracked;
                     var h=hands[i];h.valid=valid;h.model.SetActive(valid);
-                    h.model.GetComponent<LakeGloveVisualPose>().SetPunchReach(0,viewCamera.transform.right);
+                    h.model.GetComponent<LakeGloveVisualPose>().SetPunchReach(0,viewCamera.transform.right,false);
                     if(valid)
                     {
                         var gripRotation=Rig.rotation*s.rotation;

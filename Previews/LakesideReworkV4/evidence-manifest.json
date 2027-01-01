@@ -1,0 +1,50 @@
+{
+  "source": "Raw Unity Built-in camera renders; no retouch/compositing",
+  "scopeA": "Independent editor-only five-ball visual preview",
+  "scopeBCDEF": "Formal level session and original swept desktop contacts, scores and combos earned",
+  "headsetVerified": false,
+  "images": [
+    {
+      "file": "A-VisualPreview-5Balls.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2831985,
+      "sha256": "f7227e238cb771b90eb34a587c31759daec8b5e05d6f9ff9a06047d4706b7b3e"
+    },
+    {
+      "file": "B-Formal-Playing.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2833686,
+      "sha256": "8fb7fb757d38e52088e3432b9631c28d3b33f82318b114c697894e0e0cec5182"
+    },
+    {
+      "file": "C-Formal-Hit.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2881481,
+      "sha256": "2a49e292b837cfc5f44fbbdf1937eebf3199a71619e45a4e3b07aba12a2129a8"
+    },
+    {
+      "file": "D-Formal-GreenWarning.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2854273,
+      "sha256": "0cbac2c9dac4d25d467bc14bddb96dd66dd1ad8006c1f99fbd0e8ec1e866d697"
+    },
+    {
+      "file": "E-Combo5-GoldHit.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2826937,
+      "sha256": "cbb650323ed9695bf5b0a61210eba7f4cb0f725486d00d427338630e889a344a"
+    },
+    {
+      "file": "F-Combo10-GoldEdge.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2818773,
+      "sha256": "6c621fd634a33bfa19e4d4995bb6f64daf9d4cc2034fb967934927220671209c"
+    }
+  ]
+}

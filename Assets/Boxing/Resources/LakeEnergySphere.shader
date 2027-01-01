@@ -33,14 +33,16 @@ Shader "FujiBoxing/EnergySphere"
                 float3 n=normalize(i.normal),v=normalize(UnityWorldSpaceViewDir(i.world));
                 float facing=saturate(dot(n,v));
                 float fresnel=pow(1-facing,2.7);
-                float rim=pow(1-facing,6.0);
+                float softRim=pow(1-facing,3.8);
+                float rim=pow(1-facing,8.0);
                 float3 cameraRight=UNITY_MATRIX_V[0].xyz;
                 float3 cameraUp=UNITY_MATRIX_V[1].xyz;
                 // Broad sky reflections, a small highlight and a darker lower reflection
                 // describe a luminous glass shell without an expensive per-object GrabPass.
                 float3 reflectionLobe=normalize(v*.80+cameraUp*.61-cameraRight*.52);
-                float broad=pow(saturate(dot(n,reflectionLobe)),19);
-                float glint=pow(saturate(dot(n,reflectionLobe)),94);
+                float keyLight=saturate(dot(n,normalize(v*.68+cameraUp*.62-cameraRight*.46)));
+                float broad=pow(saturate(dot(n,reflectionLobe)),20);
+                float glint=pow(saturate(dot(n,reflectionLobe)),88);
                 float lowerReflection=pow(saturate(dot(n,normalize(v*.40-cameraUp*.92))),12);
                 float skyBand=pow(saturate(dot(n,normalize(v*.23+cameraUp*.97))),7);
                 // Larger cells remain readable at the normal first-person training distance.
@@ -54,12 +56,17 @@ Shader "FujiBoxing/EnergySphere"
                 float cell=1-smoothstep(.006,.006+aa,abs(dist-.5));
                 cell*=smoothstep(.10,.45,facing);
                 float3 tint=pow(max(_Color.rgb,float3(.001,.001,.001)),1.12);
-                float3 body=tint*(.30+.18*facing+.52*fresnel);
-                body*=1-lowerReflection*.30;
+                // A curved light-to-shadow hemisphere, rather than a uniformly
+                // filled disc, keeps the original hue while making depth legible.
+                float3 body=tint*(.25+.43*keyLight+.11*facing+.20*fresnel);
+                body*=1-lowerReflection*.22;
                 body+=tint*cell*.13+float3(.15,.23,.31)*cell*.030;
                 body+=float3(.34,.55,.76)*skyBand*.07;
-                body+=lerp(tint,float3(.76,.91,1),.62)*(broad*.32+glint*.55);
-                body+=lerp(tint,float3(.82,.96,1),.57)*rim*1.0;
+                // View-relative upper-left softbox plus its small glossy core.
+                body+=lerp(tint,float3(.92,.97,1),.78)*(broad*.34+glint*.66);
+                // Soft shoulder and thin bright silhouette both remain confined
+                // to the sphere's existing mesh; no diameter or halo expansion.
+                body+=lerp(tint,float3(.82,.96,1),.48)*(softRim*.34+rim*.58);
                 float alpha=lerp(.94,.99,saturate(fresnel*1.35))*_Color.a;
                 return half4(body,alpha);
             }

@@ -72,14 +72,11 @@ namespace FujiBoxing
             ballMaterial=shader?new Material(shader){name="Energy sphere"}:MakeMaterial("Energy sphere fallback",Color.white);
             if(shader)materials.Add(ballMaterial);
             // The reference's glass is a wide, lightly tinted window with the title inset into its top edge.
-            var glass=PanelMaterial("Blue optical glass",new Color(.27f,.42f,.61f,.105f),false);glass.renderQueue=2990;
+            var glass=PanelMaterial("Invisible interaction plane",new Color(.27f,.42f,.61f,0f),false);glass.renderQueue=2990;
             var pane=Rounded("Glass panel",transform,new Vector3(0,.04f,.065f),1.90f,.86f,.045f,glass);
             var paneMesh=pane.GetComponent<MeshFilter>().sharedMesh;
             var glassColors=new Color[paneMesh.vertexCount];for(int i=0;i<glassColors.Length;i++)glassColors[i]=new Color(1,1,1,i==0?.35f:1f);paneMesh.colors=glassColors;
-            PanelBorder("Outer warm edge",new Vector3(0,.04f,.047f),1.90f,.86f,.045f,.269f,.0016f,new Color(1f,.82f,.55f,.95f));
-            PanelBorder("Inner pearl edge",new Vector3(0,.04f,.041f),1.882f,.842f,.039f,.278f,.0009f,new Color(.80f,.91f,1f,.78f));
-            PanelBorder("Edge bloom",new Vector3(0,.04f,.052f),1.902f,.862f,.047f,.267f,.008f,new Color(1f,.74f,.38f,.13f));
-            PanelBorder("Broad glass aureole",new Vector3(0,.04f,.055f),1.903f,.863f,.047f,.267f,.019f,new Color(.69f,.84f,1f,.045f));
+            pane.GetComponent<Renderer>().enabled=false;
             var nameplatePoints=SoftCorners(HexPoints(.56f,.102f,.037f),.004f);
             Polygon("Inset hexagonal nameplate",transform,new Vector3(0,.455f,-.010f),nameplatePoints,darkMaterial);
             PolygonOutline("Nameplate glow",transform,new Vector3(0,.455f,-.012f),nameplatePoints,.007f,new Color(1f,.75f,.37f,.14f));
@@ -89,8 +86,8 @@ namespace FujiBoxing
             {
                 float side=i==0?-1:1;
                 Polyline("Title flourish",transform,.0011f,Ivory,new[]{new Vector3(side*.235f,.451f,-.025f),new Vector3(side*.210f,.451f,-.025f),new Vector3(side*.205f,.459f,-.025f)});
-                Polyline("Upper glass corner etching",transform,.0008f,new Color(.88f,.95f,1,.50f),new[]{new Vector3(side*.885f,.418f,.035f),new Vector3(side*.885f,.444f,.035f),new Vector3(side*.828f,.444f,.035f)});
-                Polyline("Lower glass corner etching",transform,.0008f,new Color(.88f,.95f,1,.34f),new[]{new Vector3(side*.885f,-.337f,.035f),new Vector3(side*.885f,-.365f,.035f),new Vector3(side*.828f,-.365f,.035f)});
+                Polyline("Upper glass corner etching",transform,.0008f,new Color(.88f,.95f,1,.13f),new[]{new Vector3(side*.885f,.418f,.035f),new Vector3(side*.885f,.444f,.035f),new Vector3(side*.828f,.444f,.035f)});
+                Polyline("Lower glass corner etching",transform,.0008f,new Color(.88f,.95f,1,.10f),new[]{new Vector3(side*.885f,-.337f,.035f),new Vector3(side*.885f,-.365f,.035f),new Vector3(side*.828f,-.365f,.035f)});
             }
             Plate("Score plate",new Vector3(-.65f,.385f,.018f),.34f,.075f);
             Plate("Combo plate",new Vector3(.43f,.385f,.018f),.25f,.075f);
@@ -322,6 +319,8 @@ namespace FujiBoxing
                 if(!e.root||t>=1){e.active=false;if(e.root)e.root.SetActive(false);continue;}
                 if(e.numberMode)
                 {
+                    float pop=1+.22f*Mathf.Sin(Mathf.Clamp01(e.age/.10f)*Mathf.PI);
+                    e.root.transform.localScale=Vector3.one*pop;
                     e.root.transform.position+=transform.up*(Time.deltaTime*.05f);
                     float alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.38f,1,t));var c=e.color;c.a=alpha;TextTint(e.number,c);
                     foreach(var stroke in e.numberOutline)TextTint(stroke,new Color(.025f,.04f,.07f,.95f*alpha));continue;

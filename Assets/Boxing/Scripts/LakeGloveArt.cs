@@ -34,7 +34,11 @@ namespace FujiBoxing
             var ivory = Material("Warm ivory leather inset", new Color(.78f,.72f,.60f), .37f, .02f, leatherColor, leatherNormal, .38f, owner);
             var trim = Material("Champagne leather piping", new Color(.48f,.33f,.12f), .60f, .58f, null, null, 0, owner);
             var thread = Material("Waxed seam thread", new Color(.53f,.43f,.29f), .27f, .03f, null, null, 0, owner);
-            var lining = Material("Dark woven cuff lining", new Color(.022f,.022f,.021f), .16f, 0, leatherColor, leatherNormal, .35f, owner);
+            var liningWeave=WovenLiningTexture();owner.Own(liningWeave);
+            var lining = Material("Blue charcoal woven cuff lining", new Color(.115f,.145f,.180f), .12f, 0, liningWeave, leatherNormal, .16f, owner);
+            // A restrained ambient floor keeps the closed cloth face legible in wrist shadow.
+            lining.SetTexture("_EmissionMap",liningWeave);lining.SetColor("_EmissionColor",new Color(.035f,.047f,.064f));lining.EnableKeyword("_EMISSION");
+            var liningThread=Material("Muted lining stitch",new Color(.19f,.22f,.25f),.10f,0,null,null,0,owner);
             var sleeve = Material("Short charcoal woven sleeve", new Color(.032f,.038f,.045f), .10f, 0, leatherColor, leatherNormal, .12f, owner);
 
             // A raised back of hand, domed fist and slightly flattened palm, not nested sphere primitives.
@@ -108,6 +112,12 @@ namespace FujiBoxing
                 new Section(-.158f,.042f,.034f,-.010f),
                 new Section(-.155f,.040f,.032f,-.010f)
             },48,2,1),sleeve,owner);
+            // A padded cloth face closes the nearest dark sleeve cap. Its small
+            // convex profile and woven shading read as lining, rather than a hole.
+            var faceMaterial=new Material(Shader.Find("Sprites/Default")){name="Opaque blue charcoal woven inner face",mainTexture=liningWeave,color=new Color(.16f,.20f,.25f,1)};
+            owner.Own(faceMaterial);
+            Part("Closed padded woven inner cuff face",root.transform,LiningFace(),faceMaterial,owner);
+            StitchPath("Inner cuff fabric seam",root.transform,Oval(-.185f,.0305f,.0235f,-.010f,64),.005f,.00065f,liningThread,owner);
             root.AddComponent<LakeGloveVisualPose>().Initialize(left);
             return root;
         }
@@ -119,6 +129,34 @@ namespace FujiBoxing
             if(albedo){m.mainTexture=albedo;m.mainTextureScale=new Vector2(2.3f,2.5f);}
             if(normal){m.SetTexture("_BumpMap",normal);m.SetTextureScale("_BumpMap",new Vector2(2.3f,2.5f));m.SetFloat("_BumpScale",strength);m.EnableKeyword("_NORMALMAP");}
             owner.Own(m);return m;
+        }
+
+        static Texture2D WovenLiningTexture()
+        {
+            const int size=128;var pixels=new Color[size*size];
+            for(int y=0;y<size;y++)for(int x=0;x<size;x++)
+            {
+                bool warp=((x/4+y/4)&1)==0;
+                float thread=warp?Mathf.Cos(x*Mathf.PI*.5f):Mathf.Cos(y*Mathf.PI*.5f);
+                float grain=Mathf.PerlinNoise(x*.21f+8,y*.21f+17);
+                float value=.79f+thread*.10f+(grain-.5f)*.08f;
+                pixels[y*size+x]=new Color(value*.97f,value,value*1.025f,1);
+            }
+            var texture=new Texture2D(size,size,TextureFormat.RGBA32,true,false){name="Original cuff lining weave",wrapMode=TextureWrapMode.Repeat,filterMode=FilterMode.Trilinear,anisoLevel=4};
+            texture.SetPixels(pixels);texture.Apply(true,true);return texture;
+        }
+
+        static Mesh LiningFace()
+        {
+            const int segments=64;var vertices=new List<Vector3>{new Vector3(0,-.010f,-.191f)};
+            var uv=new List<Vector2>{new Vector2(.5f,.5f)};var triangles=new List<int>();
+            for(int i=0;i<=segments;i++)
+            {
+                float angle=i*Mathf.PI*2/segments,c=Mathf.Cos(angle),s=Mathf.Sin(angle);
+                vertices.Add(new Vector3(c*.0365f,-.010f+s*.0285f,-.183f));uv.Add(new Vector2(.5f+c*.5f,.5f+s*.5f));
+                if(i<segments)triangles.AddRange(new[]{0,i+2,i+1});
+            }
+            return Finish(vertices,uv,triangles);
         }
 
         static void Grain(bool skin,out Texture2D color,out Texture2D normal)

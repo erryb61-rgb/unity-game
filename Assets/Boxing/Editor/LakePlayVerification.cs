@@ -217,6 +217,11 @@ namespace FujiBoxing.EditorTools
                     game.View.ClearEffects();
                     report.ready = true;
                     Require(!game.VRMode, "automated glove test requires desktop fallback; do not masquerade as a hardware test");
+                    var invisiblePane=game.View.transform.Find("Glass panel");
+                    Require(invisiblePane&&!invisiblePane.GetComponent<Renderer>().enabled,"interaction plane remains available without a visible glass screen");
+                    bool noContinuousFrame=true;
+                    foreach(var line in game.View.GetComponentsInChildren<LineRenderer>(true))if(line.name=="Continuous glass edge")noContinuousFrame=false;
+                    Require(noContinuousFrame,"only faint corner ticks remain around the gameplay area");
                     firstFrame = Time.frameCount;
                     firstSimulation = Time.time;
                     Time.captureFramerate = 60;

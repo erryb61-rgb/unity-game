@@ -31,9 +31,10 @@ namespace FujiBoxing
             if(game&&game.Session!=null)combo=game.Session.Phase==LakePhase.Playing?game.Session.Combo:0;
             float age=Time.time-errorAt;
             bool error=age>=0&&age<ErrorDuration;
-            float strength=error?.17f*Mathf.Sin(age/ErrorDuration*Mathf.PI):combo>=10?.065f:0;
+            float strength=error?.17f*Mathf.Sin(age/ErrorDuration*Mathf.PI):combo>=10?.13f:0;
             art.SetActive(strength>.0001f);if(strength<=.0001f)return;
             material.SetColor("_Color",error?new Color(1,.10f,.065f,strength):new Color(1,.73f,.24f,strength));
+            material.SetFloat("_EdgeWidth",error?.045f:.075f);
             RefreshGeometry();
         }
         // Capture textures and XR can change projection after LateUpdate.

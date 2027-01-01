@@ -122,7 +122,9 @@ namespace FujiBoxing
             float compression=Mathf.Sin(Mathf.Clamp01(t/.52f)*Mathf.PI);
             slot.shell.gameObject.SetActive(t<.60f);
             slot.shell.localPosition=new Vector3(slot.leftHand?.080f:-.080f,.025f,.005f);
-            slot.shell.localScale=new Vector3(.143f+compression*.013f,.135f-compression*.016f,.052f-compression*.024f);
+            // Retain a genuinely round 140mm shell: only 5.5% depth compression,
+            // with small lateral give. The logical ball and hit radius are untouched.
+            slot.shell.localScale=new Vector3(.140f*(1+compression*.018f),.140f*(1-compression*.009f),.140f*(1-compression*.055f));
             var shellColor=slot.color;shellColor.a=Mathf.Clamp01((.60f-t)/.22f)*.92f;Tint(slot.shellRenderer,shellColor);
             slot.glow.localPosition=new Vector3(.025f,.015f,-.125f);
             slot.glow.localScale=Vector3.one*(.19f+.035f*t);

@@ -1,0 +1,6 @@
+Result: Succeeded
+Bytes: 409450581
+Errors: 0
+Warnings: 0
+Entry scene: Assets/Scenes/LakesideInitial.unity
+Preview A is editor-only and not part of the Player flow.

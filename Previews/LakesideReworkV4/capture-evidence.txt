@@ -1,0 +1,20 @@
+A-VisualPreview-5Balls.png | Visual-only five-target preview; not the formal spawn schedule. | phase=Ready, time=0, score=0, combo=0, hits=0, greenErrors=0, activeFeedbackSlots=0
+B-Formal-Playing.png | Formal session, original spawn schedule. | phase=Playing, time=0.65, score=0, combo=0, hits=0, greenErrors=0, activeFeedbackSlots=0
+First actual hit score pop sampled peak=1.22; expected 0.1-second pop then original scale.
+C-Formal-Hit.png | Formal normal hit, original swept contact, eight frames after resolution. | phase=Playing, time=0.8999998, score=100, combo=1, hits=1, greenErrors=0, activeFeedbackSlots=2
+E-Combo5-GoldHit.png | Fifth consecutive formal swept hit; gold enlarged ring. | phase=Playing, time=12.91664, score=510, combo=5, hits=5, greenErrors=0, activeFeedbackSlots=2
+Gold edge alpha=0.13, width=0.075
+F-Combo10-GoldEdge.png | Tenth consecutive formal swept hit; restrained gold screen edges. | phase=Playing, time=27.89975, score=1050, combo=10, hits=10, greenErrors=0, activeFeedbackSlots=2
+D-Formal-GreenWarning.png | Formal green contact; amber impact plus red edge warning, original combo reset. | phase=Playing, time=34.01632, score=1110, combo=0, hits=11, greenErrors=1, activeFeedbackSlots=2
+Red edge flash is inactive after fourteen 60Hz simulation frames; duration setting=0.16
+Resolution: 1920x1080
+Camera position: (-1.00, 12.69, -54.00)
+Camera rotation: (3.00, 7.00, 0.00)
+Camera FOV: 62
+Built-in pipeline: True
+Quality MSAA: 4
+Capture MSAA: 4
+Clock: fixed 60 simulation frames/s; original session timeline, no realtime performance claim.
+No compositing, retouching or concept background.
+Headset active: False
+Errors:
