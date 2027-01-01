@@ -1,0 +1,7 @@
+Launched exact final V5.1 Windows build.
+Running after 25 seconds: True
+Managed exception / shader error pattern: False
+Post-scene-load asset-unload marker present: True
+No headset connected: desktop fallback used.
+Batch startup smoke only; rendering performance verified separately in the normal visible Player.
+Not VIVE tracking, binocular comfort, physical haptic or headset performance verification.

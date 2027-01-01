@@ -4,9 +4,9 @@
 
 第1关已新增到 `Assets/Scenes/LakesideInitial.unity`。用 Unity 2022.3.62f3c1 打开后点击 **Play**，选择“开始挑战”：60秒内击打红蓝球并避开绿球，支持 VIVE PC VR 和无头显的鼠标试玩。详细操作见 [湖畔初练运行说明](docs/LakesideInitial-HowToPlay.md)。
 
-当前 V5 为有效命中新增五层反馈：24 片有厚度的曲面球壳、加色柔光点、细金色光痕、局部短闪和弱冲击环，按普通、五连击、十连击递进；绿球误触改为暗色碎片下坠。沿用 V4 的拳套、HUD、球体高光和场景。成品在本机 `Builds/LakesideVisualReworkV5/LakesideInitial.exe`，须保留整个配套目录。五时刻拼图、动态片段、五张验收原图及验证数据见 [V5 验收记录](docs/Lakeside-Visual-Rework-V5.md)，历史基线见 [V4 记录](docs/Lakeside-Visual-Rework-V4.md)。
+当前 V5.1 按文字方案实现红蓝元素反馈：蓝球分支雷霆、红球数百颗独立火星、透明微碎片与独立金光；十连击叠加局部落光、羽毛和地面金环。三色能量球改为清透球心、亮边与克制星云，绿球误触保留暗色下坠。拳套、HUD、场景与玩法保持原有版本。成品在本机 `Builds/LakesideVisualReworkV51/LakesideInitial.exe`，须保留整个配套目录。两色五时刻拼图、动态片段、原图及验证数据见 [V5.1 验收记录](docs/Lakeside-Visual-Rework-V51.md)，历史基线见 [V5 记录](docs/Lakeside-Visual-Rework-V5.md)。
 
-V5 仅修改第 1 关命中反馈表现，保留原有玩法、计分、判定、时长、出球节奏及双手独立触觉。原有 333 条规则断言再次通过。五球同屏图为明确标注的独立视觉验收预览，不是正式关卡新增模式。动态证据使用固定模拟时钟，成品包性能另用真实时钟测量；VIVE 真机仍未验证。历史画面增强与交互过程分别保留在 [画面增强说明](docs/Lakeside-Visual-Polish.md) 和 [参考图对齐与交互更新](docs/Lakeside-Reference-Update.md)。
+V5.1 仅修改第 1 关命中反馈及球体材质，保留原有玩法、计分、判定、时长、出球节奏及双手独立触觉。原有 333 条规则断言再次通过。五球同屏图为明确标注的独立视觉验收预览，不是正式关卡新增模式。动态证据使用固定模拟时钟，成品包性能另用正常窗口和真实时钟测量；VIVE 真机仍未验证。历史画面增强与交互过程分别保留在 [画面增强说明](docs/Lakeside-Visual-Polish.md) 和 [参考图对齐与交互更新](docs/Lakeside-Reference-Update.md)。
 
 桌面：鼠标瞄准，左/右键出拳，空格开始，P或Esc暂停，R重试。VIVE：先确保 VIVE Console/SteamVR 及 OpenXR 运行时正常，控制器驱动拳套，扳机或近触选择按钮。
 
@@ -18,7 +18,7 @@ V5 仅修改第 1 关命中反馈表现，保留原有玩法、计分、判定�
 
 克隆仓库后，在 Unity Hub 中添加包含 `Assets`、`Packages`、`ProjectSettings` 的仓库根目录，用 Unity 2022.3.62f3c1 打开并等待资源导入、依赖包恢复。打开 `Assets/Scenes/LakesideInitial.unity` 后点击 **Play**，即可试玩湖畔初练。
 
-完整策划方案、PDF、配图和操作说明见 [docs 资料目录](docs/README.md)。本仓库保留源项目及精选演示，`Library`、`Builds` 和其他本地生成目录不上传。克隆后可重新生成本版 Windows 程序：Unity 菜单 **Fuji Boxing > Build Visual Rework V5 Windows**，或调用 `FujiBoxing.EditorTools.LakesideBuild.BuildVisualReworkV5()`。
+完整策划方案、PDF、配图和操作说明见 [docs 资料目录](docs/README.md)。本仓库保留源项目及精选演示，`Library`、`Builds` 和其他本地生成目录不上传。克隆后可重新生成本版 Windows 程序：Unity 菜单 **Fuji Boxing > Build Visual Rework V5.1 Windows**，或调用 `FujiBoxing.EditorTools.LakesideBuild.BuildVisualReworkV51()`。
 
 ## 打开与运行
 

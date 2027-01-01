@@ -1,0 +1,92 @@
+{
+  "baseline": "1f6216beafaaf53a6b0b8b62e8307236d2536081",
+  "passed": true,
+  "existingProjectFilesProtected": 904,
+  "allowedExistingPresentationAndEditorFiles": [
+    "Assets/Boxing/Editor/LakePlayVerification.cs",
+    "Assets/Boxing/Editor/LakesideBuild.cs",
+    "Assets/Boxing/Resources/LakeEnergySphere.shader",
+    "Assets/Boxing/Scripts/LakeContactArt.cs"
+  ],
+  "changedExistingProjectFiles": [
+    "Assets/Boxing/Editor/LakePlayVerification.cs",
+    "Assets/Boxing/Editor/LakesideBuild.cs",
+    "Assets/Boxing/Resources/LakeEnergySphere.shader",
+    "Assets/Boxing/Scripts/LakeContactArt.cs"
+  ],
+  "newV51ProjectFilesInDiff": [
+    "Assets/Boxing/Editor/LakeV51Capture.cs",
+    "Assets/Boxing/Editor/LakeV51Capture.cs.meta",
+    "Assets/Boxing/Resources/LakeV51Holy.shader",
+    "Assets/Boxing/Resources/LakeV51Holy.shader.meta",
+    "Assets/Boxing/Resources/LakeV51MicroShard.shader",
+    "Assets/Boxing/Resources/LakeV51MicroShard.shader.meta",
+    "Assets/Boxing/Scripts/LakeV51HolyArt.cs",
+    "Assets/Boxing/Scripts/LakeV51HolyArt.cs.meta",
+    "Assets/Boxing/Scripts/LakeV51MicroGeometry.cs",
+    "Assets/Boxing/Scripts/LakeV51MicroGeometry.cs.meta",
+    "Assets/Boxing/Scripts/LakeV51PerformanceProbe.cs",
+    "Assets/Boxing/Scripts/LakeV51PerformanceProbe.cs.meta"
+  ],
+  "criticalContentChecks": {
+    "Assets/Boxing/Scripts/LakeSession.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "2ee67f29b59a7ca389a0121b832a02575fe9560c857cb1ef806144868b305a47"
+    },
+    "Assets/Boxing/Scripts/LakesideGame.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "118cddd71ce1b50f4de39dab3fdb0e04ef7cae7ae3fc7a507189a68844ee0bb4"
+    },
+    "Assets/Boxing/Scripts/LakeXRInput.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "41b56620c943615707b164b50b3e2b34a1ce6fc9af026e5ad7f7c8507441ce78"
+    },
+    "Assets/Boxing/Scripts/LakePresentation.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "0d4fcb003cc74e7ac75641172b819f99409e1bbaff5cf51550eeeb56f6692261"
+    },
+    "Assets/Boxing/Scripts/LakeTargetBirthVisual.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "e4468e300b4b3f8a3e37a6fd8d90fd14ccb41999b5a646e990f91fb209402d53"
+    },
+    "Assets/Boxing/Scripts/LakeEdgeFeedback.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "196c3b1bfbbe6ac32fecc4753a1fe117d1c7fec76add20c0519c77b1b572347f"
+    },
+    "Assets/Boxing/Scripts/LakeGloveArt.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "32ca170b9eee352e94e3b5170172d283a854c80ff6d7f23156b8980a765f65b7"
+    },
+    "Assets/Boxing/Scripts/LakeGloveVisualPose.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "813e14ab1732072675ec42ab49d124e519bebe698534114e88de4b68a93be0ec"
+    },
+    "Assets/Boxing/Scripts/LakeSceneLook.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "99e9def5e60242ab9cc544c34606aafa9a0ed6ddaaeab8090637c6dcf409160b"
+    },
+    "Assets/Boxing/Editor/LakeRulesVerification.cs": {
+      "unchanged": true,
+      "sha256NormalizedLF": "18207614eb49615e25509b9514ae54987c2c16c4b00892a920069dfad3c1f0e7"
+    },
+    "Assets/Scenes/LakesideInitial.unity": {
+      "unchanged": true,
+      "sha256NormalizedLF": "a90d319c3b119c4b21b33c25d97e2773ca6d2a46db0fa1515c245ebb47d46128"
+    },
+    "Assets/Scenes/FujiSpringWorld.unity": {
+      "unchanged": true,
+      "sha256NormalizedLF": "5aa2abc88781082bfdb0c722fc5ca115ab5ef0cc07cdae0fbe3a63dc1fe7d714"
+    },
+    "Packages/manifest.json": {
+      "unchanged": true,
+      "sha256NormalizedLF": "1b964a9f36fbd6eac2144fa42b59729da769fc8d193d240dfba2aa03072a9060"
+    },
+    "Packages/packages-lock.json": {
+      "unchanged": true,
+      "sha256NormalizedLF": "032b916424e6d1a9912ac8e3d190fed4f1a281b1fa7d4ba87c44d7b79453c815"
+    }
+  },
+  "historicalV5Changed": [],
+  "failures": [],
+  "scope": "The V5.1 text specification explicitly permits the ball material and hit-effect budget to change. All other existing runtime presentation, scene, HUD, rules, score, spawn schedule, XR input, glove, package and project-setting content is protected."
+}

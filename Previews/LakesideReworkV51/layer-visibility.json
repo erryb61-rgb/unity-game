@@ -1,0 +1,672 @@
+{
+    "scope": "Each sample compares production layers within the same simulation frame and unchanged camera. A layer is temporarily hidden for one diagnostic render and then restored. Counts are absolute RGB channel differences >= 2, not added graphics. Required PNGs and motion frames retain all production layers. V5's 106-pixel value describes its combined mixed-colour light-point layer at 60 ms, whereas V5.1 measures gold and elemental points separately; it is context, not an identical layer population.",
+    "v5ComparisonSource": "Previews/LakesideReworkV5/layer-visibility.json",
+    "v5ComparisonAvailable": true,
+    "v5Ordinary60msMixedLightChangedPixels": 106,
+    "samples": [
+        {
+            "element": "Blue",
+            "hitIndex": 0,
+            "tier": 0,
+            "actualEffectAge": 0.059999994933605197,
+            "layers": [
+                {
+                    "layer": "micro",
+                    "enabledRenderers": 1,
+                    "changedPixels": 3642,
+                    "maximumChannelDifference": 75,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "elemental-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 21541,
+                    "maximumChannelDifference": 203,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "gold-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 28428,
+                    "maximumChannelDifference": 213,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "electric",
+                    "enabledRenderers": 2,
+                    "changedPixels": 106102,
+                    "maximumChannelDifference": 230,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "gold-traces",
+                    "enabledRenderers": 12,
+                    "changedPixels": 10717,
+                    "maximumChannelDifference": 214,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "core-flash",
+                    "enabledRenderers": 1,
+                    "changedPixels": 7212,
+                    "maximumChannelDifference": 82,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "gold-halo",
+                    "enabledRenderers": 1,
+                    "changedPixels": 15947,
+                    "maximumChannelDifference": 44,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "weak-ring",
+                    "enabledRenderers": 1,
+                    "changedPixels": 65,
+                    "maximumChannelDifference": 97,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                }
+            ]
+        },
+        {
+            "element": "Blue",
+            "hitIndex": 0,
+            "tier": 0,
+            "actualEffectAge": 0.14999999105930329,
+            "layers": [
+                {
+                    "layer": "micro",
+                    "enabledRenderers": 1,
+                    "changedPixels": 3667,
+                    "maximumChannelDifference": 63,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "elemental-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 14137,
+                    "maximumChannelDifference": 230,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "gold-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 22495,
+                    "maximumChannelDifference": 217,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "electric",
+                    "enabledRenderers": 2,
+                    "changedPixels": 101310,
+                    "maximumChannelDifference": 229,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "gold-traces",
+                    "enabledRenderers": 12,
+                    "changedPixels": 9051,
+                    "maximumChannelDifference": 225,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "gold-halo",
+                    "enabledRenderers": 1,
+                    "changedPixels": 0,
+                    "maximumChannelDifference": 1,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                },
+                {
+                    "layer": "weak-ring",
+                    "enabledRenderers": 1,
+                    "changedPixels": 83,
+                    "maximumChannelDifference": 37,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.88479995727539,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6765164732933044,
+                        "y": 0.6826756596565247,
+                        "z": 1.138489842414856
+                    }
+                }
+            ]
+        },
+        {
+            "element": "Red",
+            "hitIndex": 1,
+            "tier": 0,
+            "actualEffectAge": 0.059999994933605197,
+            "layers": [
+                {
+                    "layer": "micro",
+                    "enabledRenderers": 1,
+                    "changedPixels": 4759,
+                    "maximumChannelDifference": 41,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "elemental-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 63907,
+                    "maximumChannelDifference": 236,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 43483,
+                    "maximumChannelDifference": 223,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-traces",
+                    "enabledRenderers": 12,
+                    "changedPixels": 19369,
+                    "maximumChannelDifference": 220,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "core-flash",
+                    "enabledRenderers": 1,
+                    "changedPixels": 7926,
+                    "maximumChannelDifference": 54,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-halo",
+                    "enabledRenderers": 1,
+                    "changedPixels": 14982,
+                    "maximumChannelDifference": 35,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "weak-ring",
+                    "enabledRenderers": 1,
+                    "changedPixels": 282,
+                    "maximumChannelDifference": 174,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                }
+            ]
+        },
+        {
+            "element": "Red",
+            "hitIndex": 1,
+            "tier": 0,
+            "actualEffectAge": 0.14999999105930329,
+            "layers": [
+                {
+                    "layer": "micro",
+                    "enabledRenderers": 1,
+                    "changedPixels": 5476,
+                    "maximumChannelDifference": 42,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "elemental-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 79930,
+                    "maximumChannelDifference": 240,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 42082,
+                    "maximumChannelDifference": 239,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-traces",
+                    "enabledRenderers": 12,
+                    "changedPixels": 13357,
+                    "maximumChannelDifference": 222,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-halo",
+                    "enabledRenderers": 1,
+                    "changedPixels": 1,
+                    "maximumChannelDifference": 2,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "weak-ring",
+                    "enabledRenderers": 1,
+                    "changedPixels": 148,
+                    "maximumChannelDifference": 72,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                }
+            ]
+        },
+        {
+            "element": "Blue",
+            "hitIndex": 9,
+            "tier": 10,
+            "actualEffectAge": 0.14999999105930329,
+            "layers": [
+                {
+                    "layer": "micro",
+                    "enabledRenderers": 1,
+                    "changedPixels": 6225,
+                    "maximumChannelDifference": 79,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "elemental-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 32521,
+                    "maximumChannelDifference": 213,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-points",
+                    "enabledRenderers": 1,
+                    "changedPixels": 63159,
+                    "maximumChannelDifference": 239,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "electric",
+                    "enabledRenderers": 2,
+                    "changedPixels": 197220,
+                    "maximumChannelDifference": 255,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-traces",
+                    "enabledRenderers": 16,
+                    "changedPixels": 17493,
+                    "maximumChannelDifference": 226,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "gold-halo",
+                    "enabledRenderers": 1,
+                    "changedPixels": 0,
+                    "maximumChannelDifference": 1,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "weak-ring",
+                    "enabledRenderers": 1,
+                    "changedPixels": 137,
+                    "maximumChannelDifference": 47,
+                    "firstRendererWorld": {
+                        "x": -0.540250301361084,
+                        "y": 12.69480037689209,
+                        "z": -52.89781188964844
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6749879121780396,
+                        "y": 0.543610155582428,
+                        "z": 1.1484335660934449
+                    }
+                },
+                {
+                    "layer": "holy",
+                    "enabledRenderers": 17,
+                    "changedPixels": 29443,
+                    "maximumChannelDifference": 160,
+                    "firstRendererWorld": {
+                        "x": -0.5638453364372253,
+                        "y": 12.53480052947998,
+                        "z": -52.88483810424805
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6588621139526367,
+                        "y": 0.42934349179267886,
+                        "z": 1.166795253753662
+                    }
+                },
+                {
+                    "layer": "holy-column",
+                    "enabledRenderers": 3,
+                    "changedPixels": 23049,
+                    "maximumChannelDifference": 115,
+                    "firstRendererWorld": {
+                        "x": -0.5638453364372253,
+                        "y": 12.53480052947998,
+                        "z": -52.88483810424805
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6588621139526367,
+                        "y": 0.42934349179267886,
+                        "z": 1.166795253753662
+                    }
+                },
+                {
+                    "layer": "holy-feathers",
+                    "enabledRenderers": 12,
+                    "changedPixels": 5976,
+                    "maximumChannelDifference": 160,
+                    "firstRendererWorld": {
+                        "x": -0.38964781165122988,
+                        "y": 12.754661560058594,
+                        "z": -52.91872024536133
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.7588522434234619,
+                        "y": 0.5872548818588257,
+                        "z": 1.142905354499817
+                    }
+                },
+                {
+                    "layer": "holy-ground-rings",
+                    "enabledRenderers": 2,
+                    "changedPixels": 1377,
+                    "maximumChannelDifference": 134,
+                    "firstRendererWorld": {
+                        "x": 0.35925763845443728,
+                        "y": 10.98568058013916,
+                        "z": -50.741363525390628
+                    },
+                    "firstRendererViewport": {
+                        "x": 0.6704970598220825,
+                        "y": 0.13492649793624879,
+                        "z": 3.484795570373535
+                    }
+                }
+            ]
+        }
+    ]
+}

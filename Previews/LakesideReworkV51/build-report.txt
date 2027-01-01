@@ -1,0 +1,6 @@
+Result: Succeeded
+Bytes: 409518208
+Errors: 0
+Warnings: 0
+Entry scene: Assets/Scenes/LakesideInitial.unity
+Text specification only; no supplied concept GIFs were used. Preview A is editor-only.

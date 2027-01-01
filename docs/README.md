@@ -4,6 +4,7 @@
 - [策划方案 PDF（v1.1）](富士山拳击_游戏策划方案.pdf)：包含当前场景照片与概念设计图，供评审阅读。
 - [触觉与视觉交互设计](Boxing-Haptic-Visual-Design.md)。
 - [湖畔初练操作说明](LakesideInitial-HowToPlay.md)。
+- [湖畔初练 V5.1 红蓝元素特效与验收记录](Lakeside-Visual-Rework-V51.md)：雷霆、独立火星、透明能量球及十连击圣光，含两色时序、动态与性能复测。
 - [湖畔初练 V5 五层球壳碎裂特效与验收记录](Lakeside-Visual-Rework-V5.md)：五时刻拼图、普通与十连击动态、分级原图及成品包性能数据。
 - [湖畔初练 V4 增量优化与验收记录](Lakeside-Visual-Rework-V4.md)：去玻璃感、静止拳套、球体与金晕可读性及环境细化，含六张原图、构建与成品冒烟记录。
 - [湖畔初练 V3 增量优化与验收记录](Lakeside-Visual-Rework-V3.md)：拳套、分级反馈、出生动画与三项 P1，六张 1920×1080 原图及本版验证。

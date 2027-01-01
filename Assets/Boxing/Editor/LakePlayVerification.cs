@@ -182,7 +182,7 @@ namespace FujiBoxing.EditorTools
                     int pool=game.View.PooledEffectCount;
                     for(int i=0;i<12;i++)game.View.Burst(game.View.transform.position,Color.cyan,i%2==0);
                     Require(game.View.PooledEffectCount==pool && pool==12 && game.View.ActiveEffectCount<=6,"impact uses six contact slots plus six score slots");
-                    CheckV5ContactArt();
+                    CheckV51ContactArt();
                     game.View.ClearEffects();Require(game.View.ActiveEffectCount==0,"clear hides all pooled impact effects");
                     for(int i=0;i<12;i++)game.View.ImpactNumber(game.View.transform.position,"+100",Color.white);
                     Require(game.View.PooledEffectCount==pool && game.View.ActiveEffectCount<=6,"floating score uses the same bounded pool");
@@ -207,7 +207,7 @@ namespace FujiBoxing.EditorTools
                     game.View.ClearTargets();game.View.ClearEffects();
                     game.View.Burst(game.View.transform.position,Color.blue,false,5);
                     var tierArt=game.View.GetComponent<LakeContactArt>();
-                    Require(tierArt.LastTier==5&&tierArt.LiveShardCount==24&&tierArt.LiveLightCount==90&&tierArt.LiveTrailCount==12,"five-combo uses 24 curved shards, 90 lights and 12 gold traces from the same pool");
+                    Require(tierArt.LastTier==5&&tierArt.LiveMicroCount>=200&&tierArt.LiveGoldCount>=110&&tierArt.LiveElementCount<=1200,"five-combo increases micro-shard and gold density while preserving the budget");
                     game.View.ClearEffects();
                     report.ready = true;
                     Require(!game.VRMode, "automated glove test requires desktop fallback; do not masquerade as a hardware test");
@@ -406,55 +406,48 @@ namespace FujiBoxing.EditorTools
             }
         }
 
-        private static void CheckV5ContactArt()
+        private static void CheckV51ContactArt()
         {
             var art=game.View.GetComponent<LakeContactArt>();
-            Require(art&&art.PooledCount==6&&art.PooledRendererCount==246,"V5 owns six reusable slots with bounded renderers");
-            foreach(string name in new[]{"FujiBoxing/V5 Shell Shard","FujiBoxing/V5 Additive"})
+            Require(art&&art.PooledCount==6,"V5.1 owns six reusable elemental contact slots");
+            int rendererCount=art.GetComponentsInChildren<Renderer>(true).Length;
+            int transformCount=art.GetComponentsInChildren<Transform>(true).Length;
+            int systemCount=art.GetComponentsInChildren<ParticleSystem>(true).Length;
+            var effectRenderers=new List<Renderer>();
+            foreach(Transform child in art.transform)if(child.name.StartsWith("V51 contact pool "))effectRenderers.AddRange(child.GetComponentsInChildren<Renderer>(true));
+            Require(effectRenderers.Count==art.PooledRendererCount&&effectRenderers.Count<=500&&systemCount==18,"micro, elemental and gold systems are batched into a fixed six-slot pool");
+            var shaders=new HashSet<Shader>();bool unshadowed=true;int microSystems=0,holyRenderers=0;
+            foreach(var renderer in effectRenderers)
             {
-                var shader=Shader.Find(name);
-                Require(shader&&shader.isSupported&&!ShaderUtil.ShaderHasError(shader),"V5 shader compiles: "+name);
-            }
-            int ringCount=0,shardMeshes=0;bool weakClosedRings=true,curvedSolids=true,unshadowed=true;
-            foreach(var line in art.GetComponentsInChildren<LineRenderer>(true))if(line.name=="V5 subordinate expanding shockwave")
-            {
-                ringCount++;
-                if(line.enabled&&(line.positionCount!=65||line.widthMultiplier>.002f||line.startColor.a>.14f||Vector3.Distance(line.GetPosition(0),line.GetPosition(64))>.0001f))weakClosedRings=false;
-            }
-            foreach(var filter in art.GetComponentsInChildren<MeshFilter>(true))if(filter.name.StartsWith("V5 curved shell fragment "))
-            {
-                shardMeshes++;var mesh=filter.sharedMesh;
-                if(!mesh||mesh.vertexCount<24||mesh.bounds.size.x<.001f||mesh.bounds.size.y<.001f||mesh.bounds.size.z<.001f)curvedSolids=false;
-                if(mesh)
+                if(renderer.shadowCastingMode!=UnityEngine.Rendering.ShadowCastingMode.Off||renderer.receiveShadows)unshadowed=false;
+                if(renderer.sharedMaterial&&renderer.sharedMaterial.shader)shaders.Add(renderer.sharedMaterial.shader);
+                if(renderer.name.StartsWith("V51 holy "))holyRenderers++;
+                var particleRenderer=renderer as ParticleSystemRenderer;
+                if(particleRenderer&&renderer.name.StartsWith("V51 micro "))
                 {
-                    bool outer=false,inner=false;
-                    foreach(var vertex in mesh.vertices)
-                    {
-                        float radius=(vertex+filter.transform.localPosition).magnitude;
-                        bool onOuter=Mathf.Abs(radius-.070f)<.00001f,onInner=Mathf.Abs(radius-.067f)<.00001f;
-                        outer|=onOuter;inner|=onInner;if(!onOuter&&!onInner)curvedSolids=false;
-                    }
-                    curvedSolids&=outer&&inner;
-                    foreach(var normal in mesh.normals)if(float.IsNaN(normal.sqrMagnitude)||float.IsInfinity(normal.sqrMagnitude)||Mathf.Abs(normal.sqrMagnitude-1)>.01f)curvedSolids=false;
-                    foreach(var tangent in mesh.tangents)if(float.IsNaN(tangent.sqrMagnitude)||float.IsInfinity(tangent.sqrMagnitude))curvedSolids=false;
+                    microSystems++;var mesh=particleRenderer.mesh;
+                    Require(mesh&&particleRenderer.renderMode==ParticleSystemRenderMode.Mesh&&Mathf.Abs(mesh.bounds.size.x-1)<.001f&&mesh.bounds.size.z>.03f,"micro chip is a normalized thick curved 3D mesh, not a flat card");
+                    bool finite=true;foreach(var normal in mesh.normals)finite&=!float.IsNaN(normal.sqrMagnitude)&&!float.IsInfinity(normal.sqrMagnitude)&&normal.sqrMagnitude>.1f;
+                    Require(finite,"micro normals are finite");
                 }
             }
-            foreach(var renderer in art.GetComponentsInChildren<Renderer>(true))if(renderer.shadowCastingMode!=UnityEngine.Rendering.ShadowCastingMode.Off||renderer.receiveShadows)unshadowed=false;
-            Require(ringCount==6&&weakClosedRings,"V5 shockwaves are complete, thin and transparent subordinate layers");
-            Require(shardMeshes==144&&curvedSolids,"all six slots assemble 24 nonplanar fragments at 70mm outer and 67mm inner radius with finite unit normals and tangents");
-            Require(unshadowed&&art.GetComponentsInChildren<Light>(true).Length==0,"V5 effects cast no realtime shadows and create no real lights");
-            int renderers=art.GetComponentsInChildren<Renderer>(true).Length;
+            foreach(var shader in shaders)Require(shader.isSupported&&!ShaderUtil.ShaderHasError(shader),"effect shader compiles: "+shader.name);
+            Require(microSystems==6&&holyRenderers==102,"six batched micro systems and six seventeen-element holy pools are preallocated");
+            Require(unshadowed&&art.GetComponentsInChildren<Light>(true).Length==0,"V5.1 creates no real lights or realtime effect shadows");
             game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Blue,false,0);
-            Require(art.LastTier==0&&art.LiveShardCount==24&&art.LiveLightCount==60&&art.LiveTrailCount==8&&art.LiveCoreCount==1&&art.LiveRingCount==1&&art.LiveElementCount==94,"ordinary contact has all five layers and a conservative 94-element peak");
+            Require(art.LastElement=="Blue"&&art.LiveMicroCount>=200&&art.LiveMicroCount<=260&&art.LiveElementalCount>=180&&art.LiveGoldCount>=80&&art.LiveArcCount>=72&&art.LiveElementCount<=1200,"ordinary blue hit combines tiny shards, blue-white dust, branched arcs and readable gold within budget");
+            game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Red,false,0);
+            int ordinaryGold=art.LiveGoldCount;
+            Require(art.LastElement=="Red"&&art.LiveMicroCount>=200&&art.LiveMicroCount<=260&&art.LiveElementalCount>=600&&art.LiveArcCount==0&&art.LiveElementCount<=1200,"ordinary red hit uses at least six hundred discrete fire sparks without electrical arcs");
             game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Red,false,5);
-            Require(art.LastTier==5&&art.LiveLightCount==90&&art.LiveTrailCount==12&&art.LiveElementCount==128,"five-combo increases lights by fifty percent within 128 elements");
+            Require(art.LastTier==5&&art.LiveGoldCount>ordinaryGold&&art.LiveMicroCount<=260&&art.LiveElementCount<=1200,"five-combo increases elemental and gold density within the same pool");
             game.View.ClearEffects();
-            for(int i=0;i<3;i++)game.View.Burst(game.View.transform.TransformPoint(new Vector3((i-1)*.22f,0,0)),LakePresentation.Blue,false,10);
-            Require(art.LastTier==10&&art.ActiveCount==3&&art.LiveShardCount==72&&art.LiveLightCount==360&&art.LiveTrailCount==42&&art.LiveElementCount==480&&art.PeakSingleElements==160,"three simultaneous tier-ten contacts peak at 480 conservative elements, 160 per contact");
+            for(int i=0;i<3;i++)game.View.Burst(game.View.transform.TransformPoint(new Vector3((i-1)*.22f,0,0)),LakePresentation.Red,false,10);
+            Require(art.LastTier==10&&art.ActiveCount==3&&art.LiveMicroCount<=780&&art.LiveElementalCount>=1800&&art.LiveElementCount<=3600&&art.PeakSingleElements<=1200,"three simultaneous highest-tier red hits stay inside the conservative 3600-element bound");
             game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Green,true,0);
-            Require(art.LastTier==-1&&art.LiveShardCount==24&&art.LiveLightCount==0&&art.LiveTrailCount==0&&art.LiveCoreCount==0&&art.LiveRingCount==0&&art.LiveElementCount==24,"green error contains only 24 dark falling shell fragments without celebration layers");
-            Require(art.GetComponentsInChildren<Renderer>(true).Length==renderers,"tier changes and concurrent playback allocate no additional renderer objects");
-            Require(LakeContactArt.MaxTowardCameraSpeed<=.35f&&LakeContactArt.CameraClearance>=.5f&&LakeContactArt.CameraFadeDistance>LakeContactArt.CameraClearance,"shared desktop and XR parameters bound camera-directed speed and leave fade clearance");
+            Require(art.LastElement=="Error"&&art.LiveShardCount==24&&art.LiveMicroCount==0&&art.LiveElementalCount==0&&art.LiveGoldCount==0&&art.LiveArcCount==0&&art.LiveHolyCount==0&&art.LiveCoreCount==0&&art.LiveHaloCount==0&&art.LiveRingCount==0,"green error preserves twenty-four dark falling shells with no elemental or holy celebration");
+            Require(art.GetComponentsInChildren<Renderer>(true).Length==rendererCount&&art.GetComponentsInChildren<Transform>(true).Length==transformCount&&art.GetComponentsInChildren<ParticleSystem>(true).Length==systemCount,"repeated element and tier switches reuse every particle system and renderer");
+            Require(LakeContactArt.MaxTowardCameraSpeed<=.35f&&LakeContactArt.CameraClearance>=.5f&&LakeContactArt.CameraFadeDistance>LakeContactArt.CameraClearance,"shared desktop and XR effects retain camera speed and fade-clearance limits");
         }
 
         private static void CheckMenuInteractions()

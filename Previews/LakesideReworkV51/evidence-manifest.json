@@ -1,0 +1,300 @@
+{
+  "createdUtc": "2027-01-01T11:17:07.302219+00:00",
+  "baseline": "1f6216beafaaf53a6b0b8b62e8307236d2536081",
+  "scope": "Text-only V5.1 implementation; runtime PNGs and selected fixed-simulation clips. Three separate normal-render standalone performance tests; no VIVE hardware validation.",
+  "checksPassed": true,
+  "ruleAssertions": 333,
+  "sweepAssertions": 15,
+  "protectedExistingProjectFiles": 904,
+  "requiredImages": [
+    "C-Blue-Hit-150ms.png",
+    "R-Red-Hit-150ms.png",
+    "E-Combo5-Hit-150ms.png",
+    "F-Combo10-Holy-150ms.png",
+    "D-GreenWarning-150ms.png",
+    "D2-GreenFall-400ms.png",
+    "A-VisualPreview-5Balls.png"
+  ],
+  "sourceFiles": [
+    {
+      "path": "Assets/Boxing/Scripts/LakeContactArt.cs",
+      "bytes": 30609,
+      "sha256RawLocal": "ff1635dbdae999fc0a2ead12283e46adc43e1d7e5d099d3629cb4f153a9853d8",
+      "sha256NormalizedLF": "ff1635dbdae999fc0a2ead12283e46adc43e1d7e5d099d3629cb4f153a9853d8"
+    },
+    {
+      "path": "Assets/Boxing/Resources/LakeEnergySphere.shader",
+      "bytes": 5343,
+      "sha256RawLocal": "2cb3efc1c05dc7e5b00cf1093abcbee30f9af75425ab5f65bb983e10cad4f7fb",
+      "sha256NormalizedLF": "213d9036ac4d9943e65c3c0b5ed11d47ff38255c488f5d6d6b995dac97ceadb1"
+    },
+    {
+      "path": "Assets/Boxing/Editor/LakePlayVerification.cs",
+      "bytes": 33665,
+      "sha256RawLocal": "0ee12492710b646d0ce0805b403d4d97246ed08df9bbe5748fe5a2b9d355e5c5",
+      "sha256NormalizedLF": "f114acea7c127e027edc68b2afb89b216b9332492eda2573f35406e8584d78c8"
+    },
+    {
+      "path": "Assets/Boxing/Editor/LakesideBuild.cs",
+      "bytes": 10341,
+      "sha256RawLocal": "15096fed680e9b52c54b70ceaa2a121d7381d47a6ecc35bc004669fdbd4744e1",
+      "sha256NormalizedLF": "9452595fa0bfc27bcf49a1efd9a38f404e8d715e9c5ab1dbad1abb0d8ec7d190"
+    },
+    {
+      "path": "Assets/Boxing/Editor/LakeV51Capture.cs",
+      "bytes": 26833,
+      "sha256RawLocal": "1c0b6bcf46a1f95ac1be39b2edb487813f241baebf22aed9d3c775519b5a1e4a",
+      "sha256NormalizedLF": "36dc1bc108ffa5cfbfe0fe49aaccaa771e3f02b0b63488118b91230f25556062"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakeV51HolyArt.cs",
+      "bytes": 14487,
+      "sha256RawLocal": "4df50f82de143ae202f18c05b96a62c26660e58ff66267e87efd1f29ccf5fed3",
+      "sha256NormalizedLF": "4df50f82de143ae202f18c05b96a62c26660e58ff66267e87efd1f29ccf5fed3"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakeV51MicroGeometry.cs",
+      "bytes": 1975,
+      "sha256RawLocal": "18eff476af6ebee829401bad1d214c34be44fd08999bf2c2c8d85c3c7a95f460",
+      "sha256NormalizedLF": "18eff476af6ebee829401bad1d214c34be44fd08999bf2c2c8d85c3c7a95f460"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakeV51PerformanceProbe.cs",
+      "bytes": 17417,
+      "sha256RawLocal": "64c0884c297c9c89e419023c5c1ea83fd1f362f413dfafa8bb06157e15abf358",
+      "sha256NormalizedLF": "6d5170735ae93598ed8a92c882bfa9db68814836f037de4e5d8aa288f07bb9cc"
+    },
+    {
+      "path": "Assets/Boxing/Resources/LakeV51Holy.shader",
+      "bytes": 2204,
+      "sha256RawLocal": "fdf9305c543dc1e411b1d8c47791545776312cd4e51154b5e51432b7eb6c0352",
+      "sha256NormalizedLF": "fdf9305c543dc1e411b1d8c47791545776312cd4e51154b5e51432b7eb6c0352"
+    },
+    {
+      "path": "Assets/Boxing/Resources/LakeV51MicroShard.shader",
+      "bytes": 2066,
+      "sha256RawLocal": "16804fdecb3c555397df25576b886f384ebf3c18e4d30480515cfcf8475a239d",
+      "sha256NormalizedLF": "16804fdecb3c555397df25576b886f384ebf3c18e4d30480515cfcf8475a239d"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Previews/LakesideReworkV51/A-VisualPreview-5Balls.png",
+      "bytes": 2833372,
+      "sha256RawLocal": "93c5a6b4e46e84327ecca4c3ab7ef5932c1c7c6987fd1bcd8a6848610d1122ac"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/B-Formal-Playing.png",
+      "bytes": 2828165,
+      "sha256RawLocal": "313f3200c391783d71848ba2192bd4b97561769a7dc15a9f715cfedc0d95e20c"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Blue-Hit.gif",
+      "bytes": 1168886,
+      "sha256RawLocal": "fd62346e2312305bb2de472ff761d6f97e3319a5e6141936d63469c9a16df200"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Blue-Hit.mp4",
+      "bytes": 982311,
+      "sha256RawLocal": "48c7c7734539e202534bd4546bb58fe14fd466b24fb44a1ce422f0c7b0503177"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/BlueHit-Timeline.png",
+      "bytes": 3308847,
+      "sha256RawLocal": "e5713412b05762764f162c94f2c093f3de4967b86645bb79905cc953d96d7862"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/build-report.txt",
+      "bytes": 192,
+      "sha256RawLocal": "5314b0fbabf8dfe474555fe3552c2d5050f6899c00e46d6ef8aaab6d4002d920",
+      "sha256NormalizedLF": "5314b0fbabf8dfe474555fe3552c2d5050f6899c00e46d6ef8aaab6d4002d920"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/C-Blue-Hit-150ms.png",
+      "bytes": 2939628,
+      "sha256RawLocal": "62de6ef91eff4df5bab85df5d773a3445496af36aee65d1b4f2dc9ccd6552b24"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/capture-evidence.txt",
+      "bytes": 1361,
+      "sha256RawLocal": "7570862e05f0cfd24cc265e2666e7246e63d7af7dc7b35d8991021d2289616a2",
+      "sha256NormalizedLF": "7570862e05f0cfd24cc265e2666e7246e63d7af7dc7b35d8991021d2289616a2"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/capture-manifest.json",
+      "bytes": 122613,
+      "sha256RawLocal": "601a35d4d4c00e2792ffb94389b26794e9189fc4bcb5b0285c6ff8a5107e33ae",
+      "sha256NormalizedLF": "601a35d4d4c00e2792ffb94389b26794e9189fc4bcb5b0285c6ff8a5107e33ae"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Combo10-Hit.gif",
+      "bytes": 1348093,
+      "sha256RawLocal": "25c2a67a542471d160d9b8f3f73435231b2f81dcb3687b6aa8495d1e79635d20"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Combo10-Hit.mp4",
+      "bytes": 1208171,
+      "sha256RawLocal": "51a1477582d74be71e9a69b55d8322fba9be6e4eb407cf4d2b11731e45167a69"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/D-GreenWarning-150ms.png",
+      "bytes": 2835924,
+      "sha256RawLocal": "c1b6bcb12ca89e76e18954d07276558ab64fd3fe3958a0d2f78bf52a1b23d3d3"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/D2-GreenFall-400ms.png",
+      "bytes": 2829999,
+      "sha256RawLocal": "1900a17a211c109789294148509c35e877442ab562dea162b8a9258ba7cac7e5"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/E-Combo5-Hit-150ms.png",
+      "bytes": 2940353,
+      "sha256RawLocal": "467eb3899080196775e45aa9c649145f4abd95da9be46587fffd5b5b93ad911d"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/F-Combo10-Holy-150ms.png",
+      "bytes": 2950498,
+      "sha256RawLocal": "65eba87eb8f44b4ea317d67c9e149342af5b76dba966cafe753f225b340a7435"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/layer-visibility.json",
+      "bytes": 26820,
+      "sha256RawLocal": "9b3cde784f2b55474ae19b27858d0f7c375755418bed4c1172439fb0f5616d0e",
+      "sha256NormalizedLF": "9b3cde784f2b55474ae19b27858d0f7c375755418bed4c1172439fb0f5616d0e"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/media-assembly.json",
+      "bytes": 21495,
+      "sha256RawLocal": "4f87a678a847320053c2b2f113b61c32b474261e7134d291c8ba540aac318192",
+      "sha256NormalizedLF": "156649d362787b4fdd5c3941e45589b181846e32c37f118f27f05012c12fe6a2"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/performance-Blue.json",
+      "bytes": 2921,
+      "sha256RawLocal": "685f93c4347033908afed09847dea1f7b6f2cad514ea11b361c0e71b235fae9a",
+      "sha256NormalizedLF": "685f93c4347033908afed09847dea1f7b6f2cad514ea11b361c0e71b235fae9a"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/performance-Mixed.json",
+      "bytes": 2926,
+      "sha256RawLocal": "dd31a49dd6b077c4eedf0ec70c04cab0014384e119701fae1e8ad36be7c85638",
+      "sha256NormalizedLF": "dd31a49dd6b077c4eedf0ec70c04cab0014384e119701fae1e8ad36be7c85638"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/performance-Red.json",
+      "bytes": 2910,
+      "sha256RawLocal": "de5a20f799346065bc01e125f78fdeedf97081a51961c71067db3721e091f387",
+      "sha256NormalizedLF": "de5a20f799346065bc01e125f78fdeedf97081a51961c71067db3721e091f387"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/play-verification.json",
+      "bytes": 6986,
+      "sha256RawLocal": "ca22592d560a443413063786743da2bee040eb73681637f9de5c85ffcbeca14e",
+      "sha256NormalizedLF": "ca22592d560a443413063786743da2bee040eb73681637f9de5c85ffcbeca14e"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/player-smoke.txt",
+      "bytes": 411,
+      "sha256RawLocal": "7c368db56779c8baf6025e8b80253c93fdde6ea6b4fd54bd7b4b547424a3fda9",
+      "sha256NormalizedLF": "bdb04eb61c4c584cb4052e2b4caf6116802d78613b944655104acbeb413a5ba7"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/R-Red-Hit-150ms.png",
+      "bytes": 2900748,
+      "sha256RawLocal": "ea97df31d0e0159b65e9dd7bace21d2848a0743f25beca02351d751d00bb4906"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Red-Hit.gif",
+      "bytes": 1158541,
+      "sha256RawLocal": "8dd0cfcda632c0db0081edd98ea6de59a76e4fda4f88b67cf137ff9419f57f90"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Red-Hit.mp4",
+      "bytes": 1041702,
+      "sha256RawLocal": "bf3a211b6f1d8ff0735388c75639e37593014c4d6303a3ca7cc259cf9636d6f6"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/RedHit-Timeline.png",
+      "bytes": 3252493,
+      "sha256RawLocal": "e985911bd662053ac8fcf9b5b4e2ab1d5a8cc4fb56fdb7b7c43f0fdc4c512fcf"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/scope-check.json",
+      "bytes": 4163,
+      "sha256RawLocal": "a7fedfd795391862bd39649e5da3c7dc8600461add883e0e8eaa207b19495a5c",
+      "sha256NormalizedLF": "e978c87f9b086986217eb8827536c6b4e8f28b45187d7c5bb31eb609f56a2184"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Blue-000ms.png",
+      "bytes": 2869315,
+      "sha256RawLocal": "a275b085515e6b80fcece3174ee74b9bc100bfbd5461201a0c94c28afdd1e473"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Blue-060ms.png",
+      "bytes": 2939217,
+      "sha256RawLocal": "1bf9208973469bcad2a8bbe3b337755292ed12777866d5e33c6aaa1b5b1ec15f"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Blue-150ms.png",
+      "bytes": 2939628,
+      "sha256RawLocal": "62de6ef91eff4df5bab85df5d773a3445496af36aee65d1b4f2dc9ccd6552b24"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Blue-300ms.png",
+      "bytes": 2843336,
+      "sha256RawLocal": "2382538326f060ff166fdbf546c40e1925b127657a7245fad3e3fafed02b97a2"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Blue-600ms.png",
+      "bytes": 2823454,
+      "sha256RawLocal": "50b9e7d72072522fde1f6e04deb7641b2174742c325087825962d7c997e60c18"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Red-000ms.png",
+      "bytes": 2812910,
+      "sha256RawLocal": "3214ec953748a279651d9d10c27c9da3f93aa6de3b551179b165f23b7f584080"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Red-060ms.png",
+      "bytes": 2863371,
+      "sha256RawLocal": "f585c5ee0e6997e5cfc03b4d987d353a84ebe3ef206087d180e26d1b37bc2260"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Red-150ms.png",
+      "bytes": 2900748,
+      "sha256RawLocal": "ea97df31d0e0159b65e9dd7bace21d2848a0743f25beca02351d751d00bb4906"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Red-300ms.png",
+      "bytes": 2844628,
+      "sha256RawLocal": "35ecc04bdc29260b2cbc3b6fd5d0c0c5fe60cf43001c6e082b58f3e807e8aceb"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/Sequence/Red-600ms.png",
+      "bytes": 2820478,
+      "sha256RawLocal": "91bc16498601f6271e0dfcf7a52bbc7b8c7d9cc9764f1b7eaa8faa3d605e3431"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/V51-Elemental-Comparison.gif",
+      "bytes": 3474509,
+      "sha256RawLocal": "4abf04c24138564701f433b620129bc55ce2515dea4e884f04f87349fa250016"
+    },
+    {
+      "path": "Previews/LakesideReworkV51/V51-Elemental-Comparison.mp4",
+      "bytes": 2543333,
+      "sha256RawLocal": "5bd02c2b5d7d9ad804d11963a814554cd7d930f6f30133b9bdc581db0cbd0ffe"
+    }
+  ],
+  "localWindowsBuild": [
+    {
+      "path": "Builds/LakesideVisualReworkV51/LakesideInitial.exe",
+      "bytes": 666624,
+      "sha256RawLocal": "059c313352892718258a120b87bdc6fc7c23ce67181084abe14f86f204f5dddb"
+    },
+    {
+      "path": "Builds/LakesideVisualReworkV51/LakesideInitial_Data/Managed/Assembly-CSharp.dll",
+      "bytes": 141312,
+      "sha256RawLocal": "48d562785738bba76f669a446186fe78958a29b3bd305d469136e4206efe09ce"
+    }
+  ]
+}
