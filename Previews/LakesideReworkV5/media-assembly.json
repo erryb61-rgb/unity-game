@@ -1,0 +1,351 @@
+{
+  "scope": "Two selected 0.82-second excerpts of the same formal desktop session, normal contact then earned combo ten. Frames are normal Unity output at fixed 100 Hz simulation sampled at 50 Hz; 1x simulation playback, not real-time FPS evidence. No retouching, crop, additional VFX or audio. GIF is resized to 960x540 and sampled at 25 fps for display. Timeline is layout-only; original raw frames remain intact.",
+  "mp4Frames": 82,
+  "mp4Fps": 50.0,
+  "mp4DurationSeconds": 1.64,
+  "sourceFramesRetainedLocallyInIgnoredLogs": true,
+  "sourceFrames": [
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0000.png",
+      "sha256": "6e0f3b692c13e3125300678b4aa00c2cbe38dbe18e14881c95fbfc2134053f5c"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0001.png",
+      "sha256": "50968ef3820d956427a891a807f0817ed2a44cc584fe2eb484259fcd0831393d"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0002.png",
+      "sha256": "eb915c2785aa8ce080c416357feed6a89d492433455c2b0073e2425cffb94a3a"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0003.png",
+      "sha256": "5665e6e0047dfc7c287e9e9bec572f9a07865dda84a254654cebb1422195d3a8"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0004.png",
+      "sha256": "1d39afdf3f6e2088ff943fd07d4c615b70335afc65fd95eaff7af9378008db12"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0005.png",
+      "sha256": "fd56efd4b5d1e4b594d8dd0691cd0c50397f2ea12ba747409185895b2c84f695"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0006.png",
+      "sha256": "1505f25a0e137fb7d751b51e68c4c23a9cb2ba30da9375820ad0797e998ff493"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0007.png",
+      "sha256": "901750fa8d699c9c2972aa3797b498a3e3db4fd80a876ea4f93a23684af86dde"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0008.png",
+      "sha256": "33a6c7f2dbc129e4c4a8cf8d403a88f927d2ec1ea70770708714bbffb23c59a7"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0009.png",
+      "sha256": "472e4763b899328734a17aec7bed21c5ae8591266030a2d0e8b3475db166ee63"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0010.png",
+      "sha256": "17b4bdaa32650973abbc11887aa90bcdef365ec08bacc1d97b65df7c4f836f20"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0011.png",
+      "sha256": "55ab76f0159ce78cba96bc1c3c1eaf9be09f003ba5081a1e4123233cf92217e7"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0012.png",
+      "sha256": "807e01a05cc8c69f340df15c23cefac80c25a4ec7c8928e56536e49708bb5a30"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0013.png",
+      "sha256": "fc7a9930acbb090c65a80b453900b183d97ad050b9a035300601c19197af5e33"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0014.png",
+      "sha256": "7c21777592739d84ab11fecdb73d6a22edd982144e9c0f460ea1410500563cbd"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0015.png",
+      "sha256": "cfe10146aecd011dcf0f484c37bc390dd9b49bede59a3da34d79fd041d05e833"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0016.png",
+      "sha256": "a3edc9143d86937748705a05270f05ffebc959db284a0e7abd1c14f6823b8b71"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0017.png",
+      "sha256": "74e0a8d1ef7c958958dfc10a5db1f733faf33633ef9740e6e440a51adeaa871a"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0018.png",
+      "sha256": "3ff27888d691a8966344ef94cd8b3f38fd19483245559255380ff4234be6002d"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0019.png",
+      "sha256": "7a255a5e37b53e97e1273e0e11709ee8418643ec7de1a603ff4981323601a7a3"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0020.png",
+      "sha256": "fe2568714c7fd897ea2c7c4a15c674818c8f1173260f7e51b4b5a1b68eff1e93"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0021.png",
+      "sha256": "3cb8c7d567b77e297135a0cd6cbc19c2a55681c323f0ee113d4660bb68a380fa"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0022.png",
+      "sha256": "5131a3f81af7f602766d89fcbb29bc536ffef38a748f0b7c7d4207b759dc610c"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0023.png",
+      "sha256": "f1dec75e1475fdc0fc859644ae2d5e89da9e1510daa41e5ca18e8a9d1b01655d"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0024.png",
+      "sha256": "73306b723c928f3ec6696bf1d109b22b5ab4074300dab5270ba2f67d63e74e93"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0025.png",
+      "sha256": "b5e02c8086150591477e0fe38fa7729babd9193d357974f67421165a2a35d359"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0026.png",
+      "sha256": "eb814fa1887fa5b36124f3717782c58946639672cf86790f6a462e22614951c5"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0027.png",
+      "sha256": "227afd5fb509cc4d1e926eb3d02ff8df8e78fa92ced5a33df878e213f4d673b5"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0028.png",
+      "sha256": "3ab1b67458d399e9e239229f6faa9926d48826e0bcd3ea673985f5a4431cd7ef"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0029.png",
+      "sha256": "4a94ebedb55fc2e8271da6fe9dfe2f0020b3991905fe7100fddf33f078c670ba"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0030.png",
+      "sha256": "e0b0cd528059e8e4b5ec6948f24f1825cdbf6d7a5a3ff54ce88a94fbd59d44a8"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0031.png",
+      "sha256": "f0b7a7bc8e22de980b1fcb5e3672dda31e7432360e9ee6f1ac833aed35f6a2ca"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0032.png",
+      "sha256": "dc5fcda4416ed9dc437f01448b0dd50f2436091a35510ef4fffebbc4f0d82c76"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0033.png",
+      "sha256": "66d535164dcd46f7d383acda797a2549429fac02face3649413de48cd93f6f37"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0034.png",
+      "sha256": "cefc3362dd3c862db0301f7c92440c21f46e56dd9b0893d46b8c78923494e69e"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0035.png",
+      "sha256": "f42b3c227245e845b7b1b974c316580167248a615ce714187504465fab5d695f"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0036.png",
+      "sha256": "97aa02bf4e598aec0ee55482ed1cf4fac4c100186f6b1138bcc7fc98b493257c"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0037.png",
+      "sha256": "eb8c1b104725407639eec869584e55542c6d24b6984a924bccc89ef78b60ad6b"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0038.png",
+      "sha256": "2bf949df561221863eedee7edea476dadb767712bdd33ff40e58b66f84b8debc"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0039.png",
+      "sha256": "e4f05d7b1f823e00a23678efd8abf85b8fb49bcab97d5b140987e63297a1f076"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Normal/frame0040.png",
+      "sha256": "01c7b2b187c0f397a7d006f0124a77804de2e396ae19df88b242ce00ff052f9e"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0000.png",
+      "sha256": "438db84a5d6bfc2346344d2dfec58599e771d6bafb4c6fcf9b2d82fb6975c758"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0001.png",
+      "sha256": "2631160c1fc84d630da880223b9d62c86d74b24585480da8f1dfdf0c16316c3e"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0002.png",
+      "sha256": "fd09f18e82b1b95069d6e167ced21bb3069daaae9a47a0340f442e584951453e"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0003.png",
+      "sha256": "c6b1606b64fe2375dc1d1249818d0f26e0d74805140e709ff6af495cc0dd129f"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0004.png",
+      "sha256": "01a81aa12a3943e2a71336da0d98f72750dd0e699400a2bf8fb0025262802f81"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0005.png",
+      "sha256": "6230662787e82ccdeb5835b85930bdd7c79d15c45b2c1f38528ae5be089ea4a4"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0006.png",
+      "sha256": "7d4a015e041875b3453ddac95dd33d1c088f9087512bf8db2146eb548c59e8a9"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0007.png",
+      "sha256": "531e2f0cf810a9bfa713619f1703542a5c77f4162d882799cfaf84887f29c828"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0008.png",
+      "sha256": "a56b5838c92786a55de121d3dda92336d59ed3b4094e8eb5da5d6231f5f4f360"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0009.png",
+      "sha256": "ee58c101af8416f53b40f11aff899b34bc8ecc22d13db1897ced6575ed5ad062"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0010.png",
+      "sha256": "dd618d88838f2b4dc4e04ea5bf24bd955d7871661a15c68b527408b78834bdd4"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0011.png",
+      "sha256": "e51a9605eab12d869d009ef03cd6301e6f69976ad9da88b078be822c58124c8a"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0012.png",
+      "sha256": "a4e312d1d8a3f5bb2f03e2ef53e9a89d1eb76184579fd526e0c658992c779f9e"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0013.png",
+      "sha256": "ec6da1787974e9fcbde1349b8a794f70290d06617c94b73a84d2ec0a659e431a"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0014.png",
+      "sha256": "7c567b8ed9d81bf81740dc7ef786f08c0e65205462426fbf004af5075abe55b1"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0015.png",
+      "sha256": "5dec3d92fd2e8a5082ad2dfe5fa688fc335a0feab4b5301f5c69a12925dfd2ba"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0016.png",
+      "sha256": "19e1667f6f6fba3553065bd15d6606b6ea1871b9fcd91d971ba4501ab2af845a"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0017.png",
+      "sha256": "4e8a7633d44557c9252ac518ff8778ee915126fe3408294189db4215b2abe8c1"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0018.png",
+      "sha256": "e565b4dc7d12fc2096af57bd5d095caff90662966e02a2a1702c87c5a5c73018"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0019.png",
+      "sha256": "2c6c616b7c42efe908bcd9b28ce8619e02ec836291429a205f1acf93878a0025"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0020.png",
+      "sha256": "149a2b438a3ca9c2d7f3b3c65caa39c7d214b6789357e33d5dff83e86d160f78"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0021.png",
+      "sha256": "365913c3bc8dbf78d5a1ea9d06cb2d524567834b916ed53eef38afe8e199f5d5"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0022.png",
+      "sha256": "f487a04a57acfc46250b0285d9fe01cbf342ac9f17ef52b349612564a98e4575"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0023.png",
+      "sha256": "169639cd3f62c6cb763771af5e4719525e5810daa8703564858a2627ac243482"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0024.png",
+      "sha256": "191493e71b14e6f8856e721e98633c7266431f054ec343433bcf0f1797e9ef11"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0025.png",
+      "sha256": "94e1a03bc61d2fb71619f107d7f4c4fbb0b57fd927353d69cd19ae30fc8c1b2b"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0026.png",
+      "sha256": "bd30d61c0d679651bfd6be9efe7b41f8eaa5428bc4babb6665218dc466c08a14"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0027.png",
+      "sha256": "2a07f095c43da76a59f91961b5ee264531ba883298b3cbbad46ae075bc509639"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0028.png",
+      "sha256": "5549642fb15cc228698982ae37f9389b9254eb2243c86ffaaee2bc386db6c926"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0029.png",
+      "sha256": "04b2f220e957350fcd05904f1172427efd86aaaada887b5793dd448b7ab7b5e9"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0030.png",
+      "sha256": "bd2aa110b0ef7a724df057fb1a51e9d3680441ecc0dfeabbb5cfe883b74cf36c"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0031.png",
+      "sha256": "8d3985f9c2ecd5298fa60b2b82cecc6aa4582248395398ceb5df66990dfd1dc1"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0032.png",
+      "sha256": "7426cc6a8c2388ee0e429de70cc44276340f16f272a850ecacef28bb063eb727"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0033.png",
+      "sha256": "9d710c71901c97a0fc7540d3e67edbb5706b4e2d2eadb3ac7be8b9a7b5ef7042"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0034.png",
+      "sha256": "9124b3d90adb3f3a73c3b6a741a4e7d56418bb44b076b0e2891620cdc3f3e125"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0035.png",
+      "sha256": "668accc4ca63e12f4d7cb0c0cdd414f31f27beb6a43c8b00e47220df44fa6a98"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0036.png",
+      "sha256": "12c39e7c2fe077831dcf120eb2abce12a8ab1077950e3c85b282b942f144c711"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0037.png",
+      "sha256": "f5923a016247f691d72e3d738c893e48131271e4bd5833f89828417a988aaa76"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0038.png",
+      "sha256": "bc76e744715ac489f6388a7e1ded2024f70fabde8ebd324c9a3b62610b3014bd"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0039.png",
+      "sha256": "dbfcf81d60deb3a97c44615e88b3720a43d85cbcdeda53273a8e7b1c7f05cbea"
+    },
+    {
+      "file": "Logs/V5MotionFrames/Combo10/frame0040.png",
+      "sha256": "a2045c5463e3a66b7685a482478f1d67c270c02b1e897b4ef208b74eabf19c2d"
+    }
+  ],
+  "outputs": {
+    "V5-Hit-Comparison.mp4": {
+      "bytes": 1541315,
+      "sha256": "e5022844ef8aa0827771bb50a58414ea42396b3d96fc8f919edd6e3fd1c59d2a"
+    },
+    "V5-Hit-Comparison.gif": {
+      "bytes": 1865491,
+      "sha256": "f2ee86a752749fb77c9361671f692773528464c5b2badbfcb7ab5fc85a37151d"
+    },
+    "NormalHit-Timeline.png": {
+      "bytes": 3224079,
+      "sha256": "ec66bc3bc4ce3a49fb90c794dc597d76f9702d40636834adc6737a5a8733ae01"
+    }
+  }
+}

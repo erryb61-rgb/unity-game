@@ -1,0 +1,198 @@
+{
+  "createdUtc": "2027-01-01T04:30:35.429371+00:00",
+  "baseline": "b03e1adf62fe8bd061ed551f83f882c617114c4f",
+  "scope": "Level 1 production hit visuals only. Raw runtime camera images and selected fixed-simulation video; standalone performance measured separately with normal visible camera renders. No VIVE hardware validation.",
+  "checksPassed": true,
+  "ruleAssertions": 333,
+  "sweepAssertions": 15,
+  "protectedV4Files": 232,
+  "requiredImages": [
+    "A-VisualPreview-5Balls.png",
+    "C-Formal-Hit-150ms.png",
+    "E-Combo5-Hit-150ms.png",
+    "F-Combo10-Hit-150ms.png",
+    "D-Formal-GreenWarning-60ms.png",
+    "D2-Formal-GreenFall-400ms.png"
+  ],
+  "sourceFiles": [
+    {
+      "path": "Assets/Boxing/Editor/LakePlayVerification.cs",
+      "bytes": 32922,
+      "sha256": "3d5f81a0d99d109b759d885163c261502b1b168c0c23b7f977fab4ed9ee870be"
+    },
+    {
+      "path": "Assets/Boxing/Editor/LakesideBuild.cs",
+      "bytes": 9324,
+      "sha256": "24b166efcb9f379baf2cd2268e2e9a2487137ce20064c903b1f5d7c0f22105be"
+    },
+    {
+      "path": "Assets/Boxing/Editor/LakeV5Capture.cs",
+      "bytes": 21381,
+      "sha256": "34200835dd746ec117a10a2d47d1b747b14c049a0c33d1291601cb70f4680ffe"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakeContactArt.cs",
+      "bytes": 20864,
+      "sha256": "60db0323dc690e2dbd45b34f2a04e24dc61c779c71080843eee7cd51dd091cec"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakesideGame.cs",
+      "bytes": 34033,
+      "sha256": "4c35bea7a622c1a0708b95bfc7ce6c07e7571d4a6d34168f6f662fc47bcc5903"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakeV5PerformanceProbe.cs",
+      "bytes": 15978,
+      "sha256": "4e8dd69a4a8b956bce15ea777e18e43bea24a4b265aee6b4eac51c9851dad5e5"
+    },
+    {
+      "path": "Assets/Boxing/Scripts/LakeV5ShellGeometry.cs",
+      "bytes": 8028,
+      "sha256": "55967f51feb8d06bc036a5cfd0f87ee708c43fce4d816579c69566a0d1d7cace"
+    },
+    {
+      "path": "Assets/Boxing/Resources/LakeV5Additive.shader",
+      "bytes": 1621,
+      "sha256": "3fabd17be8c9022c2355eda2c7a23d2374061d7e8d2a23b9cdf903c88aad229b"
+    },
+    {
+      "path": "Assets/Boxing/Resources/LakeV5ShellShard.shader",
+      "bytes": 3908,
+      "sha256": "95cb1f59b5577422de40701ab32b30433d98c429ba44d699a3e2ecc81c9f6a03"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Previews/LakesideReworkV5/A-VisualPreview-5Balls.png",
+      "bytes": 2831647,
+      "sha256": "4064e5108b167f05e92feb5dc391381b18b1af16e4c7eb5d6446cd6ae63dfe4d"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/B-Formal-Playing.png",
+      "bytes": 2833227,
+      "sha256": "35562b2664212ba4e2e79df70b36b9c336a6de1a46496bc50b346965433be37e"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/build-report.txt",
+      "bytes": 163,
+      "sha256": "7edd038b20a04ddcaa7199ab8faab4dc89219e3a423abdba77966701e01949ff"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/C-Formal-Hit-150ms.png",
+      "bytes": 2868282,
+      "sha256": "c9a70edbbac03acc23c6571073e90f1c675663441df354d1ddce06d6e9cd9c09"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/capture-evidence.txt",
+      "bytes": 1386,
+      "sha256": "3c9bc93f116d4d3ad2ebc3a056939a9f1dc4e7cfa166a0a42754604d1325b035"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/capture-manifest.json",
+      "bytes": 62027,
+      "sha256": "418c0418d62e9fb89fc3995e7faa4962ef979f1e224f0a79883f7f888d653c3d"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/D-Formal-GreenWarning-60ms.png",
+      "bytes": 2846774,
+      "sha256": "bc25d5bda0435993319b02b04088170f9746434ce7b5ee5f53c8ac75d58c19cb"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/D2-Formal-GreenFall-400ms.png",
+      "bytes": 2831166,
+      "sha256": "2301f9bcc9a527b16ec8b58aced251da445f1ccb1728965cb30021342e64fff9"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/E-Combo5-Hit-150ms.png",
+      "bytes": 2814290,
+      "sha256": "0934179239ed5561e85141e3ac71b725df5c74cc73357328b187c6e16d0522e6"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/F-Combo10-Hit-150ms.png",
+      "bytes": 2804950,
+      "sha256": "54f67ecd3a2031023a544c70e81e3593883e7e3c55e0792fa1e12d5715fe6f49"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/layer-visibility.json",
+      "bytes": 1362,
+      "sha256": "57b42e00f2d982de2045ab4fc3783c9b964355cd07cd14a50245f1909358633b"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/media-assembly.json",
+      "bytes": 14038,
+      "sha256": "32151e7a2e36119a6b33efd8f69e13a5ce94e9e30e8f1b457cd0369bf8d72adc"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/NormalHit-Timeline.png",
+      "bytes": 3224079,
+      "sha256": "ec66bc3bc4ce3a49fb90c794dc597d76f9702d40636834adc6737a5a8733ae01"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/performance.json",
+      "bytes": 2673,
+      "sha256": "40ac010354a3af225597f4a88e200fc08f562d511f3a8bb2d115be7eed1473b3"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/play-verification.json",
+      "bytes": 6107,
+      "sha256": "085d7e881a440c1b23c3cb274fea7c39a6d4e402fea615f5fa01dd9f34badfd6"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/player-smoke.txt",
+      "bytes": 454,
+      "sha256": "138ec0bfad2699f115ab977a56903a04a9985eadd3e0847d8b417b1131d0e665"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/scope-check.json",
+      "bytes": 45370,
+      "sha256": "947be77683215f0a6ce0f662d0e21e5cbbf1dc5969e8252d3ea4459dd7ac4ec5"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/Sequence/Normal-000ms.png",
+      "bytes": 2859026,
+      "sha256": "6e0f3b692c13e3125300678b4aa00c2cbe38dbe18e14881c95fbfc2134053f5c"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/Sequence/Normal-060ms.png",
+      "bytes": 2867164,
+      "sha256": "5665e6e0047dfc7c287e9e9bec572f9a07865dda84a254654cebb1422195d3a8"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/Sequence/Normal-150ms.png",
+      "bytes": 2868282,
+      "sha256": "c9a70edbbac03acc23c6571073e90f1c675663441df354d1ddce06d6e9cd9c09"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/Sequence/Normal-300ms.png",
+      "bytes": 2848559,
+      "sha256": "cfe10146aecd011dcf0f484c37bc390dd9b49bede59a3da34d79fd041d05e833"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/Sequence/Normal-600ms.png",
+      "bytes": 2823303,
+      "sha256": "e0b0cd528059e8e4b5ec6948f24f1825cdbf6d7a5a3ff54ce88a94fbd59d44a8"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/V5-Hit-Comparison.gif",
+      "bytes": 1865491,
+      "sha256": "f2ee86a752749fb77c9361671f692773528464c5b2badbfcb7ab5fc85a37151d"
+    },
+    {
+      "path": "Previews/LakesideReworkV5/V5-Hit-Comparison.mp4",
+      "bytes": 1541315,
+      "sha256": "e5022844ef8aa0827771bb50a58414ea42396b3d96fc8f919edd6e3fd1c59d2a"
+    }
+  ],
+  "localWindowsBuild": [
+    {
+      "path": "Builds/LakesideVisualReworkV5/LakesideInitial.exe",
+      "bytes": 666624,
+      "sha256": "059c313352892718258a120b87bdc6fc7c23ce67181084abe14f86f204f5dddb"
+    },
+    {
+      "path": "Builds/LakesideVisualReworkV5/LakesideInitial_Data/Managed/Assembly-CSharp.dll",
+      "bytes": 119296,
+      "sha256": "07c715be6118c0de3212cea1fb1a61c720dee506cb0a8c50682257bee03efe38"
+    }
+  ]
+}

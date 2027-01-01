@@ -182,13 +182,7 @@ namespace FujiBoxing.EditorTools
                     int pool=game.View.PooledEffectCount;
                     for(int i=0;i<12;i++)game.View.Burst(game.View.transform.position,Color.cyan,i%2==0);
                     Require(game.View.PooledEffectCount==pool && pool==12 && game.View.ActiveEffectCount<=6,"impact uses six contact slots plus six score slots");
-                    bool ringReadable=true;int contactRings=0;
-                    foreach(var line in game.View.GetComponentsInChildren<LineRenderer>())if(line.name=="Contact expansion ring")
-                    {
-                        contactRings++;
-                        if(line.positionCount<65||line.widthMultiplier<.005f||line.widthMultiplier>.025f||line.startColor.a<.5f||Vector3.Distance(line.GetPosition(0),line.GetPosition(line.positionCount-1))>.0001f)ringReadable=false;
-                    }
-                    Require(ringReadable&&contactRings==6,"all pooled contacts have a visible-width complete expansion ring");
+                    CheckV5ContactArt();
                     game.View.ClearEffects();Require(game.View.ActiveEffectCount==0,"clear hides all pooled impact effects");
                     for(int i=0;i<12;i++)game.View.ImpactNumber(game.View.transform.position,"+100",Color.white);
                     Require(game.View.PooledEffectCount==pool && game.View.ActiveEffectCount<=6,"floating score uses the same bounded pool");
@@ -212,8 +206,8 @@ namespace FujiBoxing.EditorTools
                     Require(Mathf.Abs(shell.localScale.x-1)<.001f&&birthTarget.transform.localPosition==anchor&&game.Session.Time==0&&game.Session.Phase==LakePhase.Ready,"150ms visual birth reaches full scale while session clock and target anchor stay unchanged");
                     game.View.ClearTargets();game.View.ClearEffects();
                     game.View.Burst(game.View.transform.position,Color.blue,false,5);
-                    bool goldTier=false;foreach(var line in game.View.GetComponentsInChildren<LineRenderer>())if(line.name=="Contact expansion ring")goldTier|=line.startColor.r>line.startColor.b&&line.transform.localScale.x>1.1f;
-                    Require(goldTier,"five-combo feedback is gold and larger while using the existing pool");
+                    var tierArt=game.View.GetComponent<LakeContactArt>();
+                    Require(tierArt.LastTier==5&&tierArt.LiveShardCount==24&&tierArt.LiveLightCount==90&&tierArt.LiveTrailCount==12,"five-combo uses 24 curved shards, 90 lights and 12 gold traces from the same pool");
                     game.View.ClearEffects();
                     report.ready = true;
                     Require(!game.VRMode, "automated glove test requires desktop fallback; do not masquerade as a hardware test");
@@ -410,6 +404,57 @@ namespace FujiBoxing.EditorTools
                 Object.DestroyImmediate(image);
                 Object.DestroyImmediate(target);
             }
+        }
+
+        private static void CheckV5ContactArt()
+        {
+            var art=game.View.GetComponent<LakeContactArt>();
+            Require(art&&art.PooledCount==6&&art.PooledRendererCount==246,"V5 owns six reusable slots with bounded renderers");
+            foreach(string name in new[]{"FujiBoxing/V5 Shell Shard","FujiBoxing/V5 Additive"})
+            {
+                var shader=Shader.Find(name);
+                Require(shader&&shader.isSupported&&!ShaderUtil.ShaderHasError(shader),"V5 shader compiles: "+name);
+            }
+            int ringCount=0,shardMeshes=0;bool weakClosedRings=true,curvedSolids=true,unshadowed=true;
+            foreach(var line in art.GetComponentsInChildren<LineRenderer>(true))if(line.name=="V5 subordinate expanding shockwave")
+            {
+                ringCount++;
+                if(line.enabled&&(line.positionCount!=65||line.widthMultiplier>.002f||line.startColor.a>.14f||Vector3.Distance(line.GetPosition(0),line.GetPosition(64))>.0001f))weakClosedRings=false;
+            }
+            foreach(var filter in art.GetComponentsInChildren<MeshFilter>(true))if(filter.name.StartsWith("V5 curved shell fragment "))
+            {
+                shardMeshes++;var mesh=filter.sharedMesh;
+                if(!mesh||mesh.vertexCount<24||mesh.bounds.size.x<.001f||mesh.bounds.size.y<.001f||mesh.bounds.size.z<.001f)curvedSolids=false;
+                if(mesh)
+                {
+                    bool outer=false,inner=false;
+                    foreach(var vertex in mesh.vertices)
+                    {
+                        float radius=(vertex+filter.transform.localPosition).magnitude;
+                        bool onOuter=Mathf.Abs(radius-.070f)<.00001f,onInner=Mathf.Abs(radius-.067f)<.00001f;
+                        outer|=onOuter;inner|=onInner;if(!onOuter&&!onInner)curvedSolids=false;
+                    }
+                    curvedSolids&=outer&&inner;
+                    foreach(var normal in mesh.normals)if(float.IsNaN(normal.sqrMagnitude)||float.IsInfinity(normal.sqrMagnitude)||Mathf.Abs(normal.sqrMagnitude-1)>.01f)curvedSolids=false;
+                    foreach(var tangent in mesh.tangents)if(float.IsNaN(tangent.sqrMagnitude)||float.IsInfinity(tangent.sqrMagnitude))curvedSolids=false;
+                }
+            }
+            foreach(var renderer in art.GetComponentsInChildren<Renderer>(true))if(renderer.shadowCastingMode!=UnityEngine.Rendering.ShadowCastingMode.Off||renderer.receiveShadows)unshadowed=false;
+            Require(ringCount==6&&weakClosedRings,"V5 shockwaves are complete, thin and transparent subordinate layers");
+            Require(shardMeshes==144&&curvedSolids,"all six slots assemble 24 nonplanar fragments at 70mm outer and 67mm inner radius with finite unit normals and tangents");
+            Require(unshadowed&&art.GetComponentsInChildren<Light>(true).Length==0,"V5 effects cast no realtime shadows and create no real lights");
+            int renderers=art.GetComponentsInChildren<Renderer>(true).Length;
+            game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Blue,false,0);
+            Require(art.LastTier==0&&art.LiveShardCount==24&&art.LiveLightCount==60&&art.LiveTrailCount==8&&art.LiveCoreCount==1&&art.LiveRingCount==1&&art.LiveElementCount==94,"ordinary contact has all five layers and a conservative 94-element peak");
+            game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Red,false,5);
+            Require(art.LastTier==5&&art.LiveLightCount==90&&art.LiveTrailCount==12&&art.LiveElementCount==128,"five-combo increases lights by fifty percent within 128 elements");
+            game.View.ClearEffects();
+            for(int i=0;i<3;i++)game.View.Burst(game.View.transform.TransformPoint(new Vector3((i-1)*.22f,0,0)),LakePresentation.Blue,false,10);
+            Require(art.LastTier==10&&art.ActiveCount==3&&art.LiveShardCount==72&&art.LiveLightCount==360&&art.LiveTrailCount==42&&art.LiveElementCount==480&&art.PeakSingleElements==160,"three simultaneous tier-ten contacts peak at 480 conservative elements, 160 per contact");
+            game.View.ClearEffects();game.View.Burst(game.View.transform.position,LakePresentation.Green,true,0);
+            Require(art.LastTier==-1&&art.LiveShardCount==24&&art.LiveLightCount==0&&art.LiveTrailCount==0&&art.LiveCoreCount==0&&art.LiveRingCount==0&&art.LiveElementCount==24,"green error contains only 24 dark falling shell fragments without celebration layers");
+            Require(art.GetComponentsInChildren<Renderer>(true).Length==renderers,"tier changes and concurrent playback allocate no additional renderer objects");
+            Require(LakeContactArt.MaxTowardCameraSpeed<=.35f&&LakeContactArt.CameraClearance>=.5f&&LakeContactArt.CameraFadeDistance>LakeContactArt.CameraClearance,"shared desktop and XR parameters bound camera-directed speed and leave fade clearance");
         }
 
         private static void CheckMenuInteractions()

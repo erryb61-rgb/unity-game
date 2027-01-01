@@ -432,9 +432,10 @@ namespace FujiBoxing
             {
                 FeedbackEvents++;bool error=result=="green-error";Color c=error?new Color(1,.65f,.20f):ball.Kind==BallKind.Red?new Color(1,.22f,.3f):new Color(.16f,.5f,1);
                 hands[hitHand].impactAt=Now;
+                if(!error&&visuals.TryGetValue(ball.Id,out var struckTarget)&&struckTarget)struckTarget.SetActive(false);
                 if(locations.ContainsKey(ball.Id))
                 {
-                    Vector3 point=View.transform.TransformPoint(locations[ball.Id]);View.Burst(point,c,error,Session.Combo,hitHand==0);
+                    Vector3 point=View.transform.TransformPoint(locations[ball.Id]);View.Burst(point,error?c:(ball.Kind==BallKind.Red?LakePresentation.Red:LakePresentation.Blue),error,Session.Combo,hitHand==0);
                     View.ImpactNumber(point,error?"误触  −50":"+"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0"),c);
                 }
                 notice=error?"误触绿球  −50  · 连击归零":"命中  +"+(100*(1+Mathf.Min(Session.Combo/10,5)*.1f)).ToString("0");

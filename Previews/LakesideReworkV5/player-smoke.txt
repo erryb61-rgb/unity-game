@@ -1,0 +1,7 @@
+Launched exact final V5 Windows build.
+Running after 25 seconds: True
+Managed exception / shader error pattern: False
+Post-scene-load asset-unload marker present: True
+No headset connected: native OpenXR initialization failed and desktop fallback was used.
+Batch startup smoke only; not rendering, interaction, realtime performance or VIVE verification.
+Rendered performance was tested separately in the normal visible Player, without -batchmode.

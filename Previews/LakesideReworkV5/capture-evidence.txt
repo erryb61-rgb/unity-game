@@ -1,0 +1,18 @@
+A-VisualPreview-5Balls.png | Labelled independent five-ball visual preview; not the formal spawn schedule. | actualEffectAge=0.0000, time=0.000, combo=0, elements=0
+B-Formal-Playing.png | Formal session with original spawn schedule. | actualEffectAge=0.0000, time=0.660, combo=0, elements=0
+D-Formal-GreenWarning-60ms.png | Original formal green contact, combo reset, red peripheral warning and non-celebratory fragments. | actualEffectAge=0.0600, time=34.010, combo=0, elements=24
+D2-Formal-GreenFall-400ms.png | Same original green contact at 400 ms; dark falling fragments after the 160 ms red warning has ended. | actualEffectAge=0.4000, time=34.350, combo=0, elements=24
+Formal inputs: 11 consecutive original swept hits, then original green contact; no score, combo, hit eligibility or target timeline was assigned by the capture tool.
+Camera position: (-1.00, 12.69, -54.00)
+Camera rotation: (3.00, 7.00, 0.00)
+Camera FOV: 62
+Headset active: False
+Observed conservative peak single elements: 160
+Observed conservative peak concurrent elements: 160
+Pooled FX slots: 6
+Pooled FX renderers: 246
+Resolution: 1920x1080
+Clock: fixed 100 simulation frames/s, raw motion sampled at 50 fps. This is not a real-time performance test.
+The saved scene was opened without an environment Apply or save. No compositing, retouching or concept background.
+Errors:
+Success: True

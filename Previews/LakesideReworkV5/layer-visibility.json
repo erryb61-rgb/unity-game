@@ -1,0 +1,36 @@
+{
+    "scope": "Same actual 60 ms ordinary hit, same camera and simulation frame. Each production layer is temporarily hidden for a diagnostic render, then restored. Counts are absolute RGB differences >= 2 against the unmodified full render, not added graphics or replacement evidence. Required PNGs and motion source frames retain all layers.",
+    "actualEffectAge": 0.059999994933605197,
+    "layers": [
+        {
+            "layer": "V5 curved shell fragment",
+            "enabledRenderers": 24,
+            "changedPixels": 17822,
+            "maximumChannelDifference": 233
+        },
+        {
+            "layer": "V5 spherical additive light particles",
+            "enabledRenderers": 1,
+            "changedPixels": 106,
+            "maximumChannelDifference": 86
+        },
+        {
+            "layer": "V5 golden radial light trace",
+            "enabledRenderers": 8,
+            "changedPixels": 1784,
+            "maximumChannelDifference": 242
+        },
+        {
+            "layer": "V5 single soft contact flash",
+            "enabledRenderers": 1,
+            "changedPixels": 13138,
+            "maximumChannelDifference": 97
+        },
+        {
+            "layer": "V5 subordinate expanding shockwave",
+            "enabledRenderers": 1,
+            "changedPixels": 53,
+            "maximumChannelDifference": 40
+        }
+    ]
+}

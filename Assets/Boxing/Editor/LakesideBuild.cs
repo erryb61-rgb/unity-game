@@ -8,6 +8,16 @@ namespace FujiBoxing.EditorTools
 {
     public static class LakesideBuild
     {
+        [MenuItem("Fuji Boxing/Build Visual Rework V5 Windows")]
+        public static void BuildVisualReworkV5()
+        {
+            const string directory="Builds/LakesideVisualReworkV5";
+            Directory.CreateDirectory(directory);Directory.CreateDirectory("Previews/LakesideReworkV5");
+            var result=BuildPipeline.BuildPlayer(new[]{"Assets/Scenes/LakesideInitial.unity"},directory+"/LakesideInitial.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
+            var report="Result: "+result.summary.result+"\nBytes: "+result.summary.totalSize+"\nErrors: "+result.summary.totalErrors+"\nWarnings: "+result.summary.totalWarnings+"\nEntry scene: Assets/Scenes/LakesideInitial.unity\nPreview A is editor-only and not part of the Player flow.";
+            File.WriteAllText("Previews/LakesideReworkV5/build-report.txt",report);
+            if(result.summary.result!=BuildResult.Succeeded)throw new System.InvalidOperationException(report);
+        }
         [MenuItem("Fuji Boxing/Build Visual Rework V4 Windows")]
         public static void BuildVisualReworkV4()
         {
